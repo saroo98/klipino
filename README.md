@@ -39,7 +39,7 @@
   </picture>
 </p>
 
-**Android 11 or newer.** Keep your keyboard. Your history stays on your phone. Background recording needs [Shizuku](#why-it-needs-shizuku), a free helper that works without root.
+Klipino is an offline clipboard manager for **Android 11 or newer**. It saves text and pictures on your phone and works with any keyboard. Background recording needs [Shizuku](#why-it-needs-shizuku), a free helper that works without root.
 
 [🔎 Find and copy](#what-you-can-do) · [🎨 Customise](#make-it-yours) · [🔒 Privacy](#privacy-and-how-it-works) · [📦 Backups](#backup-export-and-moving-to-a-new-phone) · [Updates](#updates) · [FAQ](#questions) · [Build](#build-from-source)
 

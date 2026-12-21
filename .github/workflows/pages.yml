@@ -37,6 +37,14 @@ jobs:
       - name: Configure Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
 
+      - name: Prepare site verification for IndexNow
+        if: github.repository == 'saroo98/klipino' && github.ref == 'refs/heads/main'
+        run: |
+          key=$(openssl rand -hex 16)
+          echo "::add-mask::$key"
+          printf '%s' "$key" > "website/$key.txt"
+          echo "INDEXNOW_KEY=$key" >> "$GITHUB_ENV"
+
       - name: Upload website
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
@@ -45,3 +53,13 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+      - name: Notify search engines of the updated homepage
+        if: env.INDEXNOW_KEY != ''
+        continue-on-error: true
+        run: |
+          site=https://saroo98.github.io/klipino/
+          key_url="${site}${INDEXNOW_KEY}.txt"
+          test "$(curl -fsS --retry 2 --retry-all-errors --max-time 10 "$key_url")" = "$INDEXNOW_KEY"
+          curl -fsS --max-time 20 -w 'IndexNow HTTP %{http_code}\n' -G https://api.indexnow.org/indexnow \
+            --data-urlencode "url=$site" --data-urlencode "key=$INDEXNOW_KEY" --data-urlencode "keyLocation=$key_url"

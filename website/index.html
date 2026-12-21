@@ -57,7 +57,7 @@
       "name": "Klipino",
       "alternateName": "ClipHistory",
       "identifier": "app.klipino",
-      "description": "Klipino is a free, open-source Android clipboard manager. Search encrypted text and pictures on your phone, organise them with pins and folders, and paste with Quick copy. No internet permission, ads or telemetry.",
+      "description": "Klipino is a free, open-source clipboard manager for Android 11 and newer. It saves text and pictures offline. Search saved text and paste from Quick Settings with any keyboard. Background recording requires Shizuku or a compatible helper.",
       "url": "https://saroo98.github.io/klipino/",
       "image": "https://saroo98.github.io/klipino/icon-512.png",
       "operatingSystem": "Android 11+",
@@ -391,6 +391,14 @@
       "mainEntity": [
         {
           "@type": "Question",
+          "name": "How do I find something I copied earlier on Android?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Open Klipino and search for a word you remember, or tap Clipboard in Quick Settings to search without leaving your app. Klipino can’t recover copies from before you set it up."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Is Klipino free?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -434,7 +442,7 @@
           "name": "Does it work with Gboard, Samsung Keyboard or SwiftKey?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Klipino works with any keyboard, including yours."
+            "text": "Yes. Open Quick copy from the Clipboard tile in Quick Settings while you type. Keep the keyboard you already use."
           }
         },
         {
@@ -1119,7 +1127,7 @@
     <div class="wrap">
       <h2 id="source-title">Free, forever, and open</h2>
       <div class="prose">
-        <p>From version 1.5.0, Klipino uses the GNU General Public License, version 3 only. You can study, build, modify and share it. Anyone distributing it must provide the complete source under the same licence.</p>
+        <p>Klipino was previously called <a href="https://github.com/saroo98/klipino#formerly-cliphistory">ClipHistory</a>. From version 1.5.0, Klipino uses the GNU General Public License, version 3 only. You can study, build, modify and share it. Anyone distributing it must provide the complete source under the same licence.</p>
         <p>Keep the notice <em>Copyright (C) 2026 Saro Xizirnijad and Klipino contributors</em>. For modified versions, state what changed and use your own name and icon. Don’t reuse Klipino’s name or logo. In About or licences, show <em>Based on Klipino by Saro Xizirnijad</em> with <a href="https://github.com/saroo98/klipino">github.com/saroo98/klipino</a>.</p>
       </div>
       <ul class="links">
@@ -1136,6 +1144,10 @@
     <div class="wrap">
       <h2 id="faq-title">Questions</h2>
       <div class="faq">
+        <details>
+          <summary>How do I find something I copied earlier on Android?</summary>
+          <p>Open Klipino and search for a word you remember, or tap Clipboard in Quick Settings to search without leaving your app. Klipino can’t recover copies from before you set it up.</p>
+        </details>
         <details>
           <summary>Is Klipino free?</summary>
           <p>Yes. Klipino is free forever, with no ads, telemetry or account. You can inspect and modify its source under GPL-3.0-only. The recommended helper, Shizuku-Next, is free too.</p>
@@ -1158,7 +1170,7 @@
         </details>
         <details>
           <summary>Does it work with Gboard, Samsung Keyboard or SwiftKey?</summary>
-          <p>Yes. Klipino works with any keyboard, including yours.</p>
+          <p>Yes. Open Quick copy from the Clipboard tile in Quick Settings while you type. Keep the keyboard you already use.</p>
         </details>
         <details>
           <summary>How is it different from the keyboard's clipboard?</summary>
