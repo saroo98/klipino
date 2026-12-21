@@ -6,8 +6,13 @@
 </h1>
 
 <p align="center">
-  <strong>Copy two things. Paste the first.</strong><br>
-  Find text and pictures you copied on Android. Keep your keyboard.
+  <strong>The Android clipboard you’ll miss on every other phone.</strong><br>
+  Search your history and pull up Quick copy without leaving the app you’re in.<br>
+  Customisable down to the smallest detail.
+</p>
+
+<p align="center">
+  <strong>Free forever. No ads. No telemetry.</strong>
 </p>
 
 <p align="center">
@@ -29,9 +34,7 @@
   </picture>
 </p>
 
-**Android 11+ · Free forever · No ads**
-
-Klipino keeps your history encrypted on your phone. It has no internet permission. Background recording needs [Shizuku](#why-it-needs-shizuku), a free helper that works without root.
+**Android 11 or newer.** Keep your keyboard. Your history stays on your phone. Background recording needs [Shizuku](#why-it-needs-shizuku), a free helper that works without root.
 
 [🔎 Find and copy](#what-you-can-do) · [🎨 Customise](#make-it-yours) · [🔒 Privacy](#privacy-and-how-it-works) · [📦 Backups](#backup-export-and-moving-to-a-new-phone) · [Updates](#updates) · [FAQ](#questions) · [Build](#build-from-source)
 
