@@ -2,7 +2,7 @@
 
 > Klipino (app.klipino) is a free, open-source clipboard history manager for Android 11 and newer, in the phone's main profile. It keeps the text and pictures you copy, encrypted on the phone, and has no internet permission. To record in the background it needs a helper app: Shizuku-Next (recommended), Shizuku or a compatible app, or Sui on a rooted phone. Root is not needed.
 
-Get the latest stable version of Klipino. [Download the APK](https://github.com/saroo98/klipino/releases/latest/download/Klipino.apk) or see the [releases on GitHub](https://github.com/saroo98/klipino/releases). Up to 1.4.9 this app was called ClipHistory. Klipino installs as a new app next to it, and history saved in ClipHistory 1.4.9 cannot be moved over.
+[Download the latest stable APK](https://github.com/saroo98/klipino/releases/latest/download/Klipino.apk) or see the [releases on GitHub](https://github.com/saroo98/klipino/releases). Klipino installs separately from ClipHistory 1.4.9. Keep ClipHistory installed while you [move important entries one at a time](https://github.com/saroo98/klipino#formerly-cliphistory). There is no automatic transfer.
 
 It works with any keyboard. Open Quick copy from the Quick Settings tile, notification or app icon to copy a saved entry. With the recorder connected, it can also paste into compatible fields. The text selection menu can replace selected words. The home screen widget copies with one tap.
 
