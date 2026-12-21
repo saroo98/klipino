@@ -6,13 +6,18 @@
 </h1>
 
 <p align="center">
-  <strong>The Android clipboard you’ll miss on every other phone.</strong><br>
-  Search your history and pull up Quick copy without leaving the app you’re in.<br>
-  Customisable down to the smallest detail.
+  <strong>A truly premium clipboard for Android.</strong><br>
+  <strong>100% free forever.</strong>
 </p>
 
 <p align="center">
-  <strong>Free forever. No ads. No telemetry.</strong>
+  Search and paste without leaving your app.<br>
+  Customise every detail, from folder colours to where Quick copy opens.
+</p>
+
+<p align="center">
+  <strong>Completely offline. Ad-free. No telemetry.</strong><br>
+  Your data is never collected or used for training.
 </p>
 
 <p align="center">
@@ -42,7 +47,9 @@
 
 ### Find anything you copied
 
-Search the entire text of a copy, even if only the first line is visible. Searching for `79460958` also finds `7946 0958`. Tap **Pinned** or a folder to narrow the list. Hold a filter to change its colour.
+Search every line of a saved text, even if only the first is visible. Searching for `79460958` also finds `7946 0958`. Tap **Pinned** or a folder to narrow the list.
+
+Remember the hotel name but lost the address? Open the matching result and tap **Show in timeline**. You’ll see the texts you copied just before and after it.
 
 <p align="center">
   <img src="docs/readme/search.png" width="270" alt="Searching for lisbon: two matches, each with the word underlined">
@@ -54,7 +61,9 @@ Search the entire text of a copy, even if only the first line is visible. Search
 
 - **Pin or file a copy** to keep it beyond the history, age and storage limits. Sensitive text still follows its privacy timer.
 - **Write a note** with **+**, give it a title and put it in a folder. You can also share text to Klipino from another app.
-- **Hold to select**, then tap more entries. Copy, share or merge them in the order you tapped. Choose a separator in Settings.
+- **Hold to select**, then tap more entries. Copy or share them in the order you tapped. Turn them into a numbered list with **Settings → Between several items**. **Merge into one** saves a new entry and keeps the originals. Sensitive text can’t be merged.
+- **Hold and drag** a text up or down outside search. Slide a folder sideways to reorder it, or hold and release to choose its colour.
+- **Move to top** brings a single entry back within reach. Select one of your pins and choose **More → Order pinned items** to arrange your favourites.
 - **Swipe to delete** and tap **Undo** if you change your mind. Clear history leaves pinned and filed entries alone.
 
 <p align="center">
@@ -65,7 +74,9 @@ Search the entire text of a copy, even if only the first line is visible. Search
 
 ### Copy just the part you need
 
-Open a booking confirmation and tap its code, link, email address or phone number to copy just that part. Sensitive entries have no shortcuts. **Edit** takes you to the text you searched for.
+Open a booking confirmation and tap a code, link, email address or phone number to copy it. For anything else, select the exact words you want, even a Wi-Fi password buried in a long email. Sensitive entries have no automatic shortcuts.
+
+**Edit** takes you to the matching text in a search result. Changing a saved reply for a different customer? Choose **Save as copy** to keep the original.
 
 Hold the app icon and choose **New note** to write something down. To send a short text to a nearby phone, open **QR code** and let the other person scan it.
 
@@ -84,6 +95,7 @@ Pull down Quick Settings and tap **Clipboard**. Pick a pinned reply, a recent co
 | Typing a reply | Open **Quick copy** from the notification or hold the app icon. |
 | On the home screen | Tap a widget entry to copy it. |
 | Editing a sentence | Select text, choose **Klipino** in the selection menu and pick its replacement. |
+| Switching between apps | Enable **Return after copying** to go back to the previous app as soon as you tap a saved text. |
 
 <p align="center">
   <picture>
@@ -134,7 +146,9 @@ Search Settings for a word like **widget**, **colour** or **updates**. Tap a res
 
 In **Settings → Privacy** you can hide sensitive text, exclude it from search, set a deletion timer or skip it entirely. Skipping also deletes previously saved sensitive entries, including pinned and filed ones. Older installations that hid sensitive text keep it hidden.
 
-You can also lock Klipino, block screenshots or exclude specific apps. With exclusions active, Klipino skips copies it can’t reliably attribute to an app.
+**App lock** can lock history as soon as you leave or after one or five minutes. You can block screenshots and hide the preview in Recents.
+
+**Don’t record from** lets you exclude specific apps. While any app is excluded, Klipino skips copies whose source it can’t identify. On Android 11 this can mean every copy. Remove the exclusions to resume recording from all apps.
 
 <br clear="right">
 
@@ -209,7 +223,7 @@ Open **⋮ → Backup & export**.
 
 - **Create backup** saves your history, folders, colours and transferable settings. Pictures and sensitive text are included by default. Keep the password safe. It can’t be recovered.
 - **Back up automatically** saves changes once a day and keeps the last seven files. Deleting an entry doesn’t remove it from older backups.
-- **Export** creates a readable TXT, CSV or JSON file. Plain exports contain text only and leave out sensitive entries unless you opt in each time.
+- **Export** creates a readable TXT, CSV or JSON file. Hold a text, select the entries you want and choose **More → Export** to save just those. Plain exports contain text only and leave out sensitive entries unless you opt in each time.
 - **Restore or import** lets you preview the contents before you confirm. Sensitive entries are counted but never displayed in the preview.
 
 <br clear="right">
