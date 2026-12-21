@@ -172,7 +172,7 @@ The full security model, including what encryption does not protect against, is 
 - **Release alerts** On the [repository](https://github.com/saroo98/klipino), choose **Watch → Custom → Releases** and apply your selection. Your GitHub notification preferences control delivery.
 - **On your phone** Klipino only opens the release page when you ask. It never checks for updates in the background. Open it once after updating and check that it says **Recording**.
 
-**Tested on** a Samsung Galaxy A15 (Android 17), Redmi 13C (Android 15, HyperOS) and Redmi Note 8 (Android 11, MIUI 12.5) during development of 1.5.0. The 1.5.0 checks used Android 14, 16 and 17 emulators. We tested the signed 1.5.0 to 2.0.0 update on an Android 16 emulator. Earlier versions were also checked on a Pixel 8 Pro (Android 17). [Device tests](DEVICE_TESTS.md) lists the builds and limits of these checks. Phones from other makers may behave differently.
+**Compatibility** [21 emulator runs](https://github.com/saroo98/klipino/actions/runs/50916967661) passed on Android 11 through 17. The signed upgrade from 1.5.0 to 2.0.0 kept the test history and recorder access on Android 16. See the [release checks](docs/release-2.0.0/RELEASE.md) and [phone tests](DEVICE_TESTS.md) for details.
 
 ## Set up
 
@@ -253,7 +253,7 @@ Klipino was called ClipHistory up to version 1.4.9, with the app id `app.cliphis
 3. Open ClipHistory and copy the entries you need, one at a time. Check them in Klipino. For anything missing, use **New note** in Klipino and paste it there.
 4. Make an [encrypted backup](#backup-export-and-moving-to-a-new-phone) before removing ClipHistory. Uninstalling the old app deletes its history.
 
-The old F-Droid listing cannot install Klipino as an update. Start with the [latest Klipino release](https://github.com/saroo98/klipino/releases/latest).
+The old F-Droid listing cannot install Klipino as an update. [Follow the Klipino submission](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/63481). Start with the [latest Klipino release](https://github.com/saroo98/klipino/releases/latest).
 
 </details>
 

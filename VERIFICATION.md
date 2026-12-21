@@ -2,7 +2,7 @@ Klipino was named ClipHistory (app id app.cliphistory) until version 1.4.9.
 
 # Verify Klipino 2.0.0
 
-The signed APK for `app.klipino` has version code 21 and requires Android 11 or newer. Match it to tag `v2.0.0` using the checks below. The planned [release asset](https://github.com/saroo98/klipino/releases/download/v2.0.0/Klipino.apk) is available only after publication. The [release record](docs/release-2.0.0/RELEASE.md) separates local checks from earlier [device tests](DEVICE_TESTS.md).
+The signed APK for `app.klipino` has version code 21 and requires Android 11 or newer. Match it to tag `v2.0.0` using the checks below. [Download the signed APK](https://github.com/saroo98/klipino/releases/download/v2.0.0/Klipino.apk). The [release record](docs/release-2.0.0/RELEASE.md) separates local checks from earlier [device tests](DEVICE_TESTS.md).
 
 | What | Expected SHA-256 |
 |---|---|
@@ -31,7 +31,7 @@ It should print `Verified using v3 scheme (APK Signature Scheme v3): true` and `
 
 ## Build the same APK
 
-The Windows and Linux builds from the same tag produce identical unsigned bytes. Applying the release signature to that unsigned APK reproduces the file above byte for byte. The local F-Droid build used a clone of the tagged source and the signed reference served on loopback. Repeat verification against the public URLs after publication.
+The Windows and Linux builds from the same tag produce identical unsigned bytes. Applying the release signature to that unsigned APK reproduces the file above byte for byte. The local F-Droid build used a clone of the tagged source and the signed reference served on loopback. The [F-Droid pipeline](https://gitlab.com/xizirsaro/fdroiddata/-/pipelines/3230607311) also passed with the public source and signed APK.
 
 1. Clone the repository and check out the tag. The APK records no Git revision, so a later documentation commit or a source archive of the release builds the same APK.
 

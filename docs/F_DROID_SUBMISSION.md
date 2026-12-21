@@ -2,9 +2,9 @@ Klipino was named ClipHistory (app id app.cliphistory) until version 1.4.9.
 
 # Klipino F-Droid submission
 
-Klipino needs a new F-Droid submission. The [original request](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/50917) was merged as `app.cliphistory`. ClipHistory ended at 1.4.9 with a different application ID, licence and certificate. Keep its signed builds separate. Request archival once the replacement is available. The old app has no export feature. See [Moving from ClipHistory](../README.md#formerly-cliphistory).
+The [Klipino submission](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/63481) uses a separate package. The [original request](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/50917) was merged as `app.cliphistory`. ClipHistory ended at 1.4.9 with a different application ID, licence and certificate. Keep its signed builds separate. The [archive request](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/63482) should wait until Klipino is available in the index. The old app has no export feature. See [Moving from ClipHistory](../README.md#formerly-cliphistory).
 
-## Klipino 2.0.0 before publication
+## Klipino 2.0.0
 
 Both recipes build `app.klipino` from tag `v2.0.0` (code 21, minimum API 30). Start with [the submission template](../fdroid/submission/app.klipino.yml). For GitLab, replace the build’s `commit: v2.0.0` with the full output of `git rev-parse 'v2.0.0^{commit}'` before submitting `metadata/app.klipino.yml`. The copy under `fdroid/metadata/` is identical.
 
@@ -16,11 +16,9 @@ Both recipes build `app.klipino` from tag `v2.0.0` (code 21, minimum API 30). St
 
 The [local verification](../VERIFICATION.md) uses the same tag, version code and signer as the submission. The source and reference addresses are redirected to a local clone and a loopback server for `checkupdates` and `build`. The checked-in recipe retains the public addresses. The source scanner flags `app/src/test/resources/compat/slot-v2.bin`, a format compatibility test fixture outside the APK. No scan exclusion is needed.
 
-## Left for the owner
+## Submission record
 
-1. Push `main` and the tag `v2.0.0`.
-2. Create the GitHub release for `v2.0.0` with `Klipino.apk` as its asset. Download it again and check its SHA-256 and certificate against the values above.
-3. Submit the recipe: a new fdroiddata merge request that adds `metadata/app.klipino.yml` with the full commit hash, after the checks in gates 5 to 7 below.
+The [published release](https://github.com/saroo98/klipino/releases/tag/v2.0.0) matches the checksums above. The recipe submitted to F-Droid pins [the release commit](https://github.com/saroo98/klipino/commit/bb74cf824f030f5e3842cd52a597a963af0b014b). The [build and APK checks](https://gitlab.com/xizirsaro/fdroiddata/-/pipelines/3230607311) passed. F-Droid maintainers decide when an app enters the index.
 
 The historical submission notes below date from 1 November 2026. Follow the [Quick Start Guide](https://f-droid.org/en/docs/Submitting_to_F-Droid_Quick_Start_Guide/), [Inclusion Policy](https://f-droid.org/en/docs/Inclusion_Policy/) and [contribution instructions](https://gitlab.com/fdroid/fdroiddata/-/blob/master/CONTRIBUTING.md). The reusable engineering and publication workflow is in [F_DROID_ANDROID_GUIDE.md](F_DROID_ANDROID_GUIDE.md).
 

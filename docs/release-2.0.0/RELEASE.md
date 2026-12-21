@@ -1,10 +1,14 @@
 # Klipino 2.0
 
-Find yesterday’s address, copy just the code from a booking, or paste a pinned reply without switching keyboards. Klipino keeps text and pictures encrypted on your phone and has no internet permission.
+**A truly premium clipboard for Android. 100% free forever.**
+
+Search and paste without leaving your app. Customise every detail, from folder colours to where Quick copy opens.
+
+**Completely offline. Ad-free. No telemetry.** Your data is never collected or used for training.
 
 ## What’s new since ClipHistory
 
-- Find text across 5,000 recent copies by default. Give important entries a title, pin them or file them in coloured folders.
+- Search the full text of past copies. Give important entries a title, pin them or file them in coloured folders.
 - Open Quick copy from the tile, notification or app shortcut. Pinned entries share one row above recent copies.
 - Write and edit notes, merge selections and copy individual links, codes or addresses.
 - Search Settings, choose which apps to skip and control how sensitive text is saved and shown.
@@ -37,4 +41,6 @@ On 21 December 2026 the Windows build passed 387 unit tests and 123 source check
 
 On an isolated Android 16 emulator, the signed 1.5.0 to 2.0.0 update kept the app ID, installation time, pinned test note and recorder access. The recorder captured a new test copy. Searching Settings for “updates” found the About action, which sent the latest release URL to the browser. Earlier [device tests](../../DEVICE_TESTS.md) have different coverage. No physical phone was used for this candidate.
 
-The public tag, release downloads, Pages deployment and F-Droid acceptance need separate checks after publication. [Reproduction instructions](../../VERIFICATION.md) · [F-Droid submission](../F_DROID_SUBMISSION.md)
+The [release](https://github.com/saroo98/klipino/releases/tag/v2.0.0) and [website](https://saroo98.github.io/klipino/) went live on 21 December 2026. The stable and versioned APK downloads and the source archive matched their local checksums. The [21 emulator runs](https://github.com/saroo98/klipino/actions/runs/50916967661) passed on Android 11 through 17 after two test fixes. The fixes updated the expected root refusal wording and checked that Android 11 skips unidentified copies when exclusions are active. No release code changed.
+
+[Reproduction instructions](../../VERIFICATION.md) · [F-Droid submission](../F_DROID_SUBMISSION.md)
