@@ -25,8 +25,7 @@ ALLOW = ('Allow all the time', 'Always allow', 'Allow')  # only inside the manag
 DISMISS = ('Explore the app', 'Continue', 'Not now')  # the app's optional first-run sheets
 START = ('Start recorder', 'Allow access', 'Connect', 'Reconnect')  # the app's own connection controls
 READY = ('Listening', 'Recording')
-UNSUPPORTED = ('Check your service setup',)  # a service mode the app cannot use
-ROOT_REFUSED = ('Start your service without root',)  # the app's deliberate root (UID 0) refusal
+MANAGERS = {'com.churan.shizako': 'Shizako', 'moe.shizuku.privileged.api': 'Shizuku'}
 
 
 def main():
@@ -43,8 +42,11 @@ def main():
     args = parser.parse_args()
     if not re.fullmatch(r'emulator-\d+', args.serial):
         raise SystemExit('Physical devices are refused by this CI helper')
-    if not re.fullmatch(r'[A-Za-z]\w*(?:\.[A-Za-z]\w*)+', args.manager_package):
-        raise SystemExit('Invalid manager package name')
+    if args.manager_package not in MANAGERS:
+        raise SystemExit('Unsupported test manager package')
+    manager = MANAGERS[args.manager_package]
+    root_title = f'{manager} runs as root'
+    unsupported_title = f'Check {manager} setup'
 
     def adb(*parts, timeout=45):
         # ADB joins shell arguments; quote them for Android's shell like the other drivers do.
@@ -98,6 +100,8 @@ def main():
         refused_since = None
         while True:
             if time.monotonic() - started > args.timeout:
+                if args.expect_root_refusal:
+                    raise RuntimeError(f'Timed out waiting for the refusal message "{root_title}"')
                 raise RuntimeError('The validation app did not reach an authorized, listening recorder in time')
             try:
                 root = tree()
@@ -138,7 +142,7 @@ def main():
             if args.expect_root_refusal:
                 if uid is not None or find(nodes, READY, PACKAGE) is not None:
                     raise RuntimeError(f'A root server must be refused, but the recorder started (helper UID {uid})')
-                if find(nodes, ROOT_REFUSED, PACKAGE) is not None:
+                if find(nodes, (root_title,), PACKAGE) is not None:
                     refused_since = refused_since or time.monotonic()
                     if time.monotonic() - refused_since > 5:  # stays refused, no helper appears
                         event('The app refuses the root server with its root message; no recorder helper started')
@@ -153,10 +157,10 @@ def main():
                 event(f'Recorder helper runs as UID {uid} and the app reports it is listening')
                 report['helper_uid'] = uid
                 break
-            if find(nodes, UNSUPPORTED, PACKAGE) is not None:
+            if find(nodes, (unsupported_title,), PACKAGE) is not None:
                 unsupported_since = unsupported_since or time.monotonic()
                 if time.monotonic() - unsupported_since > 20:
-                    raise RuntimeError('The app keeps reporting "Check your service setup": it does not '
+                    raise RuntimeError(f'The app keeps reporting "{unsupported_title}": it does not '
                                        'support this service mode (server UID expected %d)' % args.expected_uid)
             else:
                 unsupported_since = None

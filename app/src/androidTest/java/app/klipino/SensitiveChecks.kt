@@ -347,16 +347,25 @@ class SensitiveChecks(private val test:Instrumentation) {
             }
             verify(PrivateHistory.readOffline(context).entries.isEmpty(),"Offline access agrees with the completed durable expiry")
             verify(service.page("",0,3).getInt("total")==0,"Expired text is not pageable")
-            // With an app skipped (one that is not even installed), a copy from the test app must still name its app and be
-            // saved: if the phone's copy notice came without the source, every copy would be skipped while any app is ticked.
+            // Android 11's clipboard service lacks getPrimaryClipSource. An active exclusion must
+            // then fail closed. On Android 12+ the source must be identified on these emulators.
             val unknownBefore=service.status().getLong("unknownSourceSkipped")
             verify(service.setExcludedApps(arrayOf("com.example.x")).getBoolean("ok"),"An app that is not installed can be skipped")
             produce("Synthetic named source",false)
-            await("A copy from an app the phone names is saved while another app is skipped") { entries().any { it.getString("text")=="Synthetic named source" } }
-            val named=service.status()
-            log.append("Source detection: ${named.getString("sourceDetection")}, unknownSourceSkipped=${named.getLong("unknownSourceSkipped")}\n")
-            verify(named.getLong("unknownSourceSkipped")==unknownBefore && unknownBefore==0L && named.getString("sourceDetection")=="clip source",
-                "No copy is counted as coming from an unknown app")
+            if(Build.VERSION.SDK_INT==30) {
+                await("Android 11 counts a copy from an unidentified app") { service.status().getLong("unknownSourceSkipped")>unknownBefore }
+                verify(service.status().getString("sourceDetection")=="unavailable" && entries().isEmpty(),
+                    "With exclusions active, Android 11 keeps unidentified copies out of history")
+                verify(service.setExcludedApps(emptyArray()).getBoolean("ok"),"The last exclusion can be removed")
+                produce("Synthetic after exclusions",false)
+                await("Only the next copy is recorded") { entries().singleOrNull()?.getString("text")=="Synthetic after exclusions" }
+            } else {
+                await("A copy from an app the phone names is saved while another app is skipped") { entries().any { it.getString("text")=="Synthetic named source" } }
+                val named=service.status()
+                log.append("Source detection: ${named.getString("sourceDetection")}, unknownSourceSkipped=${named.getLong("unknownSourceSkipped")}\n")
+                verify(named.getLong("unknownSourceSkipped")==unknownBefore && unknownBefore==0L && named.getString("sourceDetection")=="clip source",
+                    "No copy is counted as coming from an unknown app")
+            }
         } finally {
             service.setExcludedApps(emptyArray())
             service.setPaused(true);service.setSensitivePolicy(DEFAULT_CAPTURE_SENSITIVE,DEFAULT_AUTO_DELETE_SENSITIVE,5);service.clearHistory()
