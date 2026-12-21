@@ -1,6 +1,10 @@
-# F-Droid publication status
+Klipino was named ClipHistory (app id app.cliphistory) until version 1.4.9.
 
-**Current release, 1 November 2026:** 1.4.5/code 15 is published on GitHub at source `329ab008db02a66aae151891b56e2db9d533d9a0`. The exact APK passed the final Pixel check and independent build/signature verification. The public-source F-Droid recipe reproduced it successfully and is submitted in [MR !50917](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/50917), branch commit `c86f77422e02a5de07ca5446c62d7c58b11541ae`. See the [current release record](release-1.4.5/FINAL_RELEASE.md) for exact artifacts, CI status and remaining compatibility limits. No merge or catalogue listing is claimed. Use the [current submission procedure](F_DROID_SUBMISSION.md); the dated notes below are historical evidence, including account-verification states that must not be assumed current.
+For Klipino, use the [current submission guide](F_DROID_SUBMISSION.md). This file records the historical ClipHistory submission only.
+
+# ClipHistory publication history
+
+**Historical release, 1 November 2026.** 1.4.5/code 15 is published on GitHub at source `329ab008db02a66aae151891b56e2db9d533d9a0`. The exact APK passed the final Pixel check and independent build/signature verification. The public-source F-Droid recipe reproduced it successfully and is submitted in [MR !50917](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/50917), branch commit `c86f77422e02a5de07ca5446c62d7c58b11541ae`. See the [1.4.5 release record](release-1.4.5/FINAL_RELEASE.md) for exact artifacts, CI status and remaining compatibility limits. No merge or catalogue listing is claimed. Use the [current submission procedure](F_DROID_SUBMISSION.md); the dated notes below are historical evidence, including account-verification states that must not be assumed current.
 
 **Historical, 1 November compatibility follow-up:** the local candidate was 1.4.4/code 14; its [qualification](release-1.4.4/RELEASE.md) supersedes the earlier local-candidate notes below. At the time of those checks, the submitted 1.3.4 pipeline had passed all nine jobs and the merge request remained open. Check the merge request for its current status.
 

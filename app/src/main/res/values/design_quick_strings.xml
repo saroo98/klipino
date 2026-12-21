@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Quick copy: the heading over the newest texts, under the row of pinned shortcuts. -->
+    <string name="quick_recent">Recent</string>
+</resources>

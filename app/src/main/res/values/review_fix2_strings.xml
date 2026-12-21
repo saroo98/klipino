@@ -1,0 +1,22 @@
+<resources>
+    <!-- The count line of the list while a search word is on: the word, and the view it is searched in. -->
+    <plurals name="matches_for"><item quantity="one">%1$,d match for “%2$s”</item><item quantity="other">%1$,d matches for “%2$s”</item></plurals>
+    <plurals name="matches_for_in"><item quantity="one">%1$,d match for “%2$s” in %3$s</item><item quantity="other">%1$,d matches for “%2$s” in %3$s</item></plurals>
+    <string name="no_match_all">Nothing saved matches “%1$s”.</string>
+    <string name="no_match_in">Nothing in %2$s matches “%1$s”.</string>
+    <!-- The question before a lower limit deletes: how much goes. -->
+    <plurals name="trim_items"><item quantity="one">%,d item</item><item quantity="other">%,d items</item></plurals>
+    <plurals name="trim_images"><item quantity="one">%d saved image</item><item quantity="other">%d saved images</item></plurals>
+    <string name="trim_body_count">This deletes %1$s now. It can’t be undone.</string>
+    <string name="trim_body_two">This deletes %1$s and %2$s now. It can’t be undone.</string>
+    <!-- After "Try again" under a history that could not be read, when it could not be read again. -->
+    <string name="retry_read_failed">Still can’t read the history. Diagnostics shows the cause.</string>
+    <!-- Selection -->
+    <string name="selection_more_title">More actions</string>
+    <!-- The full-text page of a sensitive text -->
+    <string name="sensitive_page_kept">Sensitive text. Hidden in the list.</string>
+    <string name="sensitive_page_soon">Sensitive text. Deleted in less than a minute.</string>
+    <plurals name="sensitive_page_left"><item quantity="one">Sensitive text. Deleted in %d minute.</item><item quantity="other">Sensitive text. Deleted in %d minutes.</item></plurals>
+    <!-- The question before the recorder is stopped; its button keeps the words of the row that asked. -->
+    <string name="stop_recording_question">Stop recording?</string>
+</resources>

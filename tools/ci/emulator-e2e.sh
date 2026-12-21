@@ -6,7 +6,7 @@
 #
 #   bash tools/ci/emulator-e2e.sh --serial emulator-5554 --service shizuku-adb --tier smoke
 #
-# Flow: confirm the target is an emulator; install app.cliphistory.validation and its test
+# Flow: confirm the target is an emulator; install app.klipino.validation and its test
 # APK; download the pinned official service APK and verify its SHA-256; start the service
 # from `adb shell` with the manager's own native starter; authorize the validation app
 # through the manager's real prompt (tools/ci/authorize-service.py); run
@@ -28,22 +28,22 @@
 #   --expect-avd NAME      also require this AVD name (recommended for local runs)
 #   --suite-timeout SEC    per-suite limit [600]
 #   --stop-on-failure      stop after the first failed suite (default: run all, report all)
-# The full tier includes sensitive-live: run it on a headless (-no-window) emulator, or with the
-# emulator's host clipboard sharing off, because a windowed emulator's sharing strips the
-# sensitive clip flag.
+# The live and sensitive-live suites need a headless (-no-window) emulator, or the emulator's host
+# clipboard sharing off: a windowed emulator's sharing re-posts clips, which strips the sensitive
+# clip flag and can replace the image that live copies.
 # Environment: ADB (adb binary), PYTHON (Python 3 for the authorization helper), and
 # E2E_SERVICE / E2E_TIER / E2E_SUITES as defaults for --service / --tier / --suites.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-PACKAGE='app.cliphistory.validation'
-RUNNER="$PACKAGE.test/app.cliphistory.UiSmokeInstrumentation"
+PACKAGE='app.klipino.validation'
+RUNNER="$PACKAGE.test/app.klipino.UiSmokeInstrumentation"
 KNOWN_MANAGERS=(moe.shizuku.privileged.api com.churan.shizako eu.darken.porter com.hamondev.shevery af.shizuku.plus.api)
 
 # Ordered so the suites that need the freshly authorized live service run first.
 SMOKE_SUITES=(live paused-connection settings encryption)
 FULL_SUITES=(live paused-connection sensitive-live html-port-live command-errors recovery-failures
-  recovery-pending boot-identity helper-failure settings encryption sensitive-ui html-port quick-errors
+  recovery-pending boot-identity helper-failure settings encryption sensitive-ui html-port quick-errors quick-size
   audit-navigation audit-diagnostics regression storage-threading recovery privacy onboarding
   customization accessibility ui)
 
@@ -300,10 +300,11 @@ set_adbd_mode() {
 
 # --- Target identity -------------------------------------------------------------------
 log "Target $SERIAL, service $SERVICE, tier $TIER, suites: ${suites[*]}"
-if [[ " ${suites[*]} " == *' sensitive-live '* ]]; then
+if [[ " ${suites[*]} " == *' sensitive-live '* || " ${suites[*]} " == *' live '* ]]; then
   # A windowed emulator with host clipboard sharing on re-posts clips without
-  # android.content.extra.IS_SENSITIVE. Headless (-no-window) emulators keep the flag.
-  log "Note: sensitive-live needs a headless emulator or host clipboard sharing off; otherwise expect EMULATOR_CLIPBOARD_SYNC_STRIPS_SENSITIVE_FLAG"
+  # android.content.extra.IS_SENSITIVE, and can replace a copied image. Headless
+  # (-no-window) emulators keep the clip as it was.
+  log "Note: live and sensitive-live need a headless emulator or host clipboard sharing off; otherwise expect EMULATOR_CLIPBOARD_SYNC_STRIPS_SENSITIVE_FLAG or a lost image"
 fi
 timeout 180 "$ADB" -s "$SERIAL" wait-for-device || fail_setup "$SERIAL did not appear"
 deadline=$((SECONDS + 600))

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Privacy: how sensitive text is shown and searched -->
+    <string name="hide_sensitive">Hide sensitive text</string>
+    <string name="hide_sensitive_body">History and Quick copy show “Sensitive text hidden” instead. View still shows the text.</string>
+    <string name="exclude_sensitive_search">Exclude sensitive text from search</string>
+    <string name="exclude_sensitive_search_body">Searches leave sensitive text out. It stays in your history.</string>
+    <!-- The sample row under Hide sensitive text; made-up text, never anything saved -->
+    <string name="sensitive_preview">Preview</string>
+    <string name="sensitive_preview_text" translatable="false">ExamplePassword123</string>
+    <!-- In front of the time of a sensitive text that is shown, as in "Sensitive · 3 minutes ago" -->
+    <string name="sensitive_tag">Sensitive · %1$s</string>
+    <string name="sensitive_label">Sensitive</string>
+    <!-- The full-text page of a sensitive text without a timer, when the list shows it -->
+    <string name="sensitive_page">Sensitive text.</string>
+    <!-- Don't record from: copies skipped because the phone didn't say which app made them -->
+    <plurals name="skip_apps_unknown_count"><item quantity="one">%,d copy from an unknown app skipped</item><item quantity="other">%,d copies from an unknown app skipped</item></plurals>
+    <plurals name="skip_apps_unknown_skipped"><item quantity="one">%,d copy was skipped because the phone didn’t say which app made it.</item><item quantity="other">%,d copies were skipped because the phone didn’t say which app made them.</item></plurals>
+</resources>

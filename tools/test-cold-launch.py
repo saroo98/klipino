@@ -15,7 +15,7 @@ def main():
     parser.add_argument('--serial',required=True)
     parser.add_argument('--expected-version',required=True)
     parser.add_argument('--output',type=Path,required=True)
-    args=parser.parse_args();package='app.cliphistory.validation'
+    args=parser.parse_args();package='app.klipino.validation'
     def adb(*parts):
         result=subprocess.run([args.adb,'-s',args.serial,*parts],capture_output=True,text=True,timeout=35)
         if result.returncode:raise RuntimeError(result.stderr.strip())
@@ -30,10 +30,10 @@ def main():
     for index in range(10):
         adb('shell','cmd','statusbar','collapse')
         adb('shell','am','force-stop',package)
-        result=adb('shell','am','start','-W','-a','app.cliphistory.OPEN_HISTORY','-n',package+'/app.cliphistory.ui.MainActivity')
+        result=adb('shell','am','start','-W','-a','app.klipino.OPEN_HISTORY','-n',package+'/app.klipino.ui.MainActivity')
         if 'LaunchState: COLD' not in result or 'Status: ok' not in result:raise RuntimeError('Cold launch was not reported by Android')
         total=int(re.search(r'TotalTime: (\d+)',result)[1])
-        fixture_xml='/sdcard/cliphistory-cold-validation.xml'
+        fixture_xml='/sdcard/klipino-cold-validation.xml'
         adb('shell','uiautomator','dump',fixture_xml)
         ui=adb('shell','cat',fixture_xml)
         adb('shell','rm',fixture_xml)

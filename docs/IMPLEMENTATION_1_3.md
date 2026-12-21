@@ -1,3 +1,5 @@
+Klipino was named ClipHistory (app id app.cliphistory) until version 1.4.9.
+
 # ClipHistory 1.3 implementation status
 
 Approved scope: the supplied 1.3 plan. Existing native Views, one module, Shizuku serial writer, private snapshots, and release signing identity are retained. No new production dependencies.

@@ -1,3 +1,5 @@
+Klipino was named ClipHistory (app id app.cliphistory) until version 1.4.9.
+
 # ClipHistory 1.4.7 release note
 
 Version **1.4.7 / code 17**. Candidate checked on 8 November 2026: `release/1.4.7` at `0362040` plus the version bump, changelog and docs in this commit. The final release APK is rebuilt from the tagged commit; compared with the candidate, only `META-INF/version-control-info.textproto` changes, because it records the commit. Final hashes are recorded after tagging.

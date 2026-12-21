@@ -94,9 +94,11 @@ function Install-CommandLineTools([string]$Sdk) {
 }
 function Prepare-Signing([string]$JavaHome) {
     $Directory = Join-Path $Root '.signing'
-    $Keystore = Join-Path $Directory 'cliphistory.jks'
+    # Klipino's release key. An existing key is never replaced: updates must be signed with the same key.
+    $Keystore = Join-Path $Directory 'klipino.jks'
     $PasswordFile = Join-Path $Directory 'password.txt'
     if ((Test-Path $Keystore) -and !(Test-Path $PasswordFile)) { throw 'Signing key exists but password.txt is missing. Restore the password file rather than replacing the key.' }
+    if ((Test-Path $PasswordFile) -and !(Test-Path $Keystore)) { throw 'Signing password exists but klipino.jks is missing. Restore the original key to keep updates working.' }
     if (!(Test-Path $Keystore)) {
         New-Item -ItemType Directory -Force $Directory | Out-Null
         $Bytes = New-Object byte[] 32
@@ -111,13 +113,14 @@ function Prepare-Signing([string]$JavaHome) {
         $Rule = New-Object Security.AccessControl.FileSystemAccessRule($Identity, 'FullControl', 'ContainerInherit,ObjectInherit', 'None', 'Allow')
         $Acl.AddAccessRule($Rule)
         Set-Acl -LiteralPath $Directory -AclObject $Acl
-        $env:CLIPHISTORY_SIGN_PASS = $Password
+        $env:KLIPINO_SIGN_PASS = $Password
         try {
+            # Do not redirect keytool's output: under Windows PowerShell 5.1 its stderr warning would become a terminating error.
             & (Join-Path $JavaHome 'bin\keytool.exe') -genkeypair -noprompt -keystore $Keystore -storetype JKS `
-                -alias cliphistory -keyalg RSA -keysize 3072 -validity 10000 `
-                -dname 'CN=ClipHistory Personal Build' '-storepass:env' CLIPHISTORY_SIGN_PASS '-keypass:env' CLIPHISTORY_SIGN_PASS
+                -alias klipino -keyalg RSA -keysize 3072 -validity 10000 `
+                -dname 'CN=Klipino Personal Build' '-storepass:env' KLIPINO_SIGN_PASS '-keypass:env' KLIPINO_SIGN_PASS
             if ($LASTEXITCODE -ne 0) { throw 'Personal signing key generation failed.' }
-        } finally { Remove-Item Env:\CLIPHISTORY_SIGN_PASS -ErrorAction SilentlyContinue; $Password = $null }
+        } finally { Remove-Item Env:\KLIPINO_SIGN_PASS -ErrorAction SilentlyContinue; $Password = $null }
     }
     Write-Host 'Keep .signing/ safe: the same key is needed to install future upgrades without uninstalling.'
 }
@@ -128,7 +131,7 @@ try {
     New-Item -ItemType Directory -Force $Downloads | Out-Null
     Start-Transcript -LiteralPath $Log -Force | Out-Null
     $TranscriptStarted = $true
-    Write-Host 'ClipHistory - local Android build' -ForegroundColor Cyan
+    Write-Host 'Klipino - local Android build' -ForegroundColor Cyan
     Write-Host 'Building and verifying this source project on this PC.'
     Write-Host 'This script will run the actual compilation, tests, lint and APK signing on this PC.'
     Confirm-Step 'Download missing build tools/dependencies and build here? Downloads may be several hundred megabytes'
@@ -173,16 +176,16 @@ try {
     if (!(Test-Path $UnsignedApk)) { throw 'Unsigned release APK was not produced.' }
     $Apk = Join-Path $Root 'app\build\outputs\apk\release\app-release.apk'
     $BuildTools = Join-Path $Sdk 'build-tools\36.0.0'
-    $env:CLIPHISTORY_SIGN_PASS = [IO.File]::ReadAllText((Join-Path $Root '.signing\password.txt')).Trim()
+    $env:KLIPINO_SIGN_PASS = [IO.File]::ReadAllText((Join-Path $Root '.signing\password.txt')).Trim()
     try {
         # Keep Gradle's alignment so F-Droid can copy and verify the upstream signature.
         & (Join-Path $BuildTools 'apksigner.bat') sign `
-            --ks (Join-Path $Root '.signing\cliphistory.jks') --ks-key-alias cliphistory `
-            --ks-pass env:CLIPHISTORY_SIGN_PASS --key-pass env:CLIPHISTORY_SIGN_PASS `
+            --ks (Join-Path $Root '.signing\klipino.jks') --ks-key-alias klipino `
+            --ks-pass env:KLIPINO_SIGN_PASS --key-pass env:KLIPINO_SIGN_PASS `
             --alignment-preserved true --v1-signing-enabled false --v2-signing-enabled true `
             --v3-signing-enabled true --v4-signing-enabled false --out $Apk $UnsignedApk
         if ($LASTEXITCODE -ne 0) { throw 'Release signing failed.' }
-    } finally { Remove-Item Env:\CLIPHISTORY_SIGN_PASS -ErrorAction SilentlyContinue }
+    } finally { Remove-Item Env:\KLIPINO_SIGN_PASS -ErrorAction SilentlyContinue }
     & (Join-Path $BuildTools 'apksigner.bat') verify --verbose --print-certs $Apk
     if ($LASTEXITCODE -ne 0) { throw 'APK signature verification failed.' }
     & (Join-Path $BuildTools 'zipalign.exe') -c -P 16 4 $Apk
@@ -194,7 +197,7 @@ try {
     $DeclaredPermissions = [regex]::Matches($Permissions, "uses-permission(?:-sdk-\d+)?: name='([^']+)'")
     $AllowedPermissions = @('moe.shizuku.manager.permission.API_V23', 'com.hamondev.shevery.permission.PRIVILEGED_API', 'android.permission.FOREGROUND_SERVICE',
         'android.permission.FOREGROUND_SERVICE_SPECIAL_USE', 'android.permission.POST_NOTIFICATIONS',
-        'android.permission.RECEIVE_BOOT_COMPLETED')
+        'android.permission.RECEIVE_BOOT_COMPLETED', 'android.permission.USE_BIOMETRIC')
     foreach ($Permission in $DeclaredPermissions) {
         if ($Permission.Groups[1].Value -notin $AllowedPermissions) {
             throw "Unexpected permission in built APK: $($Permission.Groups[1].Value)"
@@ -207,10 +210,10 @@ try {
     }
     $Version = [regex]::Match([IO.File]::ReadAllText((Join-Path $Root 'app/build.gradle.kts')), 'versionName\s*=\s*"([^"]+)"').Groups[1].Value
     if (!$Version) { throw 'Release version is missing.' }
-    $Result = Join-Path $Root "ClipHistory-$Version.apk"
+    $Result = Join-Path $Root "Klipino-$Version.apk"
     Copy-Item -Force $Apk $Result
     $Digest = (Get-FileHash $Result -Algorithm SHA256).Hash.ToLowerInvariant()
-    [IO.File]::WriteAllText("$Result.sha256", "$Digest  ClipHistory-$Version.apk`n", [Text.Encoding]::ASCII)
+    [IO.File]::WriteAllText("$Result.sha256", "$Digest  Klipino-$Version.apk`n", [Text.Encoding]::ASCII)
     Write-Host ''
     Write-Host 'APK built, tested at the JVM level, linted and signature/permission-checked.' -ForegroundColor Green
     Write-Host $Result

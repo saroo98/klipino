@@ -1,3 +1,5 @@
+Klipino was named ClipHistory (app id app.cliphistory) until version 1.4.9.
+
 # ClipHistory 1.3.0 coverage
 
 Verified during implementation on 2026-09-30. Results apply to the named configurations and flows. Older 1.2 results are historical.

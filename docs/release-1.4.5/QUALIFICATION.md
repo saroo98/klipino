@@ -1,3 +1,5 @@
+Klipino was named ClipHistory (app id app.cliphistory) until version 1.4.9.
+
 # ClipHistory 1.4.5 initial qualification
 
 This is the retained initial-candidate record. The later package-update recovery fix and its exact build are recorded in [FINAL_QUALIFICATION.md](FINAL_QUALIFICATION.md). Results below remain tied to the initial hashes; they are not silently reassigned to the later APK.

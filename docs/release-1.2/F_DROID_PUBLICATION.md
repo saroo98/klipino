@@ -1,3 +1,5 @@
+Klipino was named ClipHistory (app id app.cliphistory) until version 1.4.9.
+
 # F-Droid publication handoff
 
 Repository: https://github.com/saroo98/cliphistory-android

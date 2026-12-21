@@ -1,3 +1,5 @@
+Klipino was named ClipHistory (app id app.cliphistory) until version 1.4.9.
+
 # ClipHistory 1.2 release
 
 The owner authorised fixing the audit findings, creating a public source repository, and delivering an APK prepared for F-Droid. The release keeps the existing native Android interface, private storage format and signing identity.

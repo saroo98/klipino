@@ -1,3 +1,5 @@
+Klipino was named ClipHistory (app id app.cliphistory) until version 1.4.9.
+
 # Clipboard access notice: local investigation
 
 On 1 November 2026, a Pixel 8 Pro running Android 17 displayed “Shell pasted from your clipboard” during ClipHistory 1.4.1's connection test. Android's clipboard service logged the same message. A separate synthetic copy from another app produced the same notice while production recording was paused. The original eligible clipboard and production pause state were restored after both tests.

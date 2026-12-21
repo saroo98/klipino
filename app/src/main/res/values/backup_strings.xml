@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Backup & export: sensitive text in encrypted backups. -->
+    <string name="backup_sensitive">Include sensitive text</string>
+    <string name="backup_sensitive_body">Include passwords and other sensitive text in encrypted backups. Turn this off to exclude them. Deleting sensitive text from history doesn’t remove it from older backups.</string>
+    <string name="backup_sensitive_notice_title">Include sensitive text in backups?</string>
+    <string name="backup_sensitive_notice_body">Your automatic backups leave out passwords and other sensitive text. Include it from the next backup on? You can change this later with Include sensitive text.</string>
+    <string name="backup_sensitive_include">Include</string>
+
+    <!-- Ordinary exports: the confirmation when sensitive text is in scope. -->
+    <string name="export_title_text">Export text file</string>
+    <string name="export_title_csv">Export spreadsheet</string>
+    <string name="export_title_json">Export data file</string>
+    <plurals name="export_count"><item quantity="one">%,d item will be exported.</item><item quantity="other">%,d items will be exported.</item></plurals>
+    <plurals name="export_sensitive_excluded"><item quantity="one">%,d sensitive entry will be excluded.</item><item quantity="other">%,d sensitive entries will be excluded.</item></plurals>
+    <plurals name="export_sensitive_included"><item quantity="one">Includes %,d sensitive entry.</item><item quantity="other">Includes %,d sensitive entries.</item></plurals>
+    <string name="export_all_sensitive">All of these entries are sensitive. Turn on Include sensitive text to export them.</string>
+    <string name="export_sensitive_warning">Anyone who can open this file will be able to read any passwords and other sensitive text you include.</string>
+    <string name="export_sensitive_warning_on">Anyone who can open this file will be able to read the included passwords and other sensitive text.</string>
+
+    <!-- Restore: the chosen file, what it holds, and what happened. -->
+    <string name="restore_choose_other">Choose another file</string>
+    <plurals name="restore_summary_texts"><item quantity="one">%,d ordinary text</item><item quantity="other">%,d ordinary texts</item></plurals>
+    <plurals name="restore_summary_sensitive"><item quantity="one">%,d sensitive entry</item><item quantity="other">%,d sensitive entries</item></plurals>
+    <plurals name="restore_summary_folders"><item quantity="one">%,d folder</item><item quantity="other">%,d folders</item></plurals>
+    <plurals name="restore_summary_pinned"><item quantity="one">%,d pinned entry</item><item quantity="other">%,d pinned entries</item></plurals>
+    <string name="restore_summary_settings">App settings and preferences</string>
+    <string name="restore_summary_duplicates">Matching entries are combined.</string>
+    <string name="restore_summary_repeats">This backup contains repeated texts. To keep each copy, Klipino may switch to “Skip only consecutive repeats”.</string>
+    <string name="restore_kept_repeats">To keep each copy, Duplicate handling changed to “Skip only consecutive repeats”.</string>
+    <string name="restore_done_title">Restore finished</string>
+    <plurals name="restore_expired"><item quantity="one">%,d sensitive entry past its deletion time skipped</item><item quantity="other">%,d sensitive entries past their deletion time skipped</item></plurals>
+    <plurals name="restore_refused"><item quantity="one">%1$,d sensitive entry skipped: %2$s is on</item><item quantity="other">%1$,d sensitive entries skipped: %2$s is on</item></plurals>
+    <string name="restore_settings_done">Settings restored.</string>
+    <string name="restore_settings_app_only">App settings restored. History settings weren’t changed.</string>
+    <string name="restore_alerts_blocked">Alert if recording stops is on, but notifications are off for Klipino. Allow them in the phone’s settings to get alerts.</string>
+    <string name="restore_settings_failed">Some settings couldn’t be restored.</string>
+    <string name="restore_kept">Kept as set on this phone: %1$s.</string>
+    <string name="restore_kept_limits">Kept as set on this phone, so nothing is deleted: %1$s.</string>
+    <string name="restore_lock_needs_screen_lock">App lock needs a screen lock on this phone first.</string>
+    <plurals name="restore_apps_missing"><item quantity="one">%,d app in Don’t record from isn’t installed on this phone.</item><item quantity="other">%,d apps in Don’t record from aren’t installed on this phone.</item></plurals>
+    <string name="restore_auto_backup_again">Automatic backups were on. To keep them, turn on Back up automatically and choose a folder on this phone.</string>
+    <string name="restore_name_image_limit">Image limit</string>
+    <string name="restore_name_backup_sensitive_off">Include sensitive text (off)</string>
+    <string name="restore_name_skip_off">Skip passwords and other sensitive text (off)</string>
+    <string name="restore_name_auto_delete_off">Auto-delete sensitive text (off)</string>
+    <string name="backup_only_sensitive">These entries are all sensitive. To back them up, turn on Include sensitive text in Backup &amp; export.</string>
+</resources>

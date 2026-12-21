@@ -1,4 +1,68 @@
-# Current release: ClipHistory 1.4.5
+Klipino was named ClipHistory (app id app.cliphistory) until version 1.4.9.
+
+# Verify Klipino 2.0.0
+
+The signed APK for `app.klipino` has version code 21 and requires Android 11 or newer. Match it to tag `v2.0.0` using the checks below. The planned [release asset](https://github.com/saroo98/klipino/releases/download/v2.0.0/Klipino.apk) is available only after publication. The [release record](docs/release-2.0.0/RELEASE.md) separates local checks from earlier [device tests](DEVICE_TESTS.md).
+
+| What | Expected SHA-256 |
+|---|---|
+| `Klipino.apk` | `29e304996cef9c7d6c4b1cf569fb09e8b13b61e9cc845d8f50c7452de4a54666` |
+| Signing certificate (APK Signature Scheme v3) | `daa1229f6dc205668ccb0ffe53966110b8bef5ea69dcca1e8d8cdfc8cdbb366f` |
+| Unsigned build of `v2.0.0` | `209c39ed2e6bef58c2f3854db59bc237da736291b87e33d40cbbafa1c3993a7c` |
+
+Klipino 2.0.0 uses the same signing key as Klipino 1.5.0. ClipHistory 1.4.9 and older used another key and the application ID `app.cliphistory`, so 2.0.0 installs as a new app next to ClipHistory and does not update it.
+
+## Check the APK
+
+The file's hash, on Linux or macOS, and on Windows in PowerShell (which prints it in capitals):
+
+```sh
+sha256sum Klipino.apk
+Get-FileHash -Algorithm SHA256 Klipino.apk
+```
+
+The certificate, with `apksigner` from the Android Build Tools:
+
+```sh
+apksigner verify --verbose --print-certs Klipino.apk
+```
+
+It should print `Verified using v3 scheme (APK Signature Scheme v3): true` and `Signer #1 certificate SHA-256 digest: daa1229f6dc205668ccb0ffe53966110b8bef5ea69dcca1e8d8cdfc8cdbb366f`.
+
+## Build the same APK
+
+The Windows and Linux builds from the same tag produce identical unsigned bytes. Applying the release signature to that unsigned APK reproduces the file above byte for byte. The local F-Droid build used a clone of the tagged source and the signed reference served on loopback. Repeat verification against the public URLs after publication.
+
+1. Clone the repository and check out the tag. The APK records no Git revision, so a later documentation commit or a source archive of the release builds the same APK.
+
+   ```sh
+   git clone https://github.com/saroo98/klipino.git
+   cd klipino
+   git checkout v2.0.0
+   ```
+
+2. Build it unsigned with the toolchain pinned in [BUILDING.md](BUILDING.md) (JDK 17, platform android-37.0, Build Tools 36.0.0):
+
+   ```sh
+   ./gradlew --no-daemon -PunsignedRelease :app:assembleRelease
+   ```
+
+   `app/build/outputs/apk/release/app-release-unsigned.apk` should have the unsigned SHA-256 above.
+
+3. Copy the release signature onto it with F-Droid's [apksigcopier](https://github.com/obfusk/apksigcopier) and compare:
+
+   ```sh
+   apksigcopier copy Klipino.apk app/build/outputs/apk/release/app-release-unsigned.apk Klipino-rebuilt.apk
+   sha256sum Klipino-rebuilt.apk
+   ```
+
+   The hash should be the APK's SHA-256 above.
+
+# ClipHistory 1.4.9
+
+ClipHistory 1.4.9, the last release under the former name, has its checks in the [1.4.9 release note](docs/release-1.4.9/RELEASE.md).
+
+# Last full release record: ClipHistory 1.4.5
 
 Published on 1 November 2026: **1.4.5/code 15**, minimum API 30, source `329ab008db02a66aae151891b56e2db9d533d9a0`. The [release record](docs/release-1.4.5/FINAL_RELEASE.md) identifies the exact public APK, reproducible builds, final Pixel check and F-Droid status. The [candidate qualification](docs/release-1.4.5/FINAL_QUALIFICATION.md) retains the broader matrix and its distinct artifact hashes. See the [reusable F-Droid guide](docs/F_DROID_ANDROID_GUIDE.md). Earlier evidence remains in [the 1.4.4 release record](docs/release-1.4.4/FINAL_RELEASE.md).
 
@@ -39,7 +103,7 @@ Package `app.cliphistory`, code 4, minimum API 34, compile/target API 37. Result
 
 The [release report](docs/release-1.3/RELEASE.md) records digests, commands, selected evidence and bounded assessments: overall **87/100**, publication preparation **85/100**. These are engineering judgments, not certification or F-Droid approval.
 
-At 1.3.0 the app requested exactly Shizuku access, foreground-service, special-use foreground-service, notifications and boot-completed permissions; 1.4.5 adds Shevery’s access permission. It has no internet/overlay/accessibility-service/keyboard permissions. History is private and excluded from backup. Screenshots default to blocked and can be enabled separately from Recents privacy.
+At 1.3.0 the app requested exactly Shizuku access, foreground-service, special-use foreground-service, notifications and boot-completed permissions; 1.4.5 adds Shevery’s access permission. It has no internet/overlay/accessibility-service/keyboard permissions. History is private and excluded from backup. At 1.3.0 screenshots defaulted to blocked and could be enabled separately from Recents privacy; from 2.0.0 they are allowed unless Block screenshots is on.
 
 No zero latency, universal success, exhaustive TalkBack audio traversal, kernel wakeup count, multi-day battery soak or every-OEM coverage is claimed. Non-root Shizuku must be restarted after reboot. Unknown owner-stop descriptions fail closed. F-Droid inclusion and main-server verification are external decisions.
 

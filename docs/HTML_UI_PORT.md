@@ -1,3 +1,5 @@
+Klipino was named ClipHistory (app id app.cliphistory) until version 1.4.9.
+
 # HTML UI refinements ported to Android 1.3.3
 
 The reviewed HTML refinements are implemented in the existing native Android Views application. The signed **ClipHistory 1.3.3 / version code 7** APK was installed successfully as an in-place update on the connected Pixel 8 Pro on 2026-10-01. This is a local delivery, not a new public release or F-Droid acceptance claim.
@@ -82,6 +84,6 @@ Signing reused the existing local identity through environment-backed password a
 
 ## Evidence and completion limits
 
-The controlled 2026-10-01 runtime checks above used native 1.3.3 code before its publication source freeze. Selected synthetic native render captures are upstream in `fastlane/metadata/android/en-US/images/phoneScreenshots/`. They contain no personal clipboard content or physical-device media. Full logs and private media are retained locally. Exact-source build and scanner evidence is separate in `F_DROID_PUBLICATION.md`.
+The controlled 2026-10-01 runtime checks above used native 1.3.3 code before its publication source freeze. The store screenshots in `fastlane/metadata/android/en-US/images/phoneScreenshots/` are no longer those captures: they are real screenshots of Klipino 1.5.0 on an Android 17 emulator with a made-up history. They contain no personal clipboard content or physical-device media. Full logs and private media are retained locally. Exact-source build and scanner evidence is separate in `F_DROID_PUBLICATION.md`.
 
 The UI port, local release build and phone update passed the stated checks. This does not certify spoken TalkBack/Switch Access, every OEM, tablets/foldables, long-term battery use, long idle/cold-launch performance, every source application's capture or F-Droid acceptance. API 34 was not rerun for this port. No perfect score or universal zero latency is inferred.

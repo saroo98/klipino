@@ -1,3 +1,5 @@
+Klipino was named ClipHistory (app id app.cliphistory) until version 1.4.9.
+
 # Physical-phone and F-Droid recheck
 
 Checked **31 October 2026**. **The focused Pixel checks passed. The HyperOS report and publication gates remain open.** This is verification of the existing 1.4.1 candidate, not a new sensitive-capture implementation or a new release.

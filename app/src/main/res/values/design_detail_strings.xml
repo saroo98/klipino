@@ -1,0 +1,10 @@
+<resources>
+    <!-- Setup guide: the steps the phone confirms, folded into one row for someone who has set Klipino up before -->
+    <string name="design_detail_completed_steps">Completed steps</string>
+    <plurals name="design_detail_completed_count">
+        <item quantity="one">Step %d is done</item>
+        <item quantity="other">Steps 1 to %d are done</item>
+    </plurals>
+    <!-- Names a part of Setup help, so the page drawn again returns to the same place -->
+    <item type="id" name="help_place"/>
+</resources>

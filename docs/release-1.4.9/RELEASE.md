@@ -1,3 +1,5 @@
+Klipino was named ClipHistory (app id app.cliphistory) until version 1.4.9.
+
 # ClipHistory 1.4.9 release note
 
 Version **1.4.9 / code 19**. This release changes only Setup help and the setup wording. The recorder, storage, permissions and signing key are unchanged from 1.4.8. Final hashes are recorded after tagging.

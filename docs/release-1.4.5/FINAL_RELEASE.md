@@ -1,3 +1,5 @@
+Klipino was named ClipHistory (app id app.cliphistory) until version 1.4.9.
+
 # ClipHistory 1.4.5 release verification
 
 Verified 1 November 2026. Version 1.4.5/code 15 is published on [GitHub](https://github.com/saroo98/cliphistory-android/releases/tag/v1.4.5). F-Droid inclusion is a separate maintainer decision; see the [existing submission](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/50917).

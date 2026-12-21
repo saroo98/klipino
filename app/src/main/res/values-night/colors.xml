@@ -1,12 +1,15 @@
 <resources>
     <color name="canvas">#151B17</color>
     <color name="surface">#202923</color>
-    <color name="secondary_surface">#28322B</color>
+    <color name="secondary_surface">#303C34</color>
     <color name="ink">#EDF2EB</color>
     <color name="muted">#AFBBAF</color>
     <color name="divider">#364239</color>
+    <color name="outline">#627467</color>
     <color name="accent">#B2D2B7</color>
     <color name="on_accent">#18271D</color>
     <color name="selected">#334C3A</color>
     <color name="danger">#F0AAA0</color>
+    <color name="search_mark">#B2D2B7</color>
+    <color name="inverse_accent">#365F4B</color>
 </resources>

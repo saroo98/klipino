@@ -1,0 +1,8 @@
+<resources>
+    <!-- How several items are put together when copied, shared or merged -->
+    <string name="join_items">Between several items</string>
+    <string name="join_items_body">Used when you copy, share or merge several items together. Nothing is added to a single item.</string>
+    <string name="separator_bullet">Bullet (•)</string>
+    <string name="separator_dash">Dash (-)</string>
+    <string name="separator_number">Number (1. 2. 3.)</string>
+</resources>

@@ -31,7 +31,7 @@ def main():
         raise RuntimeError("Invalid manager package name")
     if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_.:-]*", args.server_process):
         raise RuntimeError("Invalid server process name")
-    package = "app.cliphistory.validation"
+    package = "app.klipino.validation"
 
     def adb(*parts):
         # ADB joins shell arguments. Quote for Android's shell so canary spaces stay exact.
@@ -42,7 +42,7 @@ def main():
         return completed.stdout.strip()
 
     if not args.serial.startswith("emulator-") or not adb("emu", "avd", "name").splitlines()[0].startswith("ClipHistory13_"):
-        raise RuntimeError("Destructive lifecycle tests require this task's disposable ClipHistory13 emulator")
+        raise RuntimeError("Destructive lifecycle tests require this task's disposable Klipino13 emulator")
     identity = adb("shell", "pm", "list", "packages", "-U", package)
     match = re.search(r"^package:" + re.escape(package) + r" uid:(\d+)$", identity, re.M)
     if not match:
@@ -68,14 +68,14 @@ def main():
     observations["manager_package"] = args.manager_package
     observations["server_process"] = args.server_process
     def ui_tree():
-        adb("shell","uiautomator","dump","/sdcard/cliphistory-lifecycle.xml")
-        return ET.fromstring(adb("shell","cat","/sdcard/cliphistory-lifecycle.xml"))
+        adb("shell","uiautomator","dump","/sdcard/klipino-lifecycle.xml")
+        return ET.fromstring(adb("shell","cat","/sdcard/klipino-lifecycle.xml"))
 
     def find_label(tree,label):
         return next((n for n in tree.iter("node") if label in (n.get("text"),n.get("content-desc"))),None)
     def find_task(tree):
         # Launcher can predict this app on Home; that shortcut is not a Recents task.
-        return next((n for n in tree.iter("node") if n.get("content-desc")=="ClipHistory validation" and not n.get("text")),None)
+        return next((n for n in tree.iter("node") if n.get("content-desc")=="Klipino validation" and not n.get("text")),None)
 
     def tap(node):
         values=list(map(int,re.findall(r"\d+",node.get("bounds",""))))
@@ -96,7 +96,7 @@ def main():
         # Starting/finishing instrumentation force-stops its target on Android.
         # Observe the acknowledged recorder status without opening menus during
         # the post-boot activity transition. Capture behavior is checked below.
-        adb("shell","am","start","-W","-a","app.cliphistory.OPEN_HISTORY","-n",package+"/app.cliphistory.ui.MainActivity")
+        adb("shell","am","start","-W","-a","app.klipino.OPEN_HISTORY","-n",package+"/app.klipino.ui.MainActivity")
         deadline=time.monotonic()+25
         while time.monotonic()<deadline:
             tree=ui_tree()
@@ -105,12 +105,12 @@ def main():
                 return {"paused":False}
         raise RuntimeError("Acknowledged recorder status is not visible")
     def produce(value):
-        component=package+".test/app.cliphistory.SyntheticClipboardActivity"
-        adb("shell","am","start","-W","-n",component,"-a","app.cliphistory.test.WRITE_SYNTHETIC","--es","text",value)
+        component=package+".test/app.klipino.SyntheticClipboardActivity"
+        adb("shell","am","start","-W","-n",component,"-a","app.klipino.test.WRITE_SYNTHETIC","--es","text",value)
         deadline=time.monotonic()+10
         while find_label(ui_tree(),"Synthetic text copied") is None:
             if time.monotonic()>deadline:raise RuntimeError("Synthetic producer did not complete its foreground copy")
-        adb("shell","am","start","-W","-n",component,"-a","app.cliphistory.test.READ_HASH")
+        adb("shell","am","start","-W","-n",component,"-a","app.klipino.test.READ_HASH")
         expected="Clipboard SHA-256: "+hashlib.sha256(value.encode("utf-8")).hexdigest()
         deadline=time.monotonic()+10
         while find_label(ui_tree(),expected) is None:
@@ -121,15 +121,15 @@ def main():
         if not helper:raise RuntimeError("Independent recorder must already be active")
         # A new PID can appear before encrypted attachment and listener registration.
         # Wait for the acknowledged recorder state before supplying the test event.
-        adb("shell","am","start","-W","-a","app.cliphistory.OPEN_HISTORY","-n",package+"/app.cliphistory.ui.MainActivity")
+        adb("shell","am","start","-W","-a","app.klipino.OPEN_HISTORY","-n",package+"/app.klipino.ui.MainActivity")
         deadline=time.monotonic()+25
-        while find_label(ui_tree(),"Listening") is None:
+        while not any(find_label(tree,label) is not None for tree in [ui_tree()] for label in ("Listening","Recording")):
             if time.monotonic()>deadline:raise RuntimeError("Recovered recorder did not acknowledge listener readiness")
         if processes().get(package+":clipboard")!=helper:raise RuntimeError("Recorder changed before capture verification")
         observations["listener_ready_before_copy"]=True
         canary = "Synthetic recovered " + args.mode + " " + uuid.uuid4().hex
         produce(canary)
-        adb("shell","am","start","-W","-a","app.cliphistory.OPEN_HISTORY","-n",package+"/app.cliphistory.ui.MainActivity")
+        adb("shell","am","start","-W","-a","app.klipino.OPEN_HISTORY","-n",package+"/app.klipino.ui.MainActivity")
         deadline = time.monotonic() + 15
         while time.monotonic() < deadline:
             if find_label(ui_tree(),canary) is not None:
@@ -139,7 +139,7 @@ def main():
             time.sleep(0.2)
         raise RuntimeError("Recovered process did not capture the synthetic canary")
     if args.mode=="start":
-        adb("shell","am","start","-W","-a","app.cliphistory.OPEN_HISTORY","-n",package+"/app.cliphistory.ui.MainActivity")
+        adb("shell","am","start","-W","-a","app.klipino.OPEN_HISTORY","-n",package+"/app.klipino.ui.MainActivity")
         deadline=time.monotonic()+40
         pressed=False
         while time.monotonic()<deadline:
@@ -149,24 +149,36 @@ def main():
                 tap(labels["Close app"])
                 observations["dismissed_emulator_launcher_anr"]=True
                 continue
-            if "Listening" in labels or "Paused" in labels or "Recording paused" in labels:
+            if "Listening" in labels or "Recording" in labels or "Paused" in labels or "Recording paused" in labels:
                 observations["explicit_start_connected"]=True
                 break
-            target=next((labels[label] for label in ("Continue","Not now","Start recorder","Reconnect","Connect") if label in labels),None)
-            if target is not None and (target.get("text") in ("Continue","Not now") or not pressed):
+            target=next((labels[label] for label in ("Allow","Continue","Not now","Start recorder","Reconnect","Connect") if label in labels),None)
+            if target is not None and (target.get("text") in ("Allow","Continue","Not now") or not pressed):
                 tap(target)
-                pressed=target.get("text") not in ("Continue","Not now")
+                pressed=target.get("text") not in ("Allow","Continue","Not now")
             time.sleep(0.2)
         else:
             raise RuntimeError("Explicit UI start did not connect; authorize Shizuku first")
-        requested={"Automatic recovery":args.automatic,"Resume after reboot":args.after_boot,"Pause recording":args.pause}
+        # In page order, so each switch is reached by scrolling on from the one before.
+        requested={"Pause recording":args.pause,"Automatic recovery":args.automatic,"Resume after reboot":args.after_boot}
         if any(requested.values()):
             tap(find_label(ui_tree(),"More options"));tap(find_label(ui_tree(),"Settings"))
+            width,height=map(int,re.findall(r"\d+",adb("shell","wm","size").splitlines()[-1]))
             for label,value in requested.items():
                 if value is None:
                     continue
-                node=find_label(ui_tree(),label)
-                if node is None or node.get("class")!="android.widget.Switch":
+                node=None
+                for step in range(48):
+                    node=find_label(ui_tree(),label)
+                    if node is not None and node.get("class")=="android.widget.Switch":
+                        bounds=list(map(int,re.findall(r"\d+",node.get("bounds",""))))
+                        if height*.15<(bounds[1]+bounds[3])/2<height*.85:break
+                    node=None
+                    # Down the page first, then back up: the wanted switch may be above or below.
+                    start,end=(.7,.45) if step<24 else (.4,.65)
+                    adb("shell","input","swipe",str(width//2),str(int(height*start)),str(width//2),str(int(height*end)),"500")
+                    time.sleep(0.5)
+                if node is None:
                     raise RuntimeError("Expected native setting is not visible: "+label)
                 desired="true" if value=="on" else "false"
                 if node.get("checked")==desired:
@@ -192,16 +204,16 @@ def main():
         old_record=adb("shell","run-as",package,"sha256sum","no_backup/history-key.bin").split()[0]
         if adb("shell","pm","clear",package)!="Success":raise RuntimeError("Validation storage was not cleared")
         observations["helper_survived_storage_clear"]=processes().get(package+":clipboard")==old_helper
-        adb("shell","am","start","-W","-n",package+"/app.cliphistory.ui.MainActivity")
+        adb("shell","am","start","-W","-n",package+"/app.klipino.ui.MainActivity")
         deadline=time.monotonic()+45
         pressed=False
         while time.monotonic()<deadline:
             tree=ui_tree()
             if find_label(tree,"Listening") is not None and find_label(tree,"0 / 100 saved") is not None:break
-            target=next((find_label(tree,label) for label in ("Continue","Not now","Start recorder","Reconnect","Connect")
+            target=next((find_label(tree,label) for label in ("Allow","Continue","Not now","Start recorder","Reconnect","Connect")
                          if find_label(tree,label) is not None),None)
-            if target is not None and (target.get("text") in ("Continue","Not now") or not pressed):
-                tap(target);pressed=target.get("text") not in ("Continue","Not now")
+            if target is not None and (target.get("text") in ("Allow","Continue","Not now") or not pressed):
+                tap(target);pressed=target.get("text") not in ("Allow","Continue","Not now")
         else:raise RuntimeError("Fresh cleared store did not connect with empty history")
         if processes().get(package+":clipboard")==old_helper:raise RuntimeError("Previous in-memory recorder survived fresh attachment")
         new_record=adb("shell","run-as",package,"sha256sum","no_backup/history-key.bin").split()[0]
@@ -266,7 +278,7 @@ def main():
     elif args.mode=="recents":
         helper=before.get(package+":clipboard")
         if not helper:raise RuntimeError("Validation helper must be active")
-        adb("shell","am","start","-W","-n",package+"/app.cliphistory.ui.MainActivity")
+        adb("shell","am","start","-W","-n",package+"/app.klipino.ui.MainActivity")
         deadline=time.monotonic()+10
         while find_label(ui_tree(),"More options") is None:
             if time.monotonic()>deadline:raise RuntimeError("Validation activity did not become foreground before Recents")

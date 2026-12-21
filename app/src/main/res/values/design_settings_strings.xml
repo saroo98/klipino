@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Section headings of Settings -->
+    <string name="settings_history_backup">History &amp; backup</string>
+    <string name="settings_setup_battery">Setup &amp; battery</string>
+    <string name="settings_copying_viewing">Copying &amp; viewing</string>
+    <string name="settings_sensitive_text">Sensitive text</string>
+    <string name="settings_screen_access">Screen &amp; access</string>
+    <!-- Section headings of the Quick copy page -->
+    <string name="quick_options_behaviour">Behaviour</string>
+    <string name="quick_options_layout">Layout</string>
+    <string name="quick_options_search">Search &amp; filters</string>
+    <!-- Section headings of the Home screen widget page -->
+    <string name="widget_options_content">Content</string>
+    <!-- The small made-up widget on its page of choices: its label, and what it lists. Nothing in it is real history. -->
+    <string name="widget_example">Example</string>
+    <string name="widget_example_pinned_title">Weekend shopping</string>
+    <string name="widget_example_pinned_text">Milk, eggs, bread, two lemons, coffee beans, rice and something for Sunday</string>
+    <string name="widget_example_recent">See you at the station at seven. I will wait by the north entrance with the tickets</string>
+</resources>

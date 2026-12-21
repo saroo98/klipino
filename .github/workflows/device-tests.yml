@@ -5,7 +5,7 @@
 #   shizako-root checks the deliberate refusal of a root (UID 0) server: refusal message shown,
 #   no recorder helper started, clipboard not cleared (Android clears it when root reads it).
 #
-# Only the isolated app.cliphistory.validation build and synthetic data are used, on disposable
+# Only the isolated app.klipino.validation build and synthetic data are used, on disposable
 # google_apis x86_64 emulators. Service APKs are the projects' official GitHub release assets,
 # verified against pinned SHA-256 digests (tools/ci/fetch-service-apk.sh). Never signs, no secrets.
 # The device logic lives in tools/ci/emulator-e2e.sh so it can be run locally as well.
@@ -66,8 +66,8 @@ jobs:
       - name: Stage APKs
         run: |
           mkdir -p validation-apks
-          cp app/build/outputs/apk/debug/app-debug.apk validation-apks/cliphistory-validation.apk
-          cp app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk validation-apks/cliphistory-validation-test.apk
+          cp app/build/outputs/apk/debug/app-debug.apk validation-apks/klipino-validation.apk
+          cp app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk validation-apks/klipino-validation-test.apk
           (cd validation-apks && sha256sum ./*.apk | tee SHA256SUMS)
 
       - name: Fetch pinned service APKs once for all emulator jobs
@@ -162,13 +162,13 @@ jobs:
           # pixel_6 (1080 x 2400, 420 dpi) matches the local 1.4.6 audit AVDs. The runner image's
           # command-line tools 12.0 have no pixel_8_pro profile, so AVD creation failed with it.
           profile: pixel_6
-          avd-name: cliphistory-ci
+          avd-name: klipino-ci
           cores: 4
           ram-size: 4096M # current emulators raise smaller google_apis AVDs to 4096 MB anyway
           disk-size: 6144M
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
           disable-animations: true
-          script: bash tools/ci/emulator-e2e.sh --serial emulator-5554 --expect-avd cliphistory-ci --apk validation-apks/cliphistory-validation.apk --test-apk validation-apks/cliphistory-validation-test.apk --service-cache validation-apks/service-apk --output reports/ci/device
+          script: bash tools/ci/emulator-e2e.sh --serial emulator-5554 --expect-avd klipino-ci --apk validation-apks/klipino-validation.apk --test-apk validation-apks/klipino-validation-test.apk --service-cache validation-apks/service-apk --output reports/ci/device
 
       - name: Upload device results
         if: ${{ !cancelled() }}

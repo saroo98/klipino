@@ -9,6 +9,27 @@ import shlex
 import subprocess
 import time
 
+# These suites end with one PASS sentence instead of a "PASS <n> ... assertions" count.
+SENTENCE_SUITES = {'keystore-device-probe', 'phone-observe', 'fork-discovery', 'fork-stopped', 'fork-ambiguous'}
+
+
+def completion(suite, output):
+    """The suite's completion line, or None if it failed or never finished.
+
+    Without -r, `am instrument -w` prints the runner's final result stream last, so a finished
+    suite's last line is a PASS line. A crash ends with shortMsg and a status code instead, and
+    a FAIL is printed by the runner itself.
+    """
+    if re.search(r'^FAIL(?:\s|:)|shortMsg=|Process crashed|INSTRUMENTATION_FAILED', output, re.M):
+        return None
+    lines = [line.strip() for line in output.splitlines() if line.strip()]
+    if not lines or not lines[-1].startswith('PASS'):
+        return None
+    counted = re.findall(r'^PASS(?:\s+\d+.*assertions.*|:\s+\d+.*assertions\..*)$', output, re.M)
+    if counted:
+        return counted[-1]
+    return lines[-1] if suite in SENTENCE_SUITES else None
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -25,7 +46,7 @@ def main():
     args = parser.parse_args()
     if not re.fullmatch(r'[A-Za-z]\w*(?:\.[A-Za-z]\w*)+', args.manager_package):
         raise RuntimeError('Invalid manager package name')
-    package = 'app.cliphistory.validation'
+    package = 'app.klipino.validation'
 
     def adb(*parts, timeout=50):
         command = ['shell', shlex.join(parts[1:])] if parts and parts[0] == 'shell' else list(parts)
@@ -42,7 +63,7 @@ def main():
     owned.update({f'ClipHistoryCompat_API{api}_20261031': api for api in (30, 31, 32, 35)})
     owned.update({'ClipHistoryExpanded_API33_20261031': 33, 'ClipHistoryExpanded_API361_20261031': 36})
     if avd not in owned:
-        raise RuntimeError('This is not an owned ClipHistory disposable AVD')
+        raise RuntimeError('This is not an owned Klipino disposable AVD')
     api = int(adb('shell', 'getprop', 'ro.build.version.sdk'))
     if owned[avd] != api:
         raise RuntimeError('AVD name and running API level disagree')
@@ -69,15 +90,16 @@ def main():
     for suite in args.suite:
         started = time.monotonic()
         try:
+            # fork-stopped checks that the shortcut opens the manager under test.
+            manager = ['-e', 'expected_manager', args.manager_package] if suite == 'fork-stopped' else []
             result = adb('shell', 'am', 'instrument', '-w', '-e', 'suite', suite, '-e', 'theme', args.theme,
-                         '-e', 'tilePage', '4',
-                         package + '.test/app.cliphistory.UiSmokeInstrumentation', timeout=240)
+                         '-e', 'tilePage', '4', *manager,
+                         package + '.test/app.klipino.UiSmokeInstrumentation', timeout=240)
             (args.output / (suite + '.txt')).write_text(result + '\n', encoding='utf-8')
-            failed = re.search(r'^FAIL(?:\s|:)|shortMsg=|Process crashed|INSTRUMENTATION_FAILED', result, re.M)
-            summary = re.findall(r'^PASS(?:\s+\d+.*assertions.*|:\s+\d+.*assertions\..*)$', result, re.M)
-            if failed or not summary:
+            summary = completion(suite, result)
+            if not summary:
                 raise RuntimeError('Acceptance suite failed or never completed; inspect its saved log')
-            row = {'suite': suite, 'passed': True, 'summary': summary[-1],
+            row = {'suite': suite, 'passed': True, 'summary': summary,
                    'seconds': round(time.monotonic() - started, 3)}
         except Exception as error:
             row = {'suite': suite, 'passed': False, 'error': str(error),

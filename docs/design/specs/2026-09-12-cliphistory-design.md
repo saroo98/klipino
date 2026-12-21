@@ -1,3 +1,5 @@
+Klipino was named ClipHistory (app id app.cliphistory) until version 1.4.9.
+
 # ClipHistory design
 
 Approved scope: Pixel 8 Pro, Android 17 (API 37), Gboard unchanged; non-root Shizuku via wireless debugging. Native text-history app and Quick Settings launcher tile, no server, account, advertising, networking, accessibility service, overlay or keyboard.

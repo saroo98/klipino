@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klipino: offline clipboard history manager for Android</title>
+<meta name="description" content="Free, open-source clipboard manager for Android 11+. Klipino keeps your clipboard history offline and encrypted: no ads, no telemetry, no internet permission.">
+<link rel="canonical" href="https://saroo98.github.io/klipino/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="author" content="Saro Xizirnijad">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#151B17">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Klipino">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://saroo98.github.io/klipino/">
+<meta property="og:title" content="Klipino: offline clipboard history manager for Android">
+<meta property="og:description" content="Free, open-source clipboard manager for Android 11+. Klipino keeps your clipboard history offline and encrypted: no ads, no telemetry, no internet permission.">
+<meta property="og:image" content="https://saroo98.github.io/klipino/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Klipino: An offline clipboard you can customise down to the smallest detail. Free, forever. No ads, no telemetry. Beside it, the app’s history screen.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Klipino: offline clipboard history manager for Android">
+<meta name="twitter:description" content="Free, open-source clipboard manager for Android 11+. Klipino keeps your clipboard history offline and encrypted: no ads, no telemetry, no internet permission.">
+<meta name="twitter:image" content="https://saroo98.github.io/klipino/og.png">
+<meta name="twitter:image:alt" content="Klipino: An offline clipboard you can customise down to the smallest detail. Free, forever. No ads, no telemetry. Beside it, the app’s history screen.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://saroo98.github.io/klipino/#website",
+      "url": "https://saroo98.github.io/klipino/",
+      "name": "Klipino",
+      "alternateName": "ClipHistory",
+      "description": "Free, open-source clipboard manager for Android 11+. Klipino keeps your clipboard history offline and encrypted: no ads, no telemetry, no internet permission.",
+      "inLanguage": "en-GB",
+      "about": {
+        "@id": "https://saroo98.github.io/klipino/#app"
+      },
+      "publisher": {
+        "@id": "https://saroo98.github.io/klipino/#author"
+      }
+    },
+    {
+      "@type": "MobileApplication",
+      "@id": "https://saroo98.github.io/klipino/#app",
+      "name": "Klipino",
+      "alternateName": "ClipHistory",
+      "identifier": "app.klipino",
+      "description": "Klipino is a free, open-source Android clipboard manager. Search encrypted text and pictures on your phone, organise them with pins and folders, and paste with Quick copy. No internet permission, ads or telemetry.",
+      "url": "https://saroo98.github.io/klipino/",
+      "image": "https://saroo98.github.io/klipino/icon-512.png",
+      "operatingSystem": "Android 11+",
+      "applicationCategory": "UtilitiesApplication",
+      "downloadUrl": "https://github.com/saroo98/klipino/releases/latest/download/Klipino.apk",
+      "installUrl": "https://github.com/saroo98/klipino/releases/latest/download/Klipino.apk",
+      "softwareRequirements": "Shizuku API 13 or newer with UserService in shell mode, via Shizuku-Next, Shizuku, a compatible app or Sui on a rooted phone",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "isAccessibleForFree": true,
+      "license": "https://spdx.org/licenses/GPL-3.0-only.html",
+      "copyrightNotice": "Copyright (C) 2026 Saro Xizirnijad and Klipino contributors",
+      "author": {
+        "@id": "https://saroo98.github.io/klipino/#author"
+      },
+      "publisher": {
+        "@id": "https://saroo98.github.io/klipino/#author"
+      },
+      "sameAs": [
+        "https://github.com/saroo98/klipino"
+      ],
+      "featureList": [
+        "Keeps the text and images you copy, with any keyboard",
+        "Search, pins, titles, folders and notes of your own. Pinned texts and texts in folders are exempt from history limits.",
+        "Colours for folder chips",
+        "Quick copy over any app, from a Quick Settings tile, the notification or the app icon",
+        "Swap selected text for a saved one from the text selection menu",
+        "A home screen widget that copies with one tap",
+        "Copy buttons for links, email addresses, phone numbers and codes inside a text",
+        "A QR code for short saved texts",
+        "Encrypted on the phone with AES-256-GCM, and no internet permission",
+        "Sensitive text, like passwords, marked with a lock, and hidden, left out of search, deleted after a set time or skipped if you choose",
+        "Skips the apps you choose",
+        "An optional app lock with your fingerprint or screen lock",
+        "Password-protected backups that bring your history and settings to a new phone, and export as text, CSV or JSON",
+        "A search field that finds any setting"
+      ],
+      "screenshot": [
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://saroo98.github.io/klipino/img/history-light.webp",
+          "width": 1080,
+          "height": 2400,
+          "caption": "Klipino’s history: a search field, filter chips for pinned texts and folders, a row of copied pictures and the newest texts, each with a View button."
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://saroo98.github.io/klipino/img/saved-text-light.webp",
+          "width": 1080,
+          "height": 2400,
+          "caption": "A saved hotel booking opened in Klipino, with buttons under it that copy only its booking code, email address or link, and Copy and return."
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://saroo98.github.io/klipino/img/quick-copy-light.webp",
+          "width": 1080,
+          "height": 2400,
+          "caption": "The Quick copy panel open over a messaging app, with a search field, folder chips, recent pictures and pinned texts to paste."
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://saroo98.github.io/klipino/img/colours-light.webp",
+          "width": 1080,
+          "height": 2400,
+          "caption": "The Colour for Travel sheet over Klipino’s history: the default colour, nine colours and a custom one, with Teal ticked."
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://saroo98.github.io/klipino/img/quick-settings-light.webp",
+          "width": 1080,
+          "height": 2400,
+          "caption": "Quick Settings with the Clipboard tile and Klipino’s notification, Recording, with Pause, Quick copy and Stop recorder."
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://saroo98.github.io/klipino/img/widget-solid-light.webp",
+          "width": 1080,
+          "height": 930,
+          "caption": "Klipino’s home screen widget on a solid background, with recent pictures and pinned texts."
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://saroo98.github.io/klipino/img/widget-clear-light.webp",
+          "width": 1080,
+          "height": 930,
+          "caption": "The same widget on a see-through background, with the wallpaper showing through."
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://saroo98.github.io/klipino/img/f/saves-a-light.webp",
+          "width": 1080,
+          "height": 2400,
+          "caption": "Klipino’s history: the search field, coloured folder chips, Recording, and a row of copied pictures."
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://saroo98.github.io/klipino/img/f/saves-b-light.webp",
+          "width": 1080,
+          "height": 2400,
+          "caption": "History & backup settings with One entry per exact text, a limit of 5,000 texts and Delete after set to Never."
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://saroo98.github.io/klipino/img/f/pastes-a-light.webp",
+          "width": 1080,
+          "height": 2240,
+          "caption": "Quick copy over a conversation, with recent pictures, pinned texts in a row and recent texts underneath."
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://saroo98.github.io/klipino/img/f/pastes-b-light.webp",
+          "width": 640,
+          "height": 640,
+          "caption": "Quick copy settings with Tile opens set to Quick copy and Paste after picking switched on."
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://saroo98.github.io/klipino/img/f/swap-a-light.webp",
+          "width": 1080,
+          "height": 1220,
+          "caption": "In a calendar event, the word TBC is selected and the text selection menu shows Klipino."
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://saroo98.github.io/klipino/img/f/swap-b-light.webp",
+          "width": 1080,
+          "height": 1220,
+          "caption": "The same event after picking a saved text: the location now reads Flat 4B, 27 Willow Lane, Bristol BS3 1QT."
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://saroo98.github.io/klipino/img/f/part-a-light.webp",
+          "width": 1080,
+          "height": 1080,
+          "caption": "A saved parcel message with separate buttons for the pickup code 482913 and reference QX48T7, plus Copy and return, Edit, Pin, Share, QR code and Delete."
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://saroo98.github.io/klipino/img/f/part-b-light.webp",
+          "width": 1080,
+          "height": 2400,
+          "caption": "The Copy a part choices: Links, Email addresses, Phone numbers and Codes, all ticked."
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://saroo98.github.io/klipino/img/f/search-a-light.webp",
+          "width": 1080,
+          "height": 2400,
+          "caption": "A search for parmesan: one match, shown from the line of the recipe where it appears, with the word underlined."
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://saroo98.github.io/klipino/img/f/search-b-light.webp",
+          "width": 1080,
+          "height": 2400,
+          "caption": "A search for Lisbon in Quick copy finds a walking guide link and a pinned hotel address."
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://saroo98.github.io/klipino/img/f/pins-a-light.webp",
+          "width": 1080,
+          "height": 2400,
+          "caption": "The orange Pinned chip selected, with four pinned texts under it."
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://saroo98.github.io/klipino/img/f/widget-a-light.webp",
+          "width": 1080,
+          "height": 1000,
+          "caption": "Klipino’s widget on a phone’s home screen, with five recent texts on a solid background."
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://saroo98.github.io/klipino/img/f/widget-b-light.webp",
+          "width": 1080,
+          "height": 2400,
+          "caption": "The widget’s Background sheet: Solid, Soft or Clear; Soft and Clear let the wallpaper show through."
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://saroo98.github.io/klipino/img/f/pictures-a-light.webp",
+          "width": 1080,
+          "height": 2400,
+          "caption": "Quick copy open over a conversation, with a row of four copied pictures above the saved texts."
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://saroo98.github.io/klipino/img/f/pictures-b-light.webp",
+          "width": 1080,
+          "height": 2400,
+          "caption": "Settings: Save images, Last 20; Image quality, Original."
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://saroo98.github.io/klipino/img/f/backup-a-light.webp",
+          "width": 780,
+          "height": 780,
+          "caption": "Backup & export with options to create or restore an encrypted backup. Include images and Include sensitive text are on. Back up automatically is off."
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://saroo98.github.io/klipino/img/f/links-a-light.webp",
+          "width": 1080,
+          "height": 1080,
+          "caption": "Above, a link saved with its tracking tags; below, the same link saved with Remove link tracking on, ending in ?colour=sand."
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://saroo98.github.io/klipino/img/f/links-b-light.webp",
+          "width": 640,
+          "height": 640,
+          "caption": "Settings, Clean up copied text: Tidy spaces and Remove link tracking, both on."
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://saroo98.github.io/klipino/img/e/undo-light.webp",
+          "width": 1080,
+          "height": 2400,
+          "caption": "The undo bar after a swipe: Deleted, with Undo and its countdown ring."
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://saroo98.github.io/klipino/img/e/select-light.webp",
+          "width": 1080,
+          "height": 2400,
+          "caption": "Three texts selected, with Copy, Pin, Share, Delete and More at the bottom."
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://saroo98.github.io/klipino/img/e/note-light.webp",
+          "width": 1080,
+          "height": 2400,
+          "caption": "A new note titled Lisbon, day two, with four lines, the folder Travel and Keep pinned on."
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://saroo98.github.io/klipino/img/e/qr-light.webp",
+          "width": 1080,
+          "height": 2400,
+          "caption": "The QR code sheet for a saved hotel booking."
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://saroo98.github.io/klipino/img/e/share-light.webp",
+          "width": 1080,
+          "height": 1850,
+          "caption": "A web page in a phone’s browser with the message Saved to Klipino."
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://saroo98.github.io/klipino/img/e/return-light.webp",
+          "width": 1080,
+          "height": 1990,
+          "caption": "A saved text in Klipino with its Copy and return button."
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://saroo98.github.io/klipino/img/e/skip-light.webp",
+          "width": 1080,
+          "height": 2400,
+          "caption": "Privacy settings with Clipboard access notices and Don’t record from set to No apps."
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://saroo98.github.io/klipino/img/e/lock-light.webp",
+          "width": 1080,
+          "height": 620,
+          "caption": "The App lock setting: ask for your fingerprint or the phone’s screen lock before showing saved text."
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://saroo98.github.io/klipino/img/e/export-light.webp",
+          "width": 1080,
+          "height": 780,
+          "caption": "Backup & export: Text file, Spreadsheet and Data file."
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://saroo98.github.io/klipino/img/e/theme-light.webp",
+          "width": 1080,
+          "height": 2400,
+          "caption": "The Appearance sheet: System, Light or Dark."
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://saroo98.github.io/klipino/img/e/qcopts-light.webp",
+          "width": 1080,
+          "height": 2400,
+          "caption": "Quick copy settings: Tile opens, Size, Position and Images."
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://saroo98.github.io/klipino/img/e/notif-light.webp",
+          "width": 1020,
+          "height": 340,
+          "caption": "Klipino’s Recording notification on a phone, with Pause, Quick copy and Stop recorder."
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://saroo98.github.io/klipino/#source",
+      "name": "Klipino source code",
+      "codeRepository": "https://github.com/saroo98/klipino",
+      "programmingLanguage": "Kotlin",
+      "runtimePlatform": "Android",
+      "license": "https://spdx.org/licenses/GPL-3.0-only.html",
+      "author": {
+        "@id": "https://saroo98.github.io/klipino/#author"
+      },
+      "targetProduct": {
+        "@id": "https://saroo98.github.io/klipino/#app"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://saroo98.github.io/klipino/#author",
+      "name": "Saro Xizirnijad",
+      "url": "https://github.com/saroo98"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://saroo98.github.io/klipino/#faq",
+      "url": "https://saroo98.github.io/klipino/",
+      "isPartOf": {
+        "@id": "https://saroo98.github.io/klipino/#website"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is Klipino free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Klipino is free forever, with no ads, telemetry or account. You can inspect and modify its source under GPL-3.0-only. The recommended helper, Shizuku-Next, is free too."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it need root?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Start Shizuku-Next with wireless debugging. Rooted phones can also use Sui in Shell mode."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does it need Shizuku?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Since Android 10, clipboard access is generally limited to the active app and keyboard. When you copy something elsewhere, Shizuku lets Klipino run its recorder with Android’s shell privileges. You grant access yourself and can revoke it at any time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it send anything anywhere?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Klipino has no internet permission or network code. It encrypts text and pictures on your phone. You decide when to back up, export or share them. You can also exclude apps or skip copies marked as sensitive. Sensitive text is saved by default. You can hide it or set a deletion timer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which Android versions does it work on?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Android 11 or later, in your phone’s main profile. Work profiles aren’t supported. We tested the 2.0 upgrade on Android 16 and earlier builds on Android 11, 14, 15 and 17."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it work with Gboard, Samsung Keyboard or SwiftKey?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Klipino works with any keyboard, including yours."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is it different from the keyboard's clipboard?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your history stays with you when you switch keyboards. Klipino keeps 5,000 texts by default. Choose a limit from 50 to unlimited. Pinned and filed texts don’t count towards it. Paste from Quick copy, tap the widget to copy or back up your history and settings to a password-protected file."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I lock it with my fingerprint or a PIN?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Enable App lock in Settings to protect the app, Quick copy and widget with your fingerprint or phone’s PIN, pattern or password. Lock immediately when you leave or after 1 or 5 minutes. Recording continues while locked."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I move my history to a new phone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. In Backup & export, create an encrypted backup and transfer it to your new phone. Install Klipino, connect the recorder and choose Restore or import. Your history, pins, titles, folders, colours and settings come with you. Pictures and sensitive text are included unless you turn them off. Existing protections stay on. The restore report shows which permissions and backup settings to configure again."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it drain the battery?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Android notifies Klipino when you copy something, so it doesn’t keep checking. If battery saving interrupts recording, follow Background reliability in the setup guide for both apps."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens after a restart?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "With Start on boot enabled in Shizuku-Next, recording usually resumes after you unlock your phone. Xiaomi, Redmi and POCO also need Autostart for both apps. Klipino can’t verify this step for you. Check recording after a restart. If needed, tap Start in Shizuku-Next. You can still use saved history while recording is off, but copies made during the gap won’t be saved."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script>
+  /* The page is dark unless Light was chosen on it before: applied before anything is drawn. Also lets the page keep room for the demo. */
+  document.documentElement.classList.add('js');
+  /* Dark unless Light was chosen on this site; an older saved "system" counts as dark. */
+  try { if (localStorage.getItem('klipino-site-theme') === 'light') { var d = document.documentElement, m = document.querySelector('meta[name="theme-color"]'), c = document.querySelector('meta[name="color-scheme"]'); d.setAttribute('data-theme', 'light'); if (m) m.setAttribute('content', '#F7F8F4'); if (c) c.setAttribute('content', 'light'); } } catch (e) {}
+</script>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/demo.css">
+<script defer src="js/config.js"></script>
+<script defer src="js/demo/strings.js"></script>
+<script defer src="js/demo/icons.js"></script>
+<script defer src="js/demo/text.js"></script>
+<script defer src="js/demo/pictures.js"></script>
+<script defer src="js/demo/store.js"></script>
+<script defer src="js/demo/ui.js"></script>
+<script defer src="js/demo/colors.js"></script>
+<script defer src="js/demo/words.js"></script>
+<script defer src="js/demo/gestures.js"></script>
+<script defer src="js/demo/home.js"></script>
+<script defer src="js/demo/sheets.js"></script>
+<script defer src="js/demo/quick.js"></script>
+<script defer src="js/demo/widget.js"></script>
+<script defer src="js/demo/phone.js"></script>
+<script defer src="js/demo/app.js"></script>
+<script defer src="js/demo/main.js"></script>
+<script defer src="js/site.js"></script>
+<script defer src="js/zoom.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#demo">Skip to the working demo</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top" aria-label="Klipino, back to the top">
+      <svg class="logo-stack" width="30" height="30" viewBox="18 18 72 72" aria-hidden="true">
+        <circle cx="54" cy="54" r="36" fill="#365F4B"/>
+        <g fill="#F7F8F4">
+          <path d="M34.5 42A7.5 7.5 0 0 1 42 34.5H51A7.5 7.5 0 0 1 57.873 39H49.5A10.5 10.5 0 0 0 39 49.5V57.873A7.5 7.5 0 0 1 34.5 51Z"/>
+          <path d="M42 49.5A7.5 7.5 0 0 1 49.5 42H58.5A7.5 7.5 0 0 1 65.373 46.5H57A10.5 10.5 0 0 0 46.5 57V65.373A7.5 7.5 0 0 1 42 58.5Z"/>
+          <path d="M49.5 57A7.5 7.5 0 0 1 57 49.5H66A7.5 7.5 0 0 1 73.5 57V66A7.5 7.5 0 0 1 66 73.5H57A7.5 7.5 0 0 1 49.5 66Z"/>
+        </g>
+      </svg>
+      Klipino
+    </a>
+    <nav class="nav" aria-label="On this page">
+      <a href="#demo">Try it</a>
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#get">Get it</a>
+      <a href="#source">Source</a>
+    </nav>
+    <button class="theme" id="theme" type="button" aria-label="Theme: Dark. Switch to light">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor"/></svg>
+      <span class="theme-label">Dark</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div class="hero-text">
+      <div class="hero-title">
+        <h1>An offline clipboard you can customise down to the smallest detail.</h1>
+        <svg id="heroLogo" class="hero-logo logo-stack" width="144" height="144" viewBox="1.5 1.5 13 13" aria-hidden="true">
+          <defs>
+            <linearGradient id="hero-shine" gradientUnits="userSpaceOnUse" x1="-7" y1="0" x2="0" y2="2.8">
+              <stop stop-color="var(--accent)"/>
+              <stop offset=".5" stop-color="color-mix(in srgb, var(--accent), white 56%)"/>
+              <stop offset="1" stop-color="var(--accent)"/>
+              <animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="30 0"
+                                begin="indefinite" dur=".72s" restart="whenNotActive"/>
+            </linearGradient>
+          </defs>
+          <g>
+            <rect x="2" y="2" width="8" height="8" rx="2.5"/>
+            <rect x="4" y="4" width="8" height="8" rx="2.5"/>
+            <rect x="6" y="6" width="8" height="8" rx="2.5"/>
+          </g>
+        </svg>
+      </div>
+      <p class="claim hero-claim">Copy an address. Then copy a message. <span>The address is still there when you need it.</span></p>
+      <p class="sub">Free, forever. No ads, no telemetry.</p>
+      <p class="lede">Klipino is a free, open-source clipboard manager for Android. Find text and pictures you copied days ago without changing keyboards. Your history stays encrypted on your phone. Klipino has no internet permission.</p>
+      <div class="actions">
+        <a class="button" href="https://github.com/saroo98/klipino/releases/latest/download/Klipino.apk" data-url="apk">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+          Download APK
+        </a>
+        <a class="button tonal" href="https://github.com/saroo98/klipino/releases" data-url="releases">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 5a2 2 0 0 1 2-2h7l8.4 8.4a2 2 0 0 1 0 2.8l-6.2 6.2a2 2 0 0 1-2.8 0L3 12Z"/><circle cx="8" cy="8" r="1.3"/></svg>
+          GitHub Releases
+        </a>
+      </div>
+    </div>
+
+    <section class="demo" id="demo" aria-labelledby="demo-title" tabindex="-1">
+      <h2 class="vh" id="demo-title">Try Klipino here</h2>
+      <p class="vh" id="demo-keys">Tab into the list. Use Up or Down to browse, Enter to copy, Space to select, V to view and Delete to remove. Alt plus Up or Down reorders entries. Escape goes back.</p>
+      <button class="demo-toggle" type="button" aria-controls="phone phone-controls" aria-expanded="false">Open interactive demo</button>
+      <div class="ph" id="phone">
+        <noscript>
+          <div class="noscript">
+            <a class="zoom" href="img/history-light.webp">
+              <img class="shot-light" src="img/history-light-720.webp" width="720" height="1600" alt="Klipino’s history: a search field, filter chips for pinned texts and folders, a row of copied pictures and the newest texts, each with a View button.">
+              <img class="shot-dark" src="img/history-dark-720.webp" width="720" height="1600" alt="Klipino’s history: a search field, filter chips for pinned texts and folders, a row of copied pictures and the newest texts, each with a View button.">
+            </a>
+            <p>This screenshot shows Klipino’s history. Enable JavaScript to try the demo.</p>
+          </div>
+        </noscript>
+      </div>
+      <div class="ph-controls" id="phone-controls"></div>
+    </section>
+  </div>
+
+  <section class="section" id="different" aria-labelledby="different-title">
+    <div class="wrap">
+      <div class="lead">
+        <div class="lead-text">
+          <h2 id="different-title">What it does differently</h2>
+          <p class="claim">Pin the address you use every day. <span>Keep booking references together in a travel folder.</span></p>
+          <p class="intro">You choose how much history to keep. Pinned and filed texts don’t count towards your limit.</p>
+        </div>
+        <figure class="shots-figure shots-four">
+          <div class="shots">
+          <a class="zoom" href="img/history-light.webp" data-dark="img/history-dark.webp" data-size="1080 2400">
+            <img class="shot-light" src="img/history-light-720.webp" srcset="img/history-light-270.webp 270w, img/history-light-540.webp 540w, img/history-light-720.webp 720w" sizes="(max-width: 600px) 40vw, 200px" width="720" height="1600" loading="lazy" decoding="async" alt="Klipino’s history: a search field, filter chips for pinned texts and folders, a row of copied pictures and the newest texts, each with a View button.">
+            <img class="shot-dark" src="img/history-dark-720.webp" srcset="img/history-dark-270.webp 270w, img/history-dark-540.webp 540w, img/history-dark-720.webp 720w" sizes="(max-width: 600px) 40vw, 200px" width="720" height="1600" loading="lazy" decoding="async" alt="Klipino’s history: a search field, filter chips for pinned texts and folders, a row of copied pictures and the newest texts, each with a View button.">
+          </a>
+          <a class="zoom" href="img/saved-text-light.webp" data-dark="img/saved-text-dark.webp" data-size="1080 2400">
+            <img class="shot-light" src="img/saved-text-light-720.webp" srcset="img/saved-text-light-270.webp 270w, img/saved-text-light-540.webp 540w, img/saved-text-light-720.webp 720w" sizes="(max-width: 600px) 40vw, 200px" width="720" height="1600" loading="lazy" decoding="async" alt="A saved hotel booking opened in Klipino, with buttons under it that copy only its booking code, email address or link, and Copy and return.">
+            <img class="shot-dark" src="img/saved-text-dark-720.webp" srcset="img/saved-text-dark-270.webp 270w, img/saved-text-dark-540.webp 540w, img/saved-text-dark-720.webp 720w" sizes="(max-width: 600px) 40vw, 200px" width="720" height="1600" loading="lazy" decoding="async" alt="A saved hotel booking opened in Klipino, with buttons under it that copy only its booking code, email address or link, and Copy and return.">
+          </a>
+          <a class="zoom" href="img/quick-copy-light.webp" data-dark="img/quick-copy-dark.webp" data-size="1080 2400">
+            <img class="shot-light" src="img/quick-copy-light-720.webp" srcset="img/quick-copy-light-270.webp 270w, img/quick-copy-light-540.webp 540w, img/quick-copy-light-720.webp 720w" sizes="(max-width: 600px) 40vw, 200px" width="720" height="1600" loading="lazy" decoding="async" alt="The Quick copy panel open over a messaging app, with a search field, folder chips, recent pictures and pinned texts to paste.">
+            <img class="shot-dark" src="img/quick-copy-dark-720.webp" srcset="img/quick-copy-dark-270.webp 270w, img/quick-copy-dark-540.webp 540w, img/quick-copy-dark-720.webp 720w" sizes="(max-width: 600px) 40vw, 200px" width="720" height="1600" loading="lazy" decoding="async" alt="The Quick copy panel open over a messaging app, with a search field, folder chips, recent pictures and pinned texts to paste.">
+          </a>
+          <a class="zoom" href="img/colours-light.webp" data-dark="img/colours-dark.webp" data-size="1080 2400">
+            <img class="shot-light" src="img/colours-light-720.webp" srcset="img/colours-light-270.webp 270w, img/colours-light-540.webp 540w, img/colours-light-720.webp 720w" sizes="(max-width: 600px) 40vw, 200px" width="720" height="1600" loading="lazy" decoding="async" alt="The Colour for Travel sheet over Klipino’s history: the default colour, nine colours and a custom one, with Teal ticked.">
+            <img class="shot-dark" src="img/colours-dark-720.webp" srcset="img/colours-dark-270.webp 270w, img/colours-dark-540.webp 540w, img/colours-dark-720.webp 720w" sizes="(max-width: 600px) 40vw, 200px" width="720" height="1600" loading="lazy" decoding="async" alt="The Colour for Travel sheet over Klipino’s history: the default colour, nine colours and a custom one, with Teal ticked.">
+          </a>
+          </div>
+          <figcaption>The app itself, on Android 17.</figcaption>
+        </figure>
+        <p class="why-catch"><strong>Before you start</strong> Set up a free helper such as Shizuku-Next using wireless debugging. After a restart, you may need to tap Start again.</p>
+      </div>
+      <ul class="why-list" aria-label="Why Klipino">
+        <li><h3>Nothing leaves the phone</h3><p>The app has no internet permission and no network code. History and pictures are encrypted on the phone.</p></li>
+        <li><h3>Keep your keyboard</h3><p>Use any keyboard. Klipino needs neither an accessibility service nor permission to draw over other apps.</p></li>
+        <li><h3>Easy to use</h3><p>The setup guide marks each step your phone can confirm. Then use the Clipboard tile from any app.</p><button class="try" type="button" data-demo="help">See the setup <span class="try-end">guide <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></li>
+        <li><h3>Free and open</h3><p>Anyone can inspect the source under GPL-3.0-only. No account, ads or telemetry.</p></li>
+        <li><h3>Yours down to the smallest detail</h3><p>Search Settings to customise history limits, Quick copy, the widget, colours and motion.</p><button class="try" type="button" data-demo="settings">Open the <span class="try-end">settings <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></li>
+      </ul>
+      <ul class="rows">
+        <li class="paste">
+          <h3>It pastes for you</h3>
+          <div class="paste-text">
+            <p>Pull down Quick Settings and tap the Clipboard tile. Search saved text or choose a pinned item, recent text or picture without leaving your app. With the recorder connected, Quick copy pastes into compatible fields. You can also open it from the notification or app icon.</p>
+            <button class="try" type="button" data-demo="quick">Try Quick copy <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button class="try" type="button" data-demo="widget">See the widget <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+          <figure class="paste-tile">
+            <a class="zoom" href="img/quick-settings-light.webp" data-dark="img/quick-settings-dark.webp" data-size="1080 2400">
+              <img class="shot-light" src="img/quick-settings-light-720.webp" srcset="img/quick-settings-light-270.webp 270w, img/quick-settings-light-540.webp 540w, img/quick-settings-light-720.webp 720w" sizes="(max-width: 719px) 160px, 184px" width="720" height="1600" loading="lazy" decoding="async" alt="Quick Settings with the Clipboard tile and Klipino’s notification, Recording, with Pause, Quick copy and Stop recorder.">
+              <img class="shot-dark" src="img/quick-settings-dark-720.webp" srcset="img/quick-settings-dark-270.webp 270w, img/quick-settings-dark-540.webp 540w, img/quick-settings-dark-720.webp 720w" sizes="(max-width: 719px) 160px, 184px" width="720" height="1600" loading="lazy" decoding="async" alt="Quick Settings with the Clipboard tile and Klipino’s notification, Recording, with Pause, Quick copy and Stop recorder.">
+            </a>
+          </figure>
+          <figure class="shots-figure paste-pair">
+            <div class="paste-widgets">
+              <a class="zoom zoom-wide" href="img/widget-solid-light.webp" data-dark="img/widget-solid-dark.webp" data-size="1080 930">
+                <img class="shot-light" src="img/widget-solid-light-720.webp" srcset="img/widget-solid-light-360.webp 360w, img/widget-solid-light-720.webp 720w" sizes="(max-width: 719px) 300px, 290px" width="720" height="620" loading="lazy" decoding="async" alt="Klipino’s home screen widget on a solid background, with recent pictures and pinned texts.">
+                <img class="shot-dark" src="img/widget-solid-dark-720.webp" srcset="img/widget-solid-dark-360.webp 360w, img/widget-solid-dark-720.webp 720w" sizes="(max-width: 719px) 300px, 290px" width="720" height="620" loading="lazy" decoding="async" alt="Klipino’s home screen widget on a solid background, with recent pictures and pinned texts.">
+              </a>
+              <a class="zoom zoom-wide" href="img/widget-clear-light.webp" data-dark="img/widget-clear-dark.webp" data-size="1080 930">
+                <img class="shot-light" src="img/widget-clear-light-720.webp" srcset="img/widget-clear-light-360.webp 360w, img/widget-clear-light-720.webp 720w" sizes="(max-width: 719px) 300px, 290px" width="720" height="620" loading="lazy" decoding="async" alt="The same widget on a see-through background, with the wallpaper showing through.">
+                <img class="shot-dark" src="img/widget-clear-dark-720.webp" srcset="img/widget-clear-dark-360.webp 360w, img/widget-clear-dark-720.webp 720w" sizes="(max-width: 719px) 300px, 290px" width="720" height="620" loading="lazy" decoding="async" alt="The same widget on a see-through background, with the wallpaper showing through.">
+              </a>
+            </div>
+            <figcaption>On Android 17: the Quick Settings tile and the notification, and the widget on two backgrounds.</figcaption>
+          </figure>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <h2 id="features-title">Ten things it makes easier</h2>
+      <p class="intro">See each feature in action and explore its settings.</p>
+      <ol class="feats">
+      <li class="feat" id="f-saves">
+        <div class="feat-fig">
+          <div class="feat-media">
+            <a class="zoom" data-layer="use" href="img/f/saves-a-light.webp" data-dark="img/f/saves-a-dark.webp" data-size="1080 2400" data-crop="0 266 776 776">
+              <img class="shot-light" src="img/f/saves-a-light-240.webp" srcset="img/f/saves-a-light-240.webp 240w, img/f/saves-a-light-480.webp 480w" sizes="(max-width: 599px) 280px, (max-width: 1179px) 220px, 224px" width="240" height="240" loading="lazy" decoding="async" alt="Klipino’s history: the search field, coloured folder chips, Recording, and a row of copied pictures.">
+              <img class="shot-dark" src="img/f/saves-a-dark-240.webp" srcset="img/f/saves-a-dark-240.webp 240w, img/f/saves-a-dark-480.webp 480w" sizes="(max-width: 599px) 280px, (max-width: 1179px) 220px, 224px" width="240" height="240" loading="lazy" decoding="async" alt="Klipino’s history: the search field, coloured folder chips, Recording, and a row of copied pictures.">
+            </a>
+            <a class="zoom" data-layer="set" href="img/f/saves-b-light.webp" data-dark="img/f/saves-b-dark.webp" data-size="1080 2400" data-crop="35 1074 615 615">
+              <img class="shot-light" src="img/f/saves-b-light-240.webp" srcset="img/f/saves-b-light-240.webp 240w, img/f/saves-b-light-480.webp 480w" sizes="(max-width: 599px) 280px, (max-width: 1179px) 220px, 224px" width="240" height="240" loading="lazy" decoding="async" alt="History &amp; backup settings with One entry per exact text, a limit of 5,000 texts and Delete after set to Never.">
+              <img class="shot-dark" src="img/f/saves-b-dark-240.webp" srcset="img/f/saves-b-dark-240.webp 240w, img/f/saves-b-dark-480.webp 480w" sizes="(max-width: 599px) 280px, (max-width: 1179px) 220px, 224px" width="240" height="240" loading="lazy" decoding="async" alt="History &amp; backup settings with One entry per exact text, a limit of 5,000 texts and Delete after set to Never.">
+            </a>
+          </div>
+          <div class="feat-switch" role="group" aria-label="Pictures: It saves what you copy">
+            <button type="button" data-show="use" aria-pressed="true">In use</button>
+            <button type="button" data-show="set" aria-pressed="false">Setting</button>
+          </div>
+        </div>
+        <div class="feat-body">
+          <h3>It saves what you copy</h3>
+          <p>Klipino saves pictures and text automatically. Each text can be up to 64 KiB. Choose how long to keep entries and adjust the default limit of 5,000 texts.</p>
+        </div>
+      </li>
+      <li class="feat" id="f-pastes">
+        <div class="feat-fig">
+          <div class="feat-media">
+            <a class="zoom" data-layer="use" href="img/f/pastes-a-light.webp" data-dark="img/f/pastes-a-dark.webp" data-size="1080 2240" data-crop="60 288 960 960">
+              <img class="shot-light" src="img/f/pastes-a-light-240.webp" srcset="img/f/pastes-a-light-240.webp 240w, img/f/pastes-a-light-480.webp 480w" sizes="(max-width: 599px) 280px, (max-width: 1179px) 220px, 224px" width="240" height="240" loading="lazy" decoding="async" alt="Quick copy over a conversation, with recent pictures, pinned texts in a row and recent texts underneath.">
+              <img class="shot-dark" src="img/f/pastes-a-dark-240.webp" srcset="img/f/pastes-a-dark-240.webp 240w, img/f/pastes-a-dark-480.webp 480w" sizes="(max-width: 599px) 280px, (max-width: 1179px) 220px, 224px" width="240" height="240" loading="lazy" decoding="async" alt="Quick copy over a conversation, with recent pictures, pinned texts in a row and recent texts underneath.">
+            </a>
+            <a class="zoom" data-layer="set" href="img/f/pastes-b-light.webp" data-dark="img/f/pastes-b-dark.webp" data-size="640 640">
+              <img class="shot-light" src="img/f/pastes-b-light-240.webp" srcset="img/f/pastes-b-light-240.webp 240w, img/f/pastes-b-light-480.webp 480w" sizes="(max-width: 599px) 280px, (max-width: 1179px) 220px, 224px" width="240" height="240" loading="lazy" decoding="async" alt="Quick copy settings with Tile opens set to Quick copy and Paste after picking switched on.">
+              <img class="shot-dark" src="img/f/pastes-b-dark-240.webp" srcset="img/f/pastes-b-dark-240.webp 240w, img/f/pastes-b-dark-480.webp 480w" sizes="(max-width: 599px) 280px, (max-width: 1179px) 220px, 224px" width="240" height="240" loading="lazy" decoding="async" alt="Quick copy settings with Tile opens set to Quick copy and Paste after picking switched on.">
+            </a>
+          </div>
+          <div class="feat-switch" role="group" aria-label="Pictures: Paste without switching apps">
+            <button type="button" data-show="use" aria-pressed="true">In use</button>
+            <button type="button" data-show="set" aria-pressed="false">Setting</button>
+          </div>
+        </div>
+        <div class="feat-body">
+          <h3>Paste without switching apps</h3>
+          <p>Pick a saved text from the Clipboard tile. A connected recorder pastes it into compatible fields. Turn off Paste after picking to copy only.</p>
+          <button class="try" type="button" data-demo="quick">Try Quick <span class="try-end">copy <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+        </div>
+      </li>
+      <li class="feat" id="f-swap">
+        <div class="feat-fig">
+          <div class="feat-media">
+            <a class="zoom" data-layer="use" href="img/f/swap-a-light.webp" data-dark="img/f/swap-a-dark.webp" data-size="1080 1220" data-crop="100 360 860 860">
+              <img class="shot-light" src="img/f/swap-a-light-240.webp" srcset="img/f/swap-a-light-240.webp 240w, img/f/swap-a-light-480.webp 480w" sizes="(max-width: 599px) 280px, (max-width: 1179px) 220px, 224px" width="240" height="240" loading="lazy" decoding="async" alt="In a calendar event, the word TBC is selected and the text selection menu shows Klipino.">
+              <img class="shot-dark" src="img/f/swap-a-dark-240.webp" srcset="img/f/swap-a-dark-240.webp 240w, img/f/swap-a-dark-480.webp 480w" sizes="(max-width: 599px) 280px, (max-width: 1179px) 220px, 224px" width="240" height="240" loading="lazy" decoding="async" alt="In a calendar event, the word TBC is selected and the text selection menu shows Klipino.">
+            </a>
+            <a class="zoom" data-layer="set" href="img/f/swap-b-light.webp" data-dark="img/f/swap-b-dark.webp" data-size="1080 1220" data-crop="0 340 880 880">
+              <img class="shot-light" src="img/f/swap-b-light-240.webp" srcset="img/f/swap-b-light-240.webp 240w, img/f/swap-b-light-480.webp 480w" sizes="(max-width: 599px) 280px, (max-width: 1179px) 220px, 224px" width="240" height="240" loading="lazy" decoding="async" alt="The same event after picking a saved text: the location now reads Flat 4B, 27 Willow Lane, Bristol BS3 1QT.">
+              <img class="shot-dark" src="img/f/swap-b-dark-240.webp" srcset="img/f/swap-b-dark-240.webp 240w, img/f/swap-b-dark-480.webp 480w" sizes="(max-width: 599px) 280px, (max-width: 1179px) 220px, 224px" width="240" height="240" loading="lazy" decoding="async" alt="The same event after picking a saved text: the location now reads Flat 4B, 27 Willow Lane, Bristol BS3 1QT.">
+            </a>
+          </div>
+          <div class="feat-switch" role="group" aria-label="Pictures: Swap selected text">
+            <button type="button" data-show="use" aria-pressed="true">Menu</button>
+            <button type="button" data-show="set" aria-pressed="false">Result</button>
+          </div>
+        </div>
+        <div class="feat-body">
+          <h3>Swap selected text</h3>
+          <p>Select words, choose Klipino from the menu and pick a replacement. If the app won’t insert it, tap Paste. It’s already on your clipboard.</p>
+        </div>
+      </li>
+      <li class="feat" id="f-part">
+        <div class="feat-fig">
+          <div class="feat-media">
+            <a class="zoom" data-layer="use" href="img/f/part-a-light.webp" data-dark="img/f/part-a-dark.webp" data-size="1080 1080">
+              <img class="shot-light" src="img/f/part-a-light-240.webp" srcset="img/f/part-a-light-240.webp 240w, img/f/part-a-light-480.webp 480w" sizes="(max-width: 599px) 280px, (max-width: 1179px) 220px, 224px" width="240" height="240" loading="lazy" decoding="async" alt="A saved parcel message with separate buttons for the pickup code 482913 and reference QX48T7, plus Copy and return, Edit, Pin, Share, QR code and Delete.">
+              <img class="shot-dark" src="img/f/part-a-dark-240.webp" srcset="img/f/part-a-dark-240.webp 240w, img/f/part-a-dark-480.webp 480w" sizes="(max-width: 599px) 280px, (max-width: 1179px) 220px, 224px" width="240" height="240" loading="lazy" decoding="async" alt="A saved parcel message with separate buttons for the pickup code 482913 and reference QX48T7, plus Copy and return, Edit, Pin, Share, QR code and Delete.">
+            </a>
+            <a class="zoom" data-layer="set" href="img/f/part-b-light.webp" data-dark="img/f/part-b-dark.webp" data-size="1080 2400" data-crop="0 1595 560 560">
+              <img class="shot-light" src="img/f/part-b-light-240.webp" srcset="img/f/part-b-light-240.webp 240w, img/f/part-b-light-480.webp 480w" sizes="(max-width: 599px) 280px, (max-width: 1179px) 220px, 224px" width="240" height="240" loading="lazy" decoding="async" alt="The Copy a part choices: Links, Email addresses, Phone numbers and Codes, all ticked.">
+              <img class="shot-dark" src="img/f/part-b-dark-240.webp" srcset="img/f/part-b-dark-240.webp 240w, img/f/part-b-dark-480.webp 480w" sizes="(max-width: 599px) 280px, (max-width: 1179px) 220px, 224px" width="240" height="240" loading="lazy" decoding="async" alt="The Copy a part choices: Links, Email addresses, Phone numbers and Codes, all ticked.">
+            </a>
+          </div>
+          <div class="feat-switch" role="group" aria-label="Pictures: Copy just the part you need">
+            <button type="button" data-show="use" aria-pressed="true">In use</button>
+            <button type="button" data-show="set" aria-pressed="false">Setting</button>
+          </div>
+        </div>
+        <div class="feat-body">
+          <h3>Copy just the part you need</h3>
+          <p>Open a saved text and tap a link, email, phone number or code to copy it. Sensitive entries skip these shortcuts.</p>
+        </div>
+      </li>
+      <li class="feat" id="f-search">
+        <div class="feat-fig">
+          <div class="feat-media">
+            <a class="zoom" data-layer="use" href="img/f/search-a-light.webp" data-dark="img/f/search-a-dark.webp" data-size="1080 2400" data-crop="0 266 820 820">
+              <img class="shot-light" src="img/f/search-a-light-240.webp" srcset="img/f/search-a-light-240.webp 240w, img/f/search-a-light-480.webp 480w" sizes="(max-width: 599px) 280px, (max-width: 1179px) 220px, 224px" width="240" height="240" loading="lazy" decoding="async" alt="A search for parmesan: one match, shown from the line of the recipe where it appears, with the word underlined.">
+              <img class="shot-dark" src="img/f/search-a-dark-240.webp" srcset="img/f/search-a-dark-240.webp 240w, img/f/search-a-dark-480.webp 480w" sizes="(max-width: 599px) 280px, (max-width: 1179px) 220px, 224px" width="240" height="240" loading="lazy" decoding="async" alt="A search for parmesan: one match, shown from the line of the recipe where it appears, with the word underlined.">
+            </a>
+            <a class="zoom" data-layer="set" href="img/f/search-b-light.webp" data-dark="img/f/search-b-dark.webp" data-size="1080 2400" data-crop="65 375 950 950">
+              <img class="shot-light" src="img/f/search-b-light-240.webp" srcset="img/f/search-b-light-240.webp 240w, img/f/search-b-light-480.webp 480w" sizes="(max-width: 599px) 280px, (max-width: 1179px) 220px, 224px" width="240" height="240" loading="lazy" decoding="async" alt="A search for Lisbon in Quick copy finds a walking guide link and a pinned hotel address.">
+              <img class="shot-dark" src="img/f/search-b-dark-240.webp" srcset="img/f/search-b-dark-240.webp 240w, img/f/search-b-dark-480.webp 480w" sizes="(max-width: 599px) 280px, (max-width: 1179px) 220px, 224px" width="240" height="240" loading="lazy" decoding="async" alt="A search for Lisbon in Quick copy finds a walking guide link and a pinned hotel address.">
+            </a>
+          </div>
+          <div class="feat-switch" role="group" aria-label="Pictures: Search reads every line">
+            <button type="button" data-show="use" aria-pressed="true">In the app</button>
+            <button type="button" data-show="set" aria-pressed="false">In Quick copy</button>
+          </div>
+        </div>
+        <div class="feat-body">
+          <h3>Search reads every line</h3>
+          <p>Search highlights matching words and shows the line they’re on, even deep in a long entry.</p>
+        </div>
+      </li>
+      <li class="feat" id="f-pins">
+        <div class="feat-fig">
+          <div class="feat-media">
+            <a class="zoom" data-layer="use" href="img/f/pins-a-light.webp" data-dark="img/f/pins-a-dark.webp" data-size="1080 2400" data-crop="0 266 820 820">
+              <img class="shot-light" src="img/f/pins-a-light-240.webp" srcset="img/f/pins-a-light-240.webp 240w, img/f/pins-a-light-480.webp 480w" sizes="(max-width: 599px) 280px, (max-width: 1179px) 220px, 224px" width="240" height="240" loading="lazy" decoding="async" alt="The orange Pinned chip selected, with four pinned texts under it.">
+              <img class="shot-dark" src="img/f/pins-a-dark-240.webp" srcset="img/f/pins-a-dark-240.webp 240w, img/f/pins-a-dark-480.webp 480w" sizes="(max-width: 599px) 280px, (max-width: 1179px) 220px, 224px" width="240" height="240" loading="lazy" decoding="async" alt="The orange Pinned chip selected, with four pinned texts under it.">
+            </a>
+            <a class="zoom" data-layer="set" href="img/colours-light.webp" data-dark="img/colours-dark.webp" data-size="1080 2400" data-crop="0 1390 1010 1010">
+              <img class="shot-light" src="img/f/pins-b-light-240.webp" srcset="img/f/pins-b-light-240.webp 240w, img/f/pins-b-light-480.webp 480w" sizes="(max-width: 599px) 280px, (max-width: 1179px) 220px, 224px" width="240" height="240" loading="lazy" decoding="async" alt="The Colour for Travel sheet: the default colour, nine colours and a custom one, with Teal ticked.">
+              <img class="shot-dark" src="img/f/pins-b-dark-240.webp" srcset="img/f/pins-b-dark-240.webp 240w, img/f/pins-b-dark-480.webp 480w" sizes="(max-width: 599px) 280px, (max-width: 1179px) 220px, 224px" width="240" height="240" loading="lazy" decoding="async" alt="The Colour for Travel sheet: the default colour, nine colours and a custom one, with Teal ticked.">
+            </a>
+          </div>
+          <div class="feat-switch" role="group" aria-label="Pictures: Pins, folders and colours">
+            <button type="button" data-show="use" aria-pressed="true">In use</button>
+            <button type="button" data-show="set" aria-pressed="false">Setting</button>
+          </div>
+        </div>
+        <div class="feat-body">
+          <h3>Pins, folders and colours</h3>
+          <p>Pinned and filed texts stay outside history limits. Sensitive text timers still apply. Hold a folder or filter to change its colour.</p>
+        </div>
+      </li>
+      <li class="feat" id="f-widget">
+        <div class="feat-fig">
+          <div class="feat-media">
+            <a class="zoom" data-layer="use" href="img/f/widget-a-light.webp" data-dark="img/f/widget-a-dark.webp" data-size="1080 1000" data-crop="60 10 960 960">
+              <img class="shot-light" src="img/f/widget-a-light-240.webp" srcset="img/f/widget-a-light-240.webp 240w, img/f/widget-a-light-480.webp 480w" sizes="(max-width: 599px) 280px, (max-width: 1179px) 220px, 224px" width="240" height="240" loading="lazy" decoding="async" alt="Klipino’s widget on a phone’s home screen, with five recent texts on a solid background.">
+              <img class="shot-dark" src="img/f/widget-a-dark-240.webp" srcset="img/f/widget-a-dark-240.webp 240w, img/f/widget-a-dark-480.webp 480w" sizes="(max-width: 599px) 280px, (max-width: 1179px) 220px, 224px" width="240" height="240" loading="lazy" decoding="async" alt="Klipino’s widget on a phone’s home screen, with five recent texts on a solid background.">
+            </a>
+            <a class="zoom" data-layer="set" href="img/f/widget-b-light.webp" data-dark="img/f/widget-b-dark.webp" data-size="1080 2400" data-crop="0 1360 850 850">
+              <img class="shot-light" src="img/f/widget-b-light-240.webp" srcset="img/f/widget-b-light-240.webp 240w, img/f/widget-b-light-480.webp 480w" sizes="(max-width: 599px) 280px, (max-width: 1179px) 220px, 224px" width="240" height="240" loading="lazy" decoding="async" alt="The widget’s Background sheet: Solid, Soft or Clear; Soft and Clear let the wallpaper show through.">
+              <img class="shot-dark" src="img/f/widget-b-dark-240.webp" srcset="img/f/widget-b-dark-240.webp 240w, img/f/widget-b-dark-480.webp 480w" sizes="(max-width: 599px) 280px, (max-width: 1179px) 220px, 224px" width="240" height="240" loading="lazy" decoding="async" alt="The widget’s Background sheet: Solid, Soft or Clear; Soft and Clear let the wallpaper show through.">
+            </a>
+          </div>
+          <div class="feat-switch" role="group" aria-label="Pictures: Copies on your home screen">
+            <button type="button" data-show="use" aria-pressed="true">In use</button>
+            <button type="button" data-show="set" aria-pressed="false">Setting</button>
+          </div>
+        </div>
+        <div class="feat-body">
+          <h3>Copies on your home screen</h3>
+          <p>Tap a pinned item, recent text or picture to copy it. Choose a solid, soft or clear widget background.</p>
+          <button class="try" type="button" data-demo="widget">See the <span class="try-end">widget <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+        </div>
+      </li>
+      <li class="feat" id="f-pictures">
+        <div class="feat-fig">
+          <div class="feat-media">
+            <a class="zoom" data-layer="use" href="img/f/pictures-a-light.webp" data-dark="img/f/pictures-a-dark.webp" data-size="1080 2400" data-crop="60 430 860 860">
+              <img class="shot-light" src="img/f/pictures-a-light-240.webp" srcset="img/f/pictures-a-light-240.webp 240w, img/f/pictures-a-light-480.webp 480w" sizes="(max-width: 599px) 280px, (max-width: 1179px) 220px, 224px" width="240" height="240" loading="lazy" decoding="async" alt="Quick copy open over a conversation, with a row of four copied pictures above the saved texts.">
+              <img class="shot-dark" src="img/f/pictures-a-dark-240.webp" srcset="img/f/pictures-a-dark-240.webp 240w, img/f/pictures-a-dark-480.webp 480w" sizes="(max-width: 599px) 280px, (max-width: 1179px) 220px, 224px" width="240" height="240" loading="lazy" decoding="async" alt="Quick copy open over a conversation, with a row of four copied pictures above the saved texts.">
+            </a>
+            <a class="zoom" data-layer="set" href="img/f/pictures-b-light.webp" data-dark="img/f/pictures-b-dark.webp" data-size="1080 2400" data-crop="24 638 600 600">
+              <img class="shot-light" src="img/f/pictures-b-light-240.webp" srcset="img/f/pictures-b-light-240.webp 240w, img/f/pictures-b-light-480.webp 480w" sizes="(max-width: 599px) 280px, (max-width: 1179px) 220px, 224px" width="240" height="240" loading="lazy" decoding="async" alt="Settings: Save images, Last 20; Image quality, Original.">
+              <img class="shot-dark" src="img/f/pictures-b-dark-240.webp" srcset="img/f/pictures-b-dark-240.webp 240w, img/f/pictures-b-dark-480.webp 480w" sizes="(max-width: 599px) 280px, (max-width: 1179px) 220px, 224px" width="240" height="240" loading="lazy" decoding="async" alt="Settings: Save images, Last 20; Image quality, Original.">
+            </a>
+          </div>
+          <div class="feat-switch" role="group" aria-label="Pictures: Pictures too">
+            <button type="button" data-show="use" aria-pressed="true">In use</button>
+            <button type="button" data-show="set" aria-pressed="false">Setting</button>
+          </div>
+        </div>
+        <div class="feat-body">
+          <h3>Pictures too</h3>
+          <p>Find pictures up to 64 MB above your texts, in Quick copy and on the widget. Tap to copy again.</p>
+        </div>
+      </li>
+      <li class="feat" id="f-backup">
+        <div class="feat-fig">
+          <div class="feat-media">
+            <a class="zoom" href="img/f/backup-a-light.webp" data-dark="img/f/backup-a-dark.webp" data-size="780 780">
+              <img class="shot-light" src="img/f/backup-a-light-240.webp" srcset="img/f/backup-a-light-240.webp 240w, img/f/backup-a-light-480.webp 480w" sizes="(max-width: 599px) 280px, (max-width: 1179px) 220px, 224px" width="240" height="240" loading="lazy" decoding="async" alt="Backup &amp; export with options to create or restore an encrypted backup. Include images and Include sensitive text are on. Back up automatically is off.">
+              <img class="shot-dark" src="img/f/backup-a-dark-240.webp" srcset="img/f/backup-a-dark-240.webp 240w, img/f/backup-a-dark-480.webp 480w" sizes="(max-width: 599px) 280px, (max-width: 1179px) 220px, 224px" width="240" height="240" loading="lazy" decoding="async" alt="Backup &amp; export with options to create or restore an encrypted backup. Include images and Include sensitive text are on. Back up automatically is off.">
+            </a>
+          </div>
+          <p class="feat-one">Setting</p>
+        </div>
+        <div class="feat-body">
+          <h3>Backups that make themselves</h3>
+          <p>Turn on Back up automatically for daily encrypted backups when something changes. New installs include pictures and sensitive text by default. Preview before restoring.</p>
+          <button class="try" type="button" data-demo="backup">Open Backup &amp; <span class="try-end">export <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+        </div>
+      </li>
+      <li class="feat" id="f-links">
+        <div class="feat-fig">
+          <div class="feat-media">
+            <a class="zoom" data-layer="use" href="img/f/links-a-light.webp" data-dark="img/f/links-a-dark.webp" data-size="1080 1080">
+              <img class="shot-light" src="img/f/links-a-light-240.webp" srcset="img/f/links-a-light-240.webp 240w, img/f/links-a-light-480.webp 480w" sizes="(max-width: 599px) 280px, (max-width: 1179px) 220px, 224px" width="240" height="240" loading="lazy" decoding="async" alt="Above, a link saved with its tracking tags; below, the same link saved with Remove link tracking on, ending in ?colour=sand.">
+              <img class="shot-dark" src="img/f/links-a-dark-240.webp" srcset="img/f/links-a-dark-240.webp 240w, img/f/links-a-dark-480.webp 480w" sizes="(max-width: 599px) 280px, (max-width: 1179px) 220px, 224px" width="240" height="240" loading="lazy" decoding="async" alt="Above, a link saved with its tracking tags; below, the same link saved with Remove link tracking on, ending in ?colour=sand.">
+            </a>
+            <a class="zoom" data-layer="set" href="img/f/links-b-light.webp" data-dark="img/f/links-b-dark.webp" data-size="640 640">
+              <img class="shot-light" src="img/f/links-b-light-240.webp" srcset="img/f/links-b-light-240.webp 240w, img/f/links-b-light-480.webp 480w" sizes="(max-width: 599px) 280px, (max-width: 1179px) 220px, 224px" width="240" height="240" loading="lazy" decoding="async" alt="Settings, Clean up copied text: Tidy spaces and Remove link tracking, both on.">
+              <img class="shot-dark" src="img/f/links-b-dark-240.webp" srcset="img/f/links-b-dark-240.webp 240w, img/f/links-b-dark-480.webp 480w" sizes="(max-width: 599px) 280px, (max-width: 1179px) 220px, 224px" width="240" height="240" loading="lazy" decoding="async" alt="Settings, Clean up copied text: Tidy spaces and Remove link tracking, both on.">
+            </a>
+          </div>
+          <div class="feat-switch" role="group" aria-label="Pictures: Clean links as you copy">
+            <button type="button" data-show="use" aria-pressed="true">In use</button>
+            <button type="button" data-show="set" aria-pressed="false">Setting</button>
+          </div>
+        </div>
+        <div class="feat-body">
+          <h3>Clean links as you copy</h3>
+          <p>Remove link tracking strips tags like utm_source from saved links. Your clipboard keeps the original until you copy the clean link. Tidy spaces is a separate option. Both are off by default.</p>
+          <button class="try" type="button" data-demo="tracking">Show the <span class="try-end">setting <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+        </div>
+      </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="more" aria-labelledby="else-title">
+    <div class="wrap">
+      <h2 id="else-title">Everything else</h2>
+      <ul class="tiles">
+        <li class="tile">
+          <a class="zoom" href="img/e/undo-light.webp" data-dark="img/e/undo-dark.webp" data-size="1080 2400" data-crop="620 1880 460 460">
+            <img class="shot-light" src="img/e/undo-light-96.webp" srcset="img/e/undo-light-96.webp 1x, img/e/undo-light-192.webp 2x" width="96" height="96" loading="lazy" decoding="async" alt="The undo bar after a swipe: Deleted, with Undo and its countdown ring.">
+            <img class="shot-dark" src="img/e/undo-dark-96.webp" srcset="img/e/undo-dark-96.webp 1x, img/e/undo-dark-192.webp 2x" width="96" height="96" loading="lazy" decoding="async" alt="The undo bar after a swipe: Deleted, with Undo and its countdown ring.">
+          </a>
+          <p><strong>Undo</strong> Swipe to delete. Tap Undo before the ring runs out.</p>
+        </li>
+        <li class="tile">
+          <a class="zoom" href="img/e/select-light.webp" data-dark="img/e/select-dark.webp" data-size="1080 2400" data-crop="22 914 490 490">
+            <img class="shot-light" src="img/e/select-light-96.webp" srcset="img/e/select-light-96.webp 1x, img/e/select-light-192.webp 2x" width="96" height="96" loading="lazy" decoding="async" alt="Three texts selected, with Copy, Pin, Share, Delete and More at the bottom.">
+            <img class="shot-dark" src="img/e/select-dark-96.webp" srcset="img/e/select-dark-96.webp 1x, img/e/select-dark-192.webp 2x" width="96" height="96" loading="lazy" decoding="async" alt="Three texts selected, with Copy, Pin, Share, Delete and More at the bottom.">
+          </a>
+          <p><strong>Several at once</strong> Select entries to copy, pin, share, delete or merge in the order you chose.</p>
+        </li>
+        <li class="tile">
+          <a class="zoom" href="img/e/note-light.webp" data-dark="img/e/note-dark.webp" data-size="1080 2400" data-crop="0 150 620 620">
+            <img class="shot-light" src="img/e/note-light-96.webp" srcset="img/e/note-light-96.webp 1x, img/e/note-light-192.webp 2x" width="96" height="96" loading="lazy" decoding="async" alt="A new note titled Lisbon, day two, with four lines, the folder Travel and Keep pinned on.">
+            <img class="shot-dark" src="img/e/note-dark-96.webp" srcset="img/e/note-dark-96.webp 1x, img/e/note-dark-192.webp 2x" width="96" height="96" loading="lazy" decoding="async" alt="A new note titled Lisbon, day two, with four lines, the folder Travel and Keep pinned on.">
+          </a>
+          <p><strong>Notes of your own</strong> Write a note, give it a title and pin it or choose a folder.</p>
+        </li>
+        <li class="tile">
+          <a class="zoom" href="img/e/qr-light.webp" data-dark="img/e/qr-dark.webp" data-size="1080 2400" data-crop="40 1220 900 900">
+            <img class="shot-light" src="img/e/qr-light-96.webp" srcset="img/e/qr-light-96.webp 1x, img/e/qr-light-192.webp 2x" width="96" height="96" loading="lazy" decoding="async" alt="The QR code sheet for a saved hotel booking.">
+            <img class="shot-dark" src="img/e/qr-dark-96.webp" srcset="img/e/qr-dark-96.webp 1x, img/e/qr-dark-192.webp 2x" width="96" height="96" loading="lazy" decoding="async" alt="The QR code sheet for a saved hotel booking.">
+          </a>
+          <p><strong>QR code</strong> Turn short text into a code another phone can scan.</p>
+        </li>
+        <li class="tile">
+          <a class="zoom" href="img/e/share-light.webp" data-dark="img/e/share-dark.webp" data-size="1080 1850" data-crop="270 1210 540 540">
+            <img class="shot-light" src="img/e/share-light-96.webp" srcset="img/e/share-light-96.webp 1x, img/e/share-light-192.webp 2x" width="96" height="96" loading="lazy" decoding="async" alt="A web page in a phone’s browser with the message Saved to Klipino.">
+            <img class="shot-dark" src="img/e/share-dark-96.webp" srcset="img/e/share-dark-96.webp 1x, img/e/share-dark-192.webp 2x" width="96" height="96" loading="lazy" decoding="async" alt="A web page in a phone’s browser with the message Saved to Klipino.">
+          </a>
+          <p><strong>Share to Klipino</strong> Save text from any app’s share menu without opening a screen.</p>
+        </li>
+        <li class="tile">
+          <a class="zoom" href="img/e/return-light.webp" data-dark="img/e/return-dark.webp" data-size="1080 1990" data-crop="240 1410 560 560">
+            <img class="shot-light" src="img/e/return-light-96.webp" srcset="img/e/return-light-96.webp 1x, img/e/return-light-192.webp 2x" width="96" height="96" loading="lazy" decoding="async" alt="A saved text in Klipino with its Copy and return button.">
+            <img class="shot-dark" src="img/e/return-dark-96.webp" srcset="img/e/return-dark-96.webp 1x, img/e/return-dark-192.webp 2x" width="96" height="96" loading="lazy" decoding="async" alt="A saved text in Klipino with its Copy and return button.">
+          </a>
+          <p><strong>Copy and return</strong> Tap a saved text to copy it and return to your previous app.</p>
+        </li>
+        <li class="tile">
+          <a class="zoom" href="img/e/skip-light.webp" data-dark="img/e/skip-dark.webp" data-size="1080 2400" data-crop="30 545 520 520">
+            <img class="shot-light" src="img/e/skip-light-96.webp" srcset="img/e/skip-light-96.webp 1x, img/e/skip-light-192.webp 2x" width="96" height="96" loading="lazy" decoding="async" alt="Privacy settings with Clipboard access notices and Don’t record from set to No apps.">
+            <img class="shot-dark" src="img/e/skip-dark-96.webp" srcset="img/e/skip-dark-96.webp 1x, img/e/skip-dark-192.webp 2x" width="96" height="96" loading="lazy" decoding="async" alt="Privacy settings with Clipboard access notices and Don’t record from set to No apps.">
+          </a>
+          <p><strong>Apps you skip</strong> Exclude an app to skip its copies. Klipino then also skips copies Android can’t identify.</p>
+        </li>
+        <li class="tile">
+          <a class="zoom" href="img/e/lock-light.webp" data-dark="img/e/lock-dark.webp" data-size="1080 620" data-crop="0 30 520 520">
+            <img class="shot-light" src="img/e/lock-light-96.webp" srcset="img/e/lock-light-96.webp 1x, img/e/lock-light-192.webp 2x" width="96" height="96" loading="lazy" decoding="async" alt="The App lock setting: ask for your fingerprint or the phone’s screen lock before showing saved text.">
+            <img class="shot-dark" src="img/e/lock-dark-96.webp" srcset="img/e/lock-dark-96.webp 1x, img/e/lock-dark-192.webp 2x" width="96" height="96" loading="lazy" decoding="async" alt="The App lock setting: ask for your fingerprint or the phone’s screen lock before showing saved text.">
+          </a>
+          <p><strong>App lock</strong> Require your fingerprint or screen lock to see saved text.</p>
+        </li>
+        <li class="tile">
+          <a class="zoom" href="img/e/export-light.webp" data-dark="img/e/export-dark.webp" data-size="1080 780" data-crop="25 77 680 680">
+            <img class="shot-light" src="img/e/export-light-96.webp" srcset="img/e/export-light-96.webp 1x, img/e/export-light-192.webp 2x" width="96" height="96" loading="lazy" decoding="async" alt="Backup &amp; export: Text file, Spreadsheet and Data file.">
+            <img class="shot-dark" src="img/e/export-dark-96.webp" srcset="img/e/export-dark-96.webp 1x, img/e/export-dark-192.webp 2x" width="96" height="96" loading="lazy" decoding="async" alt="Backup &amp; export: Text file, Spreadsheet and Data file.">
+          </a>
+          <p><strong>Export and import</strong> Export TXT, CSV or JSON. Include sensitive text only when you choose. Import files from other clipboard apps.</p>
+        </li>
+        <li class="tile">
+          <a class="zoom" href="img/e/theme-light.webp" data-dark="img/e/theme-dark.webp" data-size="1080 2400" data-crop="0 1360 650 650">
+            <img class="shot-light" src="img/e/theme-light-96.webp" srcset="img/e/theme-light-96.webp 1x, img/e/theme-light-192.webp 2x" width="96" height="96" loading="lazy" decoding="async" alt="The Appearance sheet: System, Light or Dark.">
+            <img class="shot-dark" src="img/e/theme-dark-96.webp" srcset="img/e/theme-dark-96.webp 1x, img/e/theme-dark-192.webp 2x" width="96" height="96" loading="lazy" decoding="async" alt="The Appearance sheet: System, Light or Dark.">
+          </a>
+          <p><strong>Light or dark</strong> Follow the phone, or choose Light or Dark.</p>
+        </li>
+        <li class="tile">
+          <a class="zoom" href="img/e/qcopts-light.webp" data-dark="img/e/qcopts-dark.webp" data-size="1080 2400" data-crop="30 936 670 670">
+            <img class="shot-light" src="img/e/qcopts-light-96.webp" srcset="img/e/qcopts-light-96.webp 1x, img/e/qcopts-light-192.webp 2x" width="96" height="96" loading="lazy" decoding="async" alt="Quick copy settings: Tile opens, Size, Position and Images.">
+            <img class="shot-dark" src="img/e/qcopts-dark-96.webp" srcset="img/e/qcopts-dark-96.webp 1x, img/e/qcopts-dark-192.webp 2x" width="96" height="96" loading="lazy" decoding="async" alt="Quick copy settings: Tile opens, Size, Position and Images.">
+          </a>
+          <p><strong>Quick copy your way</strong> Choose what the tile opens, then set the panel’s size and position.</p>
+        </li>
+        <li class="tile">
+          <a class="zoom" href="img/e/notif-light.webp" data-dark="img/e/notif-dark.webp" data-size="1020 340" data-crop="22 0 340 340">
+            <img class="shot-light" src="img/e/notif-light-96.webp" srcset="img/e/notif-light-96.webp 1x, img/e/notif-light-192.webp 2x" width="96" height="96" loading="lazy" decoding="async" alt="Klipino’s Recording notification on a phone, with Pause, Quick copy and Stop recorder.">
+            <img class="shot-dark" src="img/e/notif-dark-96.webp" srcset="img/e/notif-dark-96.webp 1x, img/e/notif-dark-192.webp 2x" width="96" height="96" loading="lazy" decoding="async" alt="Klipino’s Recording notification on a phone, with Pause, Quick copy and Stop recorder.">
+          </a>
+          <p><strong>In the notification</strong> Pause or resume recording, open Quick copy or stop the recorder.</p>
+        </li>
+      </ul>
+      <button class="try" type="button" data-demo="swipe">Try swiping one <span class="try-end">away <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+    </div>
+  </section>
+
+  <section class="section" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 id="how-title">How it works</h2>
+      <p class="intro">Since Android 10, most apps can’t read the clipboard in the background. A free helper called Shizuku lets Klipino record copies without root.</p>
+      <ol class="flow" aria-label="What happens when you copy">
+        <li><strong>You copy</strong><span>in any app, with any keyboard.</span></li>
+        <li><strong>Android tells the recorder</strong><span>as soon as you copy, without checking on a timer.</span></li>
+        <li class="flow-key"><strong>The recorder saves it</strong><span>encrypted, in the app's private storage.</span></li>
+        <li><strong>You choose</strong><span>which apps to skip, how to handle sensitive text and how much to keep.</span></li>
+        <li><strong>It is ready again</strong><span>in the app, in Quick copy and on the widget.</span></li>
+      </ol>
+      <div class="two">
+        <div>
+          <h3>What Shizuku is</h3>
+          <p>Shizuku is a separate open-source app. With your permission, it lets Klipino run a recorder with Android’s debugging shell privileges. You can revoke access at any time.</p>
+          <p><strong>Grant access carefully.</strong> Shell access gives an app far more control than ordinary permissions. Only approve apps whose source and signature you trust. You can inspect Klipino’s source before installing.</p>
+          <p>Klipino recommends <a href="https://github.com/rushiranpise/Shizuku-Next" data-url="shizuku">Shizuku-Next</a>. Compatible helpers work too. On rooted phones, Sui in Shell mode starts at boot.</p>
+        </div>
+        <div>
+          <h3>Setting it up</h3>
+          <ol class="steps">
+            <li><strong>Install Klipino and Shizuku-Next.</strong> Both are free.</li>
+            <li><strong>Turn on wireless debugging.</strong> On Wi-Fi, tap Build number in About phone 7 times, then turn on Wireless debugging in Developer options.</li>
+            <li><strong>Start Shizuku-Next.</strong> The first time, pair it once with the six-digit code Android shows.</li>
+            <li><strong>Allow access.</strong> In Klipino, tap Allow access, then Always allow. Revoke access anytime in Shizuku-Next.</li>
+            <li><strong>Check recording.</strong> Run the connection test. Its sample text stays out of your history.</li>
+            <li><strong>Keep it running.</strong> Let Klipino and Shizuku-Next use the battery without restrictions.</li>
+            <li><strong>After a restart.</strong> Enable Start on boot in Shizuku-Next. On Xiaomi, Redmi and POCO, enable Autostart for both apps. Some phones still need a manual start.</li>
+          </ol>
+          <p class="aside">Open <strong>Help &amp; privacy</strong> for a guide tailored to your phone, with buttons for each step. Confirmed steps show Done. Check recording yourself after a restart.</p>
+          <button class="try" type="button" data-demo="help">See the setup guide in the app <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="privacy" aria-labelledby="privacy-title">
+    <div class="wrap">
+      <h2 id="privacy-title">Privacy, in plain facts</h2>
+      <p class="intro">No account, ads, analytics or cloud. You choose when to back up, export or share your history.</p>
+      <dl class="dl">
+        <div><dt>No internet permission</dt><dd>Klipino has no network code and never requests internet access.</dd></div>
+        <div><dt>Encrypted on the phone</dt><dd>Klipino encrypts text and pictures with AES-256-GCM. Android Keystore protects the key, using StrongBox when available.</dd></div>
+        <div><dt>Sensitive text: your choice</dt><dd>On new installs, text marked as sensitive appears in history and search. Upgrades keep it hidden. You can hide it, exclude it from search, auto-delete it or skip saving it. It never appears on widgets, in notifications or on the lock screen. Unmarked passwords may be saved as ordinary text.</dd></div>
+        <div><dt>Apps you choose are ignored</dt><dd>Klipino skips text and pictures from excluded apps. With any exclusion active, it also skips and counts unidentified copies. If your phone never names the source, you’ll see a warning first.</dd></div>
+        <div><dt>Screenshots: your choice</dt><dd>Screenshots and screen recording are allowed by default. Turn on Block screenshots to prevent both. You can also hide history in Recents.</dd></div>
+        <div><dt>An app lock, if you want one</dt><dd>Enable App lock to protect saved text with your fingerprint, PIN, pattern or password. It’s off by default.</dd></div>
+        <div><dt>Backups with your password</dt><dd>Encrypted backups include sensitive text by default. TXT, CSV and JSON exports are unencrypted. They exclude sensitive text unless you opt in each time.</dd></div>
+      </dl>
+      <button class="try try-after" type="button" data-demo="privacy">Open the privacy settings <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <p class="site-note"><strong>This page uses no third-party services, analytics or cookies.</strong> Demo history lasts until you close this tab. The demo never reads your clipboard and writes only when you tap copy.</p>
+    </div>
+  </section>
+
+  <section class="section" id="get" aria-labelledby="get-title">
+    <div class="wrap get">
+      <div>
+        <h2 id="get-title">Get Klipino</h2>
+        <p class="prose">Download the latest stable APK and open it on your phone. To update, install over your current Klipino. Keep the app installed to keep your history.</p>
+        <div class="actions get-actions">
+          <a class="button" href="https://github.com/saroo98/klipino/releases/latest/download/Klipino.apk" data-url="apk">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+            Download APK
+          </a>
+          <a class="button tonal" href="https://github.com/saroo98/klipino/releases" data-url="releases">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 5a2 2 0 0 1 2-2h7l8.4 8.4a2 2 0 0 1 0 2.8l-6.2 6.2a2 2 0 0 1-2.8 0L3 12Z"/><circle cx="8" cy="8" r="1.3"/></svg>
+            GitHub Releases
+          </a>
+        </div>
+        <p class="prose">Coming from ClipHistory? Keep it installed while you copy important entries into Klipino. Version 1.4.9 can’t export them. Once Klipino is recording, stop the old recorder.</p>
+        <p class="prose">For release alerts, choose Watch → Custom → Releases on <a href="https://github.com/saroo98/klipino" data-url="source">GitHub</a>. In Klipino, open Settings → About → Updates on GitHub.</p>
+        <ul class="req">
+          <li><strong>Android 11 or newer</strong>Use the phone’s main profile. Work profiles aren’t supported.</li>
+          <li><strong>A helper app</strong>Use Shizuku-Next, Shizuku or a compatible app in shell mode. No root needed. On a rooted phone, Sui in shell mode works too.</li>
+          <li><strong>Any keyboard</strong>Nothing to switch.</li>
+        </ul>
+      </div>
+      <div>
+        <table>
+          <caption>Phones tested</caption>
+          <thead><tr><th scope="col">Phone</th><th scope="col">System</th><th scope="col">Android</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Google Pixel 8 Pro</th><td>Stock Android</td><td>17</td></tr>
+            <tr><th scope="row">Samsung Galaxy A15</th><td>One UI 9</td><td>17</td></tr>
+            <tr><th scope="row">Redmi 13C</th><td>HyperOS</td><td>15</td></tr>
+            <tr><th scope="row">Redmi Note 8</th><td>MIUI 12.5</td><td>11</td></tr>
+          </tbody>
+        </table>
+        <p class="table-note">We tested development builds of 1.5.0 on the Samsung and both Redmi phones, and earlier versions on the Pixel. Please include your phone model in bug reports.</p>
+        <p class="table-note table-emu">Automated tests ran on Pixel 6 emulators with Android 14 (API 34) and 17 (API 37).</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="source" aria-labelledby="source-title">
+    <div class="wrap">
+      <h2 id="source-title">Free, forever, and open</h2>
+      <div class="prose">
+        <p>From version 1.5.0, Klipino uses the GNU General Public License, version 3 only. You can study, build, modify and share it. Anyone distributing it must provide the complete source under the same licence.</p>
+        <p>Keep the notice <em>Copyright (C) 2026 Saro Xizirnijad and Klipino contributors</em>. For modified versions, state what changed and use your own name and icon. Don’t reuse Klipino’s name or logo. In About or licences, show <em>Based on Klipino by Saro Xizirnijad</em> with <a href="https://github.com/saroo98/klipino">github.com/saroo98/klipino</a>.</p>
+      </div>
+      <ul class="links">
+        <li><a href="https://github.com/saroo98/klipino" data-url="source">Source code on GitHub</a></li>
+        <li><a href="https://github.com/saroo98/klipino/blob/main/LICENSE" data-url="license">Licence</a></li>
+        <li><a href="https://github.com/saroo98/klipino/blob/main/NOTICE" data-url="notice">Notice and extra terms</a></li>
+        <li><a href="https://github.com/saroo98/klipino/blob/main/SECURITY.md" data-url="security">Security model</a></li>
+        <li><a href="https://github.com/saroo98/klipino/issues/new" data-url="issues">Report a bug or suggest a feature</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <h2 id="faq-title">Questions</h2>
+      <div class="faq">
+        <details>
+          <summary>Is Klipino free?</summary>
+          <p>Yes. Klipino is free forever, with no ads, telemetry or account. You can inspect and modify its source under GPL-3.0-only. The recommended helper, Shizuku-Next, is free too.</p>
+        </details>
+        <details>
+          <summary>Does it need root?</summary>
+          <p>No. Start Shizuku-Next with wireless debugging. Rooted phones can also use Sui in Shell mode.</p>
+        </details>
+        <details>
+          <summary>Why does it need Shizuku?</summary>
+          <p>Since Android 10, clipboard access is generally limited to the active app and keyboard. When you copy something elsewhere, Shizuku lets Klipino run its recorder with Android’s shell privileges. You grant access yourself and can revoke it at any time.</p>
+        </details>
+        <details>
+          <summary>Does it send anything anywhere?</summary>
+          <p>No. Klipino has no internet permission or network code. It encrypts text and pictures on your phone. You decide when to back up, export or share them. You can also exclude apps or skip copies marked as sensitive. Sensitive text is saved by default. You can hide it or set a deletion timer.</p>
+        </details>
+        <details>
+          <summary>Which Android versions does it work on?</summary>
+          <p>Android 11 or later, in your phone’s main profile. Work profiles aren’t supported. We tested the 2.0 upgrade on Android 16 and earlier builds on Android 11, 14, 15 and 17.</p>
+        </details>
+        <details>
+          <summary>Does it work with Gboard, Samsung Keyboard or SwiftKey?</summary>
+          <p>Yes. Klipino works with any keyboard, including yours.</p>
+        </details>
+        <details>
+          <summary>How is it different from the keyboard's clipboard?</summary>
+          <p>Your history stays with you when you switch keyboards. Klipino keeps 5,000 texts by default. Choose a limit from 50 to unlimited. Pinned and filed texts don’t count towards it. Paste from Quick copy, tap the widget to copy or back up your history and settings to a password-protected file.</p>
+        </details>
+        <details>
+          <summary>Can I lock it with my fingerprint or a PIN?</summary>
+          <p>Yes. Enable App lock in Settings to protect the app, Quick copy and widget with your fingerprint or phone’s PIN, pattern or password. Lock immediately when you leave or after 1 or 5 minutes. Recording continues while locked.</p>
+        </details>
+        <details>
+          <summary>Can I move my history to a new phone?</summary>
+          <p>Yes. In Backup &amp; export, create an encrypted backup and transfer it to your new phone. Install Klipino, connect the recorder and choose Restore or import. Your history, pins, titles, folders, colours and settings come with you. Pictures and sensitive text are included unless you turn them off. Existing protections stay on. The restore report shows which permissions and backup settings to configure again.</p>
+        </details>
+        <details>
+          <summary>Does it drain the battery?</summary>
+          <p>Android notifies Klipino when you copy something, so it doesn’t keep checking. If battery saving interrupts recording, follow Background reliability in the setup guide for both apps.</p>
+        </details>
+        <details>
+          <summary>What happens after a restart?</summary>
+          <p>With Start on boot enabled in Shizuku-Next, recording usually resumes after you unlock your phone. Xiaomi, Redmi and POCO also need Autostart for both apps. Klipino can’t verify this step for you. Check recording after a restart. If needed, tap Start in Shizuku-Next. You can still use saved history while recording is off, but copies made during the gap won’t be saved.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>Klipino · by Saro Xizirnijad · GPL-3.0 license. No ads, no telemetry.</p>
+    <nav aria-label="Project links">
+      <a href="https://github.com/saroo98/klipino" data-url="source">GitHub</a>
+      <a href="https://github.com/saroo98/klipino/issues/new" data-url="issues">Suggest a feature</a>
+      <a href="#top">Back to the top</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,180 +1,347 @@
-<div align="center">
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="branding/klipino-dark.svg">
+    <img alt="Klipino" src="branding/klipino.svg" width="300">
+  </picture>
+</h1>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="branding/cliphistory-dark.svg">
-  <img alt="ClipHistory" src="branding/cliphistory.svg" width="340">
-</picture>
+<p align="center">
+  <strong>Copy two things. Paste the first.</strong><br>
+  Find text and pictures you copied on Android. Keep your keyboard.
+</p>
 
-### Everything you copy, saved and ready to copy again.
+<p align="center">
+  <a href="https://github.com/saroo98/klipino/releases/latest/download/Klipino.apk"><img src="docs/readme/download.svg" height="48" alt="Download the latest Klipino APK for Android 11 or newer"></a>
+  &nbsp;
+  <a href="https://saroo98.github.io/klipino/#demo"><img src="docs/readme/demo.svg" height="48" alt="Try the interactive demo"></a>
+</p>
 
-A clean, private clipboard history for Android.<br>
-Works with any keyboard. Encrypted on your phone. 100% offline.
+<p align="center">
+  <a href="#set-up">Set up recording</a> ·
+  <a href="https://github.com/saroo98/klipino/releases/latest">Release notes</a> ·
+  <a href="VERIFICATION.md">Verify the APK</a>
+</p>
 
-[![Latest release](https://img.shields.io/github/v/release/saroo98/cliphistory-android?style=flat-square&color=346150&label=release)](https://github.com/saroo98/cliphistory-android/releases/latest)
-[![Android 11+](https://img.shields.io/badge/Android-11%2B-346150?style=flat-square&logo=android&logoColor=white)](#get-started)
-[![No internet permission](https://img.shields.io/badge/internet-none-346150?style=flat-square)](#private-by-design)
-[![MIT License](https://img.shields.io/badge/license-MIT-346150?style=flat-square)](LICENSE)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/readme/hero-dark.png">
+    <img src="docs/readme/hero-light.png" width="860" alt="Three Klipino screens: the history with copied pictures and texts, a saved booking text with buttons that copy only its code, email address or link, and the Quick copy panel open over a messaging app">
+  </picture>
+</p>
 
-[**Download**](https://github.com/saroo98/cliphistory-android/releases/latest) &nbsp;·&nbsp; [Get started](#get-started) &nbsp;·&nbsp; [Suggest a feature](https://github.com/saroo98/cliphistory-android/issues/new)
+**Android 11+ · Free forever · No ads**
 
-<br>
+Klipino keeps your history encrypted on your phone. It has no internet permission. Background recording needs [Shizuku](#why-it-needs-shizuku), a free helper that works without root.
 
-<img src="docs/readme/showcase.png" alt="ClipHistory history list in dark mode, search in light mode, and privacy settings" width="860">
+[🔎 Find and copy](#what-you-can-do) · [🎨 Customise](#make-it-yours) · [🔒 Privacy](#privacy-and-how-it-works) · [📦 Backups](#backup-export-and-moving-to-a-new-phone) · [Updates](#updates) · [FAQ](#questions) · [Build](#build-from-source)
 
-</div>
+## What you can do
 
-<br>
+### Find anything you copied
 
-## Why ClipHistory
+Search the entire text of a copy, even if only the first line is visible. Searching for `79460958` also finds `7946 0958`. Tap **Pinned** or a folder to narrow the list. Hold a filter to change its colour.
 
-Android remembers only the last thing you copied. ClipHistory quietly keeps the rest, so that address, link or message from an hour ago is always one tap away.
+<p align="center">
+  <img src="docs/readme/search.png" width="270" alt="Searching for lisbon: two matches, each with the word underlined">
+  &nbsp;
+  <img src="docs/readme/folders.png" width="270" alt="The Travel folder selected, with Pinned and Travel in different colours: a train booking, a link, a pinned hotel address and a booking confirmation">
+</p>
 
-- **Works with the keyboard you already use.** ClipHistory is an app, not a keyboard. Keep Gboard, SwiftKey or anything else.
-- **One tap from anywhere.** Your latest copies are a swipe and a tap away, right from Quick Settings.
-- **Private by default.** No internet, no account, no ads, no tracking. Your history never leaves your phone.
-- **Calm, modern design.** A clean interface in light or dark that feels at home on Android and stays out of your way.
-- **Yours to shape.** Nearly everything can be adjusted, from how much is saved to how the app looks and behaves.
-- **Free and open source.** MIT licensed. Every line can be read and checked.
+### Keep what matters
 
-## Features
+- **Pin or file a copy** to keep it beyond the history, age and storage limits. Sensitive text still follows its privacy timer.
+- **Write a note** with **+**, give it a title and put it in a folder. You can also share text to Klipino from another app.
+- **Hold to select**, then tap more entries. Copy, share or merge them in the order you tapped. Choose a separator in Settings.
+- **Swipe to delete** and tap **Undo** if you change your mind. Clear history leaves pinned and filed entries alone.
 
-### One tap from anywhere: the Quick Settings tile
+<p align="center">
+  <img src="docs/readme/select.png" width="270" alt="Three entries selected, with Copy, Pin, Share, Delete and More at the bottom">
+  &nbsp;
+  <img src="docs/readme/undo.png" width="270" alt="An entry just deleted by a swipe, and the Undo bar with its countdown ring">
+</p>
 
-Add the **Clipboard** tile to your phone's Quick Settings (the panel you open by swiping down from the top of the screen). Tap it from any app and a small **Quick copy** panel appears with your three latest copies. Tap one to copy it, and the panel closes so you can paste right away. Prefer the full history? The tile can open that instead.
+### Copy just the part you need
 
-<div align="center">
-<img src="docs/readme/quick-settings.png" alt="The Clipboard tile in Android Quick Settings, and the Quick copy panel it opens" width="560">
-</div>
+Open a booking confirmation and tap its code, link, email address or phone number to copy just that part. Sensitive entries have no shortcuts. **Edit** takes you to the text you searched for.
 
-### Copy again in one tap
-- **Tap to copy and return.** Tap any entry in the app to copy it and jump straight back to what you were doing.
-- **Search everything.** Find any saved text instantly, with matches highlighted, even inside long entries.
-- **Full text view.** Open any entry to read and select the exact text, with spacing, line breaks and emoji intact.
-- **Undo.** Deleted something by mistake? Bring it back with one tap.
+Hold the app icon and choose **New note** to write something down. To send a short text to a nearby phone, open **QR code** and let the other person scan it.
 
-### Private by design
-- **Encrypted on your phone.** All saved history is protected with AES-256-GCM, with the key kept in Android's secure Keystore.
-- **100% offline.** The app has no internet permission at all, so nothing can be sent anywhere.
-- **Passwords handled with care.** Text that apps mark as private, such as passwords, is skipped by default. Prefer to keep it? Turn it on and it deletes itself after 5 minutes, or a time you choose.
-- **Screenshots blocked.** Screenshots and screen recording of the app are blocked by default, and your history can be hidden from the recent apps screen.
-- **Hidden until you look.** Saved private entries stay covered in the list and the quick panel until you choose to view them.
+<p align="center">
+  <img src="docs/readme/note.png" width="270" alt="A new note titled Lisbon, day two, with a short plan, the Travel folder and the Keep pinned switch">
+  &nbsp;
+  <img src="docs/readme/qr.png" width="270" alt="A saved booking text shown as a QR code">
+</p>
 
-### Make it yours
-- **History size** from 20 to 500 entries.
-- **Duplicates:** keep one entry per text, or skip only repeats in a row.
-- **Appearance:** light, dark or follow the system, with motion that can follow the system or be turned off.
-- **Copy behavior:** return to your app after copying, or stay in ClipHistory.
-- **Quick Settings tile:** open the Quick copy panel or the full history.
-- **Pause anytime**, and choose whether recording resumes by itself after interruptions and restarts.
+### Quick copy without leaving your app
 
-### Light and dependable
-- Saves copies the moment they happen, without constantly checking the clipboard in the background.
-- No accessibility service, no screen overlay permission and no replacement keyboard.
-- Clear, step-by-step setup and built-in help, with a one-tap connection test.
+Pull down Quick Settings and tap **Clipboard**. Pick a pinned reply, a recent copy or a picture. With the recorder connected, Klipino can paste into compatible fields. Turn off **Paste after picking** if you only want to copy.
 
-## Get started
+| Where you are | What to do |
+| --- | --- |
+| Typing a reply | Open **Quick copy** from the notification or hold the app icon. |
+| On the home screen | Tap a widget entry to copy it. |
+| Editing a sentence | Select text, choose **Klipino** in the selection menu and pick its replacement. |
 
-ClipHistory runs on **Android 11 or newer**. It needs a free helper app to see what you copy, without root. We recommend [Shizuku-Next](https://github.com/rushiranpise/Shizuku-Next) for the best compatibility: you set it up once, and after that it starts by itself every time your phone restarts.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/readme/access-dark.png">
+    <img src="docs/readme/access-light.png" width="560" alt="Left: Quick Settings with the Clipboard tile, and Klipino's notification with Pause, Quick copy and Stop recorder. Right: the widget on a home screen with recent pictures and three pinned entries, once with a solid background and once with a clear one">
+  </picture>
+</p>
 
-<div align="center">
-<img src="docs/readme/setup-steps.png" alt="Eight setup steps: install Shizuku-Next, tap Build number 7 times, turn on Wireless debugging, tap Start in Shizuku-Next, pair with the code, turn on Start on boot, allow ClipHistory, and see your copies saved" width="860">
-</div>
+### Pictures too
 
-1. **Install ClipHistory** from the [latest release](https://github.com/saroo98/cliphistory-android/releases/latest).
-2. **Install Shizuku-Next** (recommended): [download it here](https://github.com/rushiranpise/Shizuku-Next/releases/latest/download/shizuku-next.apk), then open the file to install it. If your phone asks, allow installing apps from your browser.
-3. **Turn on wireless debugging.** Connect to Wi-Fi. Open **Settings › About phone** and tap **Build number** 7 times. Then open **Settings › System › Developer options**, turn on **Wireless debugging** and choose **Always allow on this network**.
-4. **Start Shizuku-Next.** Open it and tap **Start**. The first time, it asks you to pair once: in Wireless debugging, tap **Pair device with pairing code** and type the 6-digit code into Shizuku-Next's notification.
-5. **Make it automatic.** In Shizuku-Next, open **Settings › Startup** and turn on **Start on boot**.
-6. **Connect.** Open ClipHistory, tap **Connect** and choose **Always allow**. Now copy anything, anywhere. It is saved.
+Copy a picture in your gallery, browser or a chat and it appears in the row above your texts, in Quick copy and in the widget. Tap it to copy it again. Hold it to see it larger, share it or delete it. Choose how many pictures to keep (10, 20, 50, 100 or 200), or turn picture saving off. Each picture can be up to 64 MB. The oldest go first when the collection exceeds 1 GB. **Delete after** applies to pictures too.
 
-The same steps are built into the app under **Help & privacy**, with a button for each one. The guide marks the steps you've done and shows which one to do next.
+## Make it yours
 
-Already use Shizuku or another compatible app? That works too. To switch to Shizuku-Next, uninstall Shizuku first, because the two can't be installed side by side.
+Search Settings for a word like **widget**, **colour** or **updates**. Tap a result to jump to that control. Searches stay on the phone and aren’t saved.
 
-Add the **Clipboard** tile to Quick Settings for one-tap access: ClipHistory offers it in Settings, or add it yourself from Quick Settings → Edit.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/readme/options-dark.png">
+    <img src="docs/readme/options-light.png" width="860" alt="Three settings pages: Quick copy, the widget's background choice, and image quality">
+  </picture>
+</p>
 
 <details>
-<summary><b>Rooted phone?</b> Set it up once and never think about it again.</summary>
-<br>
+<summary><b>History limits, Quick copy, widget and display options</b></summary>
 
-Use [Sui with Shell mode](https://github.com/XiaoTong6666/Sui), which starts by itself with your phone:
-
-1. Install the Sui module in Magisk with Zygisk enabled (or in KernelSU or APatch with a Zygisk implementation), then reboot.
-2. Open ClipHistory and tap **Connect**. When Sui asks, choose **Always (Shell)**.
-
-Recording now resumes by itself after every restart, with no wireless debugging needed. If you picked another option by mistake, open Sui (long-press the Settings app icon, then tap Sui), choose **Allowed (Shell)** for ClipHistory and return to the app.
+| Part | What you can set |
+| --- | --- |
+| History | How many entries to keep: 50 to unlimited, 5,000 on a new install. Delete after a day, a week, a month, three months, a year, or never. A storage limit, up to 128 MB. Pinned entries and entries in folders don't count towards these limits and are never deleted by them. One entry per exact text, or skip only repeats in a row. Tidy extra spaces and blank lines. Remove tracking tags like utm_source from the links Klipino saves; the clipboard keeps the original link until you copy the cleaned one from history or Quick copy. Apps you never record from. |
+| Copying | Go back to the previous app after copying. What goes between several items: an empty line, a new line, bullets, dashes, numbers, commas or spaces. |
+| Chips | A colour for All, Pinned and each folder: the default look, one of nine colours, or your own hue and intensity. Hold a chip to change it, or pick the colour when you create a folder. |
+| Quick copy | Whether the tile opens Quick copy or the full app. Panel height and position from the tile, the notification and the app icon alike. Picture size, lines per item, the search field, the Pinned and folder chips, and pasting after you pick. |
+| Widget | Pinned then recent, pinned only, or recent only. Picture size, text size, lines per item. A solid, soft or clear background. |
+| Pictures | How many to keep. Keep them as copied, or save them smaller. How large they show on the main page. |
+| Full text view | Which parts get a copy button: links, email addresses, phone numbers, codes. The QR code button. |
+| Display | Light, dark or the phone's setting. Motion that follows the phone's setting, or none. |
+| Recorder | Pause recording, here or from the notification. Reconnect by itself after an interruption, or after a restart once Shizuku is running. A notification if recording stops and cannot come back by itself. |
 
 </details>
 
-## Have an idea?
+## Privacy and how it works
 
-ClipHistory is actively developed, and your feedback shapes what comes next. If there is a feature you wish it had, something that could work better, or anything that feels missing, [open an issue](https://github.com/saroo98/cliphistory-android/issues/new) and tell me about it. I read every request and will do my best to build it, to the same high standard as the rest of the app.
+<img align="right" src="docs/readme/privacy.png" width="250" alt="Privacy settings for clipboard access notices, excluded apps and sensitive text, with an example of a hidden entry">
 
-Found a bug? Reports are just as welcome. A short description and your phone model help a lot.
+**Your history stays on your phone.** Klipino encrypts text and pictures with AES-256-GCM and protects the key with Android Keystore. There is no account.
 
-If ClipHistory makes your day a little easier, a star on GitHub helps others find it.
+**Sensitive text is saved and searchable by default.** A lock identifies entries marked sensitive by the source app. The widget, notifications and lock screen never show them. Some apps don’t mark passwords.
 
-## For developers
+In **Settings → Privacy** you can hide sensitive text, exclude it from search, set a deletion timer or skip it entirely. Skipping also deletes previously saved sensitive entries, including pinned and filed ones. Older installations that hid sensitive text keep it hidden.
+
+You can also lock Klipino, block screenshots or exclude specific apps. With exclusions active, Klipino skips copies it can’t reliably attribute to an app.
+
+<br clear="right">
+
+### Why it needs Shizuku
+
+Android restricts background clipboard access. [Shizuku](https://github.com/RikkaApps/Shizuku) starts a small recorder with Android debugging shell privileges. Android notifies it of new copies. Klipino reads and encrypts the data locally.
+
+Shell access is powerful. Only grant it to apps you trust. You can revoke access in Shizuku at any time. After a restart, some phones need you to start the helper again.
+
+The full security model, including what encryption does not protect against, is in [SECURITY.md](SECURITY.md).
+
+## Get Klipino
+
+**[Download the latest APK](https://github.com/saroo98/klipino/releases/latest/download/Klipino.apk)** · [All releases](https://github.com/saroo98/klipino/releases) · [Verify the signature](VERIFICATION.md)
+
+**You need** Android 11 or newer, the phone's main profile (work profiles are not supported) and a helper that supports Shizuku API 13 or newer and UserService in shell mode. Choose [Shizuku-Next](https://github.com/rushiranpise/Shizuku-Next) (recommended), Shizuku or a compatible app. Start it with wireless debugging or from a computer. On a rooted phone you can use Sui with Shell mode instead.
+
+### Updates
+
+- **GitHub** Open **Settings → About → Updates on GitHub** in Klipino or visit the [latest release](https://github.com/saroo98/klipino/releases/latest). Install `Klipino.apk` over your current Klipino. If Android asks you to uninstall first, stop and check the [signing certificate](VERIFICATION.md).
+- **Release alerts** On the [repository](https://github.com/saroo98/klipino), choose **Watch → Custom → Releases** and apply your selection. Your GitHub notification preferences control delivery.
+- **On your phone** Klipino only opens the release page when you ask. It never checks for updates in the background. Open it once after updating and check that it says **Recording**.
+
+**Tested on** a Samsung Galaxy A15 (Android 17), Redmi 13C (Android 15, HyperOS) and Redmi Note 8 (Android 11, MIUI 12.5) during development of 1.5.0. The 1.5.0 checks used Android 14, 16 and 17 emulators. We tested the signed 1.5.0 to 2.0.0 update on an Android 16 emulator. Earlier versions were also checked on a Pixel 8 Pro (Android 17). [Device tests](DEVICE_TESTS.md) lists the builds and limits of these checks. Phones from other makers may behave differently.
+
+## Set up
+
+<p align="center">
+  <img src="docs/readme/setup-steps.png" width="860" alt="The seven setup steps: get Shizuku-Next, turn on wireless debugging, start Shizuku-Next and pair it the first time, allow Klipino access, check recording, background reliability, and after a restart">
+</p>
+
+[Download Klipino](https://github.com/saroo98/klipino/releases/latest/download/Klipino.apk) and open the file to install it. If the phone asks, allow installing apps from your browser. Open Klipino and tap **Open setup guide**. If you already have a compatible helper running in shell mode, go to step 4.
+
+1. **Install Shizuku-Next.** [Download it](https://github.com/rushiranpise/Shizuku-Next/releases/latest/download/shizuku-next.apk) and open the file to install it. This free helper lets Klipino record your copies in the background. Return to Klipino after installing it.
+2. **Turn on wireless debugging.** Connect to Wi-Fi. Open **Settings › About phone** and tap **Build number** 7 times (on Samsung it is under **Software information**; on Xiaomi, Redmi and POCO phones, tap **OS version** or **MIUI version**). Return to Klipino's guide and tap **Developer options**. Under Debugging, turn on **Wireless debugging**, choose **Always allow on this network**, then tap the words beside the switch to open its settings.
+3. **Start Shizuku-Next.** Open it, allow notifications and tap **Start**; if asked, choose **Manual**. The first time, pair it: in Wireless debugging, tap **Pair device with pairing code**, keep the six-digit code visible, pull down notifications and enter it in Shizuku-Next's notification. When Shizuku-Next says Running, return to Klipino.
+4. **Allow Klipino access.** Shizuku-Next gives Klipino access through Android's debugging shell so it can record your copies; you can revoke this in Shizuku-Next at any time. Tap **Allow access** and choose **Always allow**. On Android 13 and newer, allow Klipino notifications if you want recorder alerts and **Quick copy** in the notification.
+5. **Check recording.** **Run connection test** replaces your clipboard with a short test text and checks that Klipino sees it; the test text doesn't appear in history. Then copy something in another app: it appears in Klipino.
+6. **Background reliability.** Let Klipino and Shizuku-Next use the battery without restrictions. On Xiaomi, Redmi and POCO phones, choose **No restrictions** for both. On Samsung and on Android 14 or newer, if you see **Allow background usage**, tap the words beside the switch, leave it on and choose **Unrestricted**.
+7. **After a restart.** In Shizuku-Next, open **Settings › Startup** and turn on **Start on boot**. On Xiaomi, Redmi and POCO phones, also turn on **Autostart** for Klipino and Shizuku-Next (**Settings › Apps › Permissions › Autostart**). Some phones still need you to open Shizuku-Next and tap **Start** after a restart.
+
+You can reopen the guide under **Help & privacy**. It has instructions for Samsung, Xiaomi and other phones. Confirmed steps show **Done** and may be grouped under **Completed steps**. Step 7 says **Check this yourself** because Klipino can't verify what happens after a restart.
+
+<img align="right" src="docs/readme/setup-guide.png" width="250" alt="Help & privacy in Klipino: the setup guide with its first steps marked Done">
+
+**Already use Shizuku** or another compatible app? That works too. To switch to Shizuku-Next, uninstall Shizuku first: the two cannot be installed side by side.
+
+**The tile.** Add the Clipboard tile from **Quick Settings › Edit**. On Android 13 and newer, you can also add it from Klipino's **Settings › Quick access**.
+
+On Android 12 and newer you may see **“Shell pasted from your clipboard”** when you copy. Klipino's recorder runs as the shell, so Android names the shell. Go to **Settings › Privacy › Clipboard access notices** in Klipino for a shortcut to Android's privacy settings. Turning off the notice there affects all apps.
 
 <details>
-<summary><b>How it works</b></summary>
+<summary><b>Rooted phone</b></summary>
 <br>
 
-```text
-Any app → Android clipboard → ClipHistory recorder (via Shizuku)
-                                        ↓
-                         encrypted history on your phone
-                                        ↓
-                        ClipHistory app and Quick Settings tile
-```
+Use [Sui with Shell mode](https://github.com/XiaoTong6666/Sui), which starts with the phone:
 
-A small recorder runs through Shizuku and listens for clipboard changes as they happen. It writes every snapshot with AES-256-GCM into the app's private storage, using two alternating copies so history survives interruptions. The data key is wrapped by an app-owned Android Keystore key. The app talks to the recorder over a bounded, owner-checked AIDL interface, and can still read and copy saved history while the recorder is stopped.
+1. Install the Sui module in Magisk with Zygisk enabled (or in KernelSU or APatch with a Zygisk implementation), then restart.
+2. Open Klipino and tap **Allow access**. When Sui asks, choose **Always (Shell)**.
 
-See [SECURITY.md](SECURITY.md) for the full security model.
+With **Automatic recovery** and **Resume after reboot** on, Klipino can reconnect after a restart without wireless debugging. If you picked another option, open Sui (hold the Settings app icon, then tap Sui), choose **Allowed (Shell)** for Klipino and go back to the app. Klipino refuses to run its recorder as root, because Android does not serve the clipboard to root.
+
+</details>
+
+<br clear="right">
+
+## Backup, export and moving to a new phone
+
+<img align="right" src="docs/readme/backup.png" width="250" alt="Backup &amp; export with Create backup and Restore or import first. Include images and Include sensitive text are on for encrypted backups. Text and spreadsheet exports appear below.">
+
+Open **⋮ → Backup & export**.
+
+- **Create backup** saves your history, folders, colours and transferable settings. Pictures and sensitive text are included by default. Keep the password safe. It can’t be recovered.
+- **Back up automatically** saves changes once a day and keeps the last seven files. Deleting an entry doesn’t remove it from older backups.
+- **Export** creates a readable TXT, CSV or JSON file. Plain exports contain text only and leave out sensitive entries unless you opt in each time.
+- **Restore or import** lets you preview the contents before you confirm. Sensitive entries are counted but never displayed in the preview.
+
+<br clear="right">
+
+<details>
+<summary><b>What changes when you restore?</b></summary>
+
+- **A restore never weakens this phone's protections.** App lock, Block screenshots, hiding from Recents, Hide sensitive text, Exclude sensitive text from search, Skip passwords and other sensitive text, and Auto-delete sensitive text stay on if they are on here, and Include sensitive text stays off if it is off here. The shorter timer wins. The two lists of excluded apps are combined, up to 200 apps, with this phone's choices first.
+- **What stays as it was.** If picture saving is off, it stays off. Klipino keeps a limit or duplicate setting if changing it would delete or combine entries already here. It also keeps Skip or Auto-delete off if turning either on would remove existing sensitive text. The restore report lists what changed and what still needs your attention.
+- **What stays behind.** Android's permissions, Shizuku-Next's access, battery settings, the setup guide's progress, and the automatic backup folder and its password belong to the old phone. The backup doesn't contain your fingerprint, PIN or Klipino's own encryption keys.
+
+</details>
+
+**Moving to a new phone:** create a backup, copy the file to the new phone, install Klipino and set it up, then choose **Restore or import**. Afterwards, do what the report asks, such as turning on **Back up automatically** and choosing a folder again, allowing notifications, or setting a screen lock for App lock.
+
+<br clear="right">
+
+### Formerly ClipHistory
+
+<details>
+<summary><b>Moving from ClipHistory 1.4.9? Keep it installed until you’ve checked your copies.</b></summary>
+
+Klipino was called ClipHistory up to version 1.4.9, with the app id `app.cliphistory`. Klipino has the id `app.klipino`, so it installs as a new app next to ClipHistory rather than as an update.
+
+1. Keep ClipHistory installed. Its last version has no export function.
+2. Install Klipino and follow [Set up](#set-up). Once it says **Recording**, stop the recorder in ClipHistory.
+3. Open ClipHistory and copy the entries you need, one at a time. Check them in Klipino. For anything missing, use **New note** in Klipino and paste it there.
+4. Make an [encrypted backup](#backup-export-and-moving-to-a-new-phone) before removing ClipHistory. Uninstalling the old app deletes its history.
+
+The old F-Droid listing cannot install Klipino as an update. Start with the [latest Klipino release](https://github.com/saroo98/klipino/releases/latest).
+
+</details>
+
+## Questions
+
+<details>
+<summary><b>Does it need root?</b></summary>
+<br>
+
+No. Shizuku started with wireless debugging is enough. Rooted phones can use Sui with Shell mode; see [Set up](#set-up).
 
 </details>
 
 <details>
-<summary><b>Build and test</b></summary>
+<summary><b>Does it work with my keyboard?</b></summary>
 <br>
 
-On Windows, double-click **`BUILD_WINDOWS.cmd`**. See [START_HERE.md](START_HERE.md) for a short walkthrough and [BUILDING.md](BUILDING.md) for details.
+Yes, with any keyboard: Gboard, Samsung Keyboard, SwiftKey and the rest. Klipino never replaces it.
 
-With an Android SDK installed:
+</details>
+
+<details>
+<summary><b>Is anything uploaded?</b></summary>
+<br>
+
+Klipino has no internet permission and does not upload your history. If you share a copy or save a backup or export, the receiving app or storage provider handles it.
+
+</details>
+
+<details>
+<summary><b>Does it drain the battery?</b></summary>
+<br>
+
+Android tells the recorder when something is copied. Nothing checks the clipboard on a timer. Some phones still stop apps in the background to save battery; step 6 of the setup guide, **Background reliability**, shows how to let Klipino and Shizuku-Next run without restrictions.
+
+</details>
+
+<details>
+<summary><b>What happens after a restart?</b></summary>
+<br>
+
+Unlock the phone. With **Automatic recovery** and **Resume after reboot** on, recording resumes when Shizuku-Next starts (or Sui on a rooted phone). If Shizuku-Next doesn't start, open it and tap **Start**. If recording is still stopped, tap **Start recorder** in Klipino. Copies made before that are not saved. Your saved history can always be opened and copied, even while recording is stopped.
+
+</details>
+
+<details>
+<summary><b>What does it not save?</b></summary>
+<br>
+
+Text over 64 KiB, a copy that holds several texts at once, and anything that is neither text nor a picture (up to 10 pictures copied together are kept). Sensitive text, if you turn on skipping it. Copies made in apps you chose not to record from and, while any app is on that list, copies whose app Android doesn't name. Copies made while recording is paused. New copies while pinned entries and entries in folders fill all the room Klipino can use: it then says **History is full** and deletes nothing. Not every app marks passwords as sensitive, so pause recording when that matters.
+
+</details>
+
+<details>
+<summary><b>Can I lock it?</b></summary>
+<br>
+
+Yes. Turn on **Settings › Privacy › App lock**. Klipino uses the screen lock you already have, so there is no extra code to remember. It can lock again as soon as you leave, or after 1 or 5 minutes away. Recording carries on while it is locked.
+
+</details>
+
+## Build from source
+
+On Windows, double-click `BUILD_WINDOWS.cmd`; [START_HERE.md](START_HERE.md) walks you through it. With an Android SDK installed:
 
 ```sh
-./gradlew :app:testDebugUnitTest :app:lintRelease :app:assembleRelease
+./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
 ```
 
-Fast host tests (Kotlin CLI and Java 17+):
+The quick host checks need the Kotlin compiler and Java 17 or newer:
 
 ```sh
 bash tools/test-core.sh
 python3 tools/audit_source.py
 ```
 
-Release signing uses owner-local keys. Without them, the release APK is unsigned. Device test procedures are in [DEVICE_TESTS.md](DEVICE_TESTS.md).
-
-</details>
-
-<details>
-<summary><b>Project layout</b></summary>
-<br>
+[BUILDING.md](BUILDING.md) has the pinned toolchain, signing and the F-Droid build. [DEVICE_TESTS.md](DEVICE_TESTS.md) describes the emulator and phone tests. Report bugs and ideas in [Issues](https://github.com/saroo98/klipino/issues). Report security problems privately, as described in [SECURITY.md](SECURITY.md#reporting-an-issue).
 
 | Folder | What it holds |
 | --- | --- |
-| `core/` | History rules, storage format and encryption, with host tests |
-| `daemon/` | The Shizuku recorder and its storage writer |
-| `client/` | Shizuku connection and app-side history access |
-| `ui/` | The app screens and the Quick Settings tile |
-| `app/src/main/aidl/` | The interface between app and recorder |
-| `tools/` | Tests, source audit and build scripts |
+| `core/` | History rules, storage format, export, backup and encryption, with host tests |
+| `daemon/` | The recorder that Shizuku starts, and its storage writer |
+| `client/` | The Shizuku connection, history access from the app, and the picture store |
+| `ui/` | The screens, Quick copy, the widget and the Quick Settings tile |
+| `app/src/main/aidl/` | The interface between the app and the recorder |
+| `tools/` | Tests, the source audit and build scripts |
 | `fdroid/`, `fastlane/` | F-Droid recipe and store listing |
 
-All under `app/src/main/java/app/cliphistory/` unless noted.
+Code folders are under `app/src/main/java/app/klipino/` unless a path says otherwise.
 
-</details>
+## License and credits
 
-## License
+Copyright (C) 2026 Saro Xizirnijad and Klipino contributors.
 
-ClipHistory is released under the [MIT License](LICENSE). Shizuku, Kotlin and Android libraries keep their own licenses; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Klipino is free software under the [GNU General Public License version 3 only](LICENSE) (GPL-3.0-only), with additional terms under its section 7 in [NOTICE](NOTICE). Anyone may share it or a changed version, free or for money, as long as they pass on the complete source under the same license, keep the copyright notices and the credit "Based on Klipino by Saro Xizirnijad" with the author's full name, mark their changes, and use their own name and icon. [NOTICE](NOTICE) has a plain-language summary.
+
+Klipino builds on the [Shizuku API](https://github.com/RikkaApps/Shizuku-API) and the Kotlin and AndroidX libraries, which keep their own licenses; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The wordmark is set in Inter, under the [SIL Open Font License](LICENSES/Inter-OFL.txt).
+
+## ⭐ Star history
+
+<a href="https://www.star-history.com/#saroo98/klipino&amp;Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=saroo98/klipino&amp;type=date&amp;theme=dark&amp;legend=top-left">
+    <img width="860" alt="Klipino GitHub stars over time" src="https://api.star-history.com/chart?repos=saroo98/klipino&amp;type=date&amp;legend=top-left">
+  </picture>
+</a>
+
+[Explore the chart](https://www.star-history.com/#saroo98/klipino&Date) · [Share feedback](https://github.com/saroo98/klipino/issues)

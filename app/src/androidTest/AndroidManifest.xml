@@ -1,5 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application>
-        <activity android:name="app.cliphistory.SyntheticClipboardActivity" android:exported="true" android:launchMode="singleTop" />
+        <activity android:name="app.klipino.SyntheticClipboardActivity" android:exported="true" android:launchMode="singleTop" />
+        <provider android:name="app.klipino.SyntheticImageProvider" android:authorities="${applicationId}.images" android:exported="false" android:grantUriPermissions="true" />
     </application>
 </manifest>

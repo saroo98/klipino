@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_images"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="12dp"
+    android:paddingTop="6dp"
+    android:paddingEnd="4dp"
+    android:paddingBottom="6dp">
+
+    <!-- Each picture arrives drawn at its chosen size with 4dp of clear edge around it, so this one layout
+         serves every size and neighbours stay 8dp apart. The smallest still gets a 48dp touch area. -->
+
+    <ImageView
+        android:id="@+id/widget_image_1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:minWidth="48dp"
+        android:minHeight="48dp"
+        android:contentDescription="@string/image"
+        android:scaleType="center" />
+
+    <ImageView
+        android:id="@+id/widget_image_2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:minWidth="48dp"
+        android:minHeight="48dp"
+        android:contentDescription="@string/image"
+        android:scaleType="center" />
+
+    <ImageView
+        android:id="@+id/widget_image_3"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:minWidth="48dp"
+        android:minHeight="48dp"
+        android:contentDescription="@string/image"
+        android:scaleType="center" />
+
+    <ImageView
+        android:id="@+id/widget_image_4"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:minWidth="48dp"
+        android:minHeight="48dp"
+        android:contentDescription="@string/image"
+        android:scaleType="center" />
+</LinearLayout>

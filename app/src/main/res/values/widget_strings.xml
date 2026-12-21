@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_name">Klipino</string>
+    <string name="widget_description">Your pinned and recent clips. Tap one to copy it.</string>
+    <string name="widget_empty">Nothing saved yet</string>
+    <string name="widget_copied">Copied</string>
+    <string name="widget_gone">That entry is gone.</string>
+    <string name="widget_changed">The list changed. Tap again.</string>
+    <string name="widget_image">Image %d. Tap to copy.</string>
+    <string name="widget_open">Open Klipino</string>
+    <string name="widget_pinned">Pinned</string>
+</resources>

@@ -1,3 +1,5 @@
+Klipino was named ClipHistory (app id app.cliphistory) until version 1.4.9.
+
 # ClipHistory 1.4.4 candidate qualification
 
 1 November 2026. Version 1.4.4, code 14, package `app.cliphistory`; Android 11 / API 30 or later. This document records the local candidate checks at that time, not an F-Droid release.

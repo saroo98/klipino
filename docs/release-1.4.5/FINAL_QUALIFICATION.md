@@ -1,3 +1,5 @@
+Klipino was named ClipHistory (app id app.cliphistory) until version 1.4.9.
+
 # ClipHistory 1.4.5 final candidate qualification
 
 Local qualification on 1 November 2026, version code 15. This candidate includes the earlier service-discovery and manager-choice changes plus the package-update recovery fix below. It is not a public release commit or evidence of F-Droid acceptance. The [initial qualification](QUALIFICATION.md) retains the wider UI, fork and lifecycle matrix with its own exact artifact hashes.

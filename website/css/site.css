@@ -1,0 +1,559 @@
+/* The page around the demo: the app's palette, radii and type scale, set as a document. */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 80px; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+  overflow-x: hidden;
+}
+::selection { background: var(--selected); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+/* Holding a button or a question's toggle on a phone presses it; it does not select its label. */
+button, summary { -webkit-user-select: none; user-select: none; }
+html { scrollbar-color: var(--outline) var(--canvas); }
+img, svg { max-width: 100%; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+h1, h2, h3 { font-weight: 500; text-wrap: balance; }
+p { text-wrap: pretty; }
+.vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 100; padding: 10px 16px; border-radius: 14px; background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; }
+.skip:focus { top: 12px; }
+
+/* One spacing scale for the page: 4, 8, 12, 16, 24, 32, 48, 72. Sections are 72 apart (56 on a phone), a heading sits 12 above
+   its introduction, an introduction 28 above what it introduces, and parts inside a section are 32 to 48 apart. */
+.wrap { width: min(1200px, 100% - 48px); margin-inline: auto; }
+
+/* ---------- Header ---------- */
+
+.top { position: sticky; top: 0; z-index: 10; background: var(--canvas); border-bottom: 1px solid var(--divider); }
+.top-in { display: flex; align-items: center; gap: 24px; min-height: 64px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-size: 22px; font-weight: 500; text-decoration: none; letter-spacing: -.01em; }
+.brand svg { flex: none; }
+
+/* One copy opens into a history. The middle sheet stays centred in each version of the mark. */
+@media (prefers-reduced-motion: no-preference) {
+  .logo-stack :is(path, rect) {
+    transform-box: fill-box;
+    animation: unfold 620ms cubic-bezier(.22, .75, .22, 1) 100ms backwards;
+  }
+  .hero-logo rect { animation-delay: 160ms; }
+  .demo .logo-stack path { animation-delay: 220ms; }
+  .logo-stack path:first-child { --fold: 32%; }
+  .logo-stack path:last-child { --fold: -31.25%; --sheet-opacity: 1; }
+  @keyframes unfold {
+    from { transform: translate(var(--fold, 0%), var(--fold, 0%)); opacity: var(--sheet-opacity, 0); }
+  }
+
+  .hero-logo g {
+    fill: url(#hero-shine) var(--accent);
+    transform-origin: center;
+    transform: var(--tilt, none);
+  }
+  .hero-logo rect:first-child { --fold: 12.5%; --depth: .25; --offset: calc(-1 * var(--spread, 0px)); }
+  .hero-logo rect:last-child { --fold: -12.5%; --depth: 1; --offset: var(--spread, 0px); --sheet-opacity: 1; }
+  .hero-logo rect {
+    --depth: .6;
+    --offset: 0px;
+    translate: calc(var(--offset) + var(--x, 0px) * var(--depth)) calc(var(--offset) + var(--y, 0px) * var(--depth));
+  }
+  .hero-logo.touch rect { transition: translate 200ms var(--ease-out); }
+  .hero-logo [gradientTransform] stop:nth-child(2) { stop-color: color-mix(in srgb, var(--accent), white var(--glint)); }
+  .hero-logo:hover [gradientTransform] stop:nth-child(2) { animation: glint 460ms var(--ease-out); }
+  @keyframes glint {
+    30% { stop-color: color-mix(in srgb, var(--accent), white 56%); }
+  }
+  .brand path { transition: translate 240ms var(--ease-out); }
+  .brand:focus-visible, .brand:active { --spread: 12%; }
+  @media (hover: hover) and (pointer: fine) {
+    .brand:hover { --spread: 12%; }
+  }
+  .brand path:first-child { translate: calc(-1 * var(--spread)) calc(-1 * var(--spread)); }
+  .brand path:last-child { translate: var(--spread) var(--spread); }
+}
+
+.nav { display: flex; gap: 4px; margin-left: auto; }
+.nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 14px; color: var(--ink); font-size: 14px; text-decoration: none; }
+.nav a:hover { background: var(--surface-2); }
+.theme {
+  /* As wide as its longest label, so the header does not move when the label changes. */
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 100px; min-height: 44px; padding: 0 14px 0 12px; border: 1px solid var(--divider);
+  border-radius: 22px; background: transparent; color: var(--ink); font: 500 14px/1 var(--font); cursor: pointer;
+}
+.theme:hover { background: var(--surface-2); }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:active-view-transition .zoom::before, :root:active-view-transition .zoom::after, :root:active-view-transition .feat-switch button { transition: none; }
+  ::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; animation: none; }
+  ::view-transition-new(root) { animation: theme-reveal 480ms cubic-bezier(.3, 0, .2, 1); }
+  @keyframes theme-reveal {
+    from { clip-path: circle(0 at var(--theme-origin)); }
+    to { clip-path: circle(var(--theme-radius) at var(--theme-origin)); }
+  }
+}
+
+/* ---------- First view ---------- */
+
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 72px; align-items: start; padding: 24px 0 0; }
+.hero-text { padding-top: 40px; }
+.hero-title { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(16px, 3vw, 40px); }
+.hero-logo { display: block; width: clamp(88px, 17vw - 68px, 144px); height: auto; overflow: visible; fill: var(--accent); }
+/* Each sheet can move independently while its edge stays the colour of the page. */
+.hero-logo g { pointer-events: none; stroke: var(--canvas); stroke-width: 1; paint-order: stroke fill; }
+.hero h1 { margin: 0; font-size: clamp(34px, 4.1vw, 50px); line-height: 1.12; letter-spacing: -.022em; }
+/* Two-line examples in the hero and feature overview. */
+.claim { margin: 0; color: var(--ink); font-size: 20px; font-weight: 500; line-height: 1.45; letter-spacing: -.005em; text-wrap: balance; }
+.claim span { display: block; margin-top: 2px; color: var(--muted); font-weight: 400; }
+.hero-claim { margin-top: 18px; max-width: 28em; }
+.hero .sub { margin: 14px 0 0; font-size: 20px; line-height: 1.35; color: var(--ink); }
+.hero .lede { margin: 24px 0 0; max-width: 32em; font-size: 18px; line-height: 1.55; color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 28px; }
+.button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 22px;
+  border-radius: 14px; background: var(--accent); color: var(--on-accent); font-size: 16px; font-weight: 500; text-decoration: none;
+}
+.button:hover { filter: brightness(1.08); }
+.button.tonal { background: var(--surface-2); color: var(--ink); }
+.button.tonal:hover { filter: none; background: var(--selected); }
+.link-strong { font-weight: 600; }
+.actions .button { padding-inline: 18px; }
+.actions svg { flex: none; }
+@media (max-width: 440px) {
+  .actions { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .actions .button { min-height: 48px; }
+}
+
+.demo { display: flex; flex-direction: column; align-items: center; }
+.demo-toggle { display: none; }
+@media (max-width: 699px) {
+  .js .hero .demo { position: relative; align-items: center; }
+  .js .demo-toggle {
+    display: block; min-height: 44px; padding: 0 12px; border: 0; border-radius: 14px;
+    background: transparent; color: var(--accent); font: 600 14px var(--font); cursor: pointer;
+  }
+  .demo-toggle[aria-expanded="false"] { order: 1; margin-top: 8px; }
+  /* The preview is one tap target. Vertical swipes belong to the page. */
+  .js .demo-toggle[aria-expanded="false"]::after {
+    content: ""; position: absolute; inset: 0 0 52px; width: min(50%, 190px);
+    margin-inline: auto; z-index: 1; touch-action: pan-y pinch-zoom;
+  }
+  .js .demo-toggle[aria-expanded="false"] ~ .ph {
+    transform: scale(.5); transform-origin: top center; pointer-events: none;
+    margin-bottom: calc((var(--ph-h) + var(--bezel, 20px)) / -2);
+  }
+  .js .demo-toggle[aria-expanded="false"] ~ .ph-controls { display: none; }
+}
+@media (max-width: 480px) {
+  .ph { --bezel: 12px; }
+}
+.noscript { width: 380px; max-width: 100%; padding: 20px; border-radius: 16px; background: var(--surface-2); }
+
+/* ---------- Sections ---------- */
+
+.section { padding: 72px 0 0; }
+.section > .wrap > h2, .section h2 { margin: 0 0 12px; font-size: 28px; line-height: 1.2; letter-spacing: -.01em; }
+.intro { max-width: 40em; margin: 0 0 28px; color: var(--muted); font-size: 18px; }
+.prose { max-width: 40em; }
+.prose p { margin: 0 0 16px; }
+
+/* Rows with dividers, as the app lists its settings: the point on the left, the detail on the right */
+.rows { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--divider); }
+.rows > li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 8px 48px; padding: 20px 0 22px; border-top: 1px solid var(--divider); }
+.rows h3 { margin: 0; font-size: 18px; line-height: 1.35; }
+.rows p { margin: 0; color: var(--muted); max-width: 40em; }
+.try {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin: 8px 0 -10px -12px; padding: 0 12px; border: 0;
+  border-radius: 14px; background: transparent; color: var(--accent); font: 700 14px/1.25 var(--font); text-align: left; cursor: pointer;
+}
+.try:hover { background: var(--selected); }
+.try svg { transition: transform .15s var(--ease-std); }
+.try:hover svg { transform: translateX(2px); }
+
+/* Screenshots of the app itself, each a link to the full-size picture that opens in the viewer (js/zoom.js).
+   The one that matches the page's light or dark look shows, set by the theme button or the system. */
+.shots-figure { margin: 0 0 32px; }
+.shots-figure figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); }
+.shots { display: flex; gap: 20px; align-items: flex-start; }
+.zoom {
+  --r: 7% / 3.15%;
+  position: relative; display: block; flex: 0 1 232px; min-width: 0; border-radius: var(--r);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 14%, transparent); cursor: zoom-in; -webkit-tap-highlight-color: transparent;
+}
+.zoom-wide { --r: 7% / 8.1%; }
+.zoom:focus-visible { border-radius: var(--r); outline-offset: 4px; }
+.zoom img { display: block; width: 100%; height: auto; border-radius: inherit; background: var(--surface-2); }
+.zoom .shot-dark { display: none; }
+:root[data-theme="dark"] .zoom .shot-light { display: none; }
+:root[data-theme="dark"] .zoom .shot-dark { display: block; }
+/* A magnifier in the corner says the picture opens larger, on touch screens too. */
+.zoom::before, .zoom::after { content: ""; position: absolute; right: 10px; bottom: 10px; width: 36px; height: 36px; border-radius: 50%; }
+.zoom::before { background: var(--surface); box-shadow: 0 0 0 1px var(--divider), 0 2px 8px -2px rgba(10, 20, 14, .3); transition: background-color .15s var(--ease-std); }
+.zoom::after {
+  background: var(--ink);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='16.5' cy='16.5' r='6'/%3E%3Cpath d='M21 21l4.5 4.5M16.5 14v5M14 16.5h5'/%3E%3C/svg%3E") center / 36px 36px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='16.5' cy='16.5' r='6'/%3E%3Cpath d='M21 21l4.5 4.5M16.5 14v5M14 16.5h5'/%3E%3C/svg%3E") center / 36px 36px no-repeat;
+  transition: background-color .15s var(--ease-std);
+}
+.zoom:hover::before { background: var(--accent); }
+.zoom:hover::after { background: var(--on-accent); }
+
+/* "It pastes for you": the Quick Settings screen under the heading, 184 x 410 px, the two widgets side by side under the text.
+   The second row ends level with the heading, so the screen starts right under it whatever the length of the text. */
+.rows > li.paste { grid-template-rows: auto 1fr auto; grid-template-areas: "head text" "tile text" "tile pair"; }
+.paste h3 { grid-area: head; }
+.paste-text { grid-area: text; }
+.paste-tile { grid-area: tile; align-self: start; margin: 12px 0 0; }
+.paste-tile .zoom { width: 184px; }
+.paste-tile .zoom::before, .paste-tile .zoom::after { right: 6px; bottom: 6px; width: 28px; height: 28px; }
+.paste-tile .zoom::after { -webkit-mask-size: 28px 28px; mask-size: 28px 28px; }
+.paste-pair { grid-area: pair; margin: 20px 0 4px; }
+/* Side by side while each can be 260 px or more, else one above the other; never wider than 290 px. */
+.paste-widgets { display: flex; flex-wrap: wrap; gap: 16px 20px; align-items: flex-start; }
+.paste-widgets .zoom { flex: 1 1 260px; max-width: 290px; }
+
+/* A section's heading and introduction beside its screenshots, on the same columns as the rows under them. */
+.lead { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr; grid-template-areas: "text fig" "catch fig"; column-gap: 48px; align-items: start; }
+.lead-text { grid-area: text; }
+.lead .shots-figure { grid-area: fig; }
+/* The catch ends level with the bottom of the screens: below it are the caption's line (32 px) and the figure's margin (32 px). The intro's margin keeps it off the text. */
+.lead .why-catch { grid-area: catch; align-self: end; margin: 0 0 64px; }
+.lead h2 { text-wrap: balance; }
+.lead .claim { margin: 0 0 16px; font-size: 20px; }
+.lead .intro { margin-bottom: 32px; }
+/* Four screens of the app, all the same size: 200 px each beside the heading, sharing the width below it. */
+.shots-four .shots { display: grid; grid-template-columns: repeat(4, 200px); gap: 16px; }
+.shots-four .zoom { flex: none; }
+
+/* ---------- Features: ten cards, each with a square picture that switches between the app in use and its setting ---------- */
+
+.feats { --thumb: 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px 20px; margin: 0; padding: 0; list-style: none; }
+.feat { display: flex; flex-direction: column; min-width: 0; }
+.feat-fig { display: flex; flex-direction: column; gap: 8px; width: var(--thumb); }
+/* Both pictures fill the same square; the one not shown fades out and is inert (js/site.js). The crop keeps the part of a tall
+   screenshot named by --fp on the picture, as object-position: "50% 30%" is the middle, 30% of the way down. */
+.feat-media { position: relative; aspect-ratio: 1; border-radius: var(--r-card); background: var(--surface-2); }
+.feat-media .zoom { --r: var(--r-card); position: absolute; inset: 0; flex: none; transition: opacity .28s var(--ease-std); }
+.feat-media .zoom img { width: 100%; height: 100%; object-fit: cover; object-position: var(--fp, 50% 0%); }
+.js .feat:not([data-show]) [data-layer="set"], .feat[data-show="use"] [data-layer="set"], .feat[data-show="set"] [data-layer="use"] { opacity: 0; }
+.feat-media .zoom::before, .feat-media .zoom::after { right: 8px; bottom: 8px; width: 30px; height: 30px; }
+.feat-media .zoom::after { -webkit-mask-size: 30px 30px; mask-size: 30px 30px; }
+/* The chosen half is raised: white on the light track, the lighter tone on the dark one. */
+.feat-switch { --sw-track: var(--surface-2); --sw-on: var(--surface); display: flex; gap: 2px; padding: 3px; border-radius: 12px; background: var(--sw-track); }
+:root[data-theme="dark"] .feat-switch { --sw-track: var(--surface); --sw-on: var(--surface-2); }
+.feat-switch button {
+  flex: 1; min-width: 0; min-height: 34px; padding: 0 6px; border: 0; border-radius: 9px; background: transparent; color: var(--muted);
+  font: 500 13px/1.1 var(--font); cursor: pointer; transition: background-color .15s var(--ease-std), color .15s var(--ease-std);
+}
+.feat-switch button:hover { color: var(--ink); }
+.feat-switch button[aria-pressed="true"] { background: var(--sw-on); color: var(--ink); font-weight: 600; box-shadow: 0 0 0 1px var(--divider), 0 1px 2px rgba(10, 20, 14, .1); }
+.feat-switch button:focus-visible { border-radius: 9px; outline-offset: 1px; }
+/* A card with one picture names it where the switch would be, so the cards' text lines up. */
+.feat-one { display: flex; align-items: center; justify-content: center; min-height: 40px; margin: 0; color: var(--muted); font-size: 13px; font-weight: 500; }
+.feat-body { padding-top: 14px; }
+.feat h3 { margin: 0; font-size: 17px; line-height: 1.3; }
+.feat-body p { margin: 6px 0 0; font-size: 15px; line-height: 1.5; color: var(--muted); }
+/* In a narrow column the link wraps like text, with its arrow after the last word. */
+.feat-body .try { display: inline-block; padding: 13px 12px 11px; line-height: 1.3; }
+.feat-body .try svg { margin-left: 2px; vertical-align: -3px; }
+.try-end { white-space: nowrap; }
+/* Without the switch, show both square thumbnails in full, with room for keyboard focus. */
+:root:not(.js) .feat-media { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; aspect-ratio: auto; background: none; }
+:root:not(.js) .feat-media .zoom { position: relative; aspect-ratio: 1; opacity: 1; }
+:root:not(.js) .feat-switch { display: none; }
+/* The theme switch and the links into the demo need the script too. */
+:root:not(.js) .theme, :root:not(.js) .try, .try[hidden] { display: none !important; }
+
+/* Why Klipino: the reasons in a row under the screens, then the one catch. */
+.why-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 28px; margin: 40px 0 32px; padding: 0; list-style: none; }
+.why-list li { padding: 14px 0 0; border-top: 1px solid var(--divider); }
+.why-list h3 { margin: 0; font-size: 17px; line-height: 1.35; }
+.why-list p { margin: 4px 0 0; font-size: 15px; line-height: 1.5; color: var(--muted); }
+.why-list .try { display: inline-block; margin-top: 4px; padding: 13px 12px 11px; line-height: 1.3; }
+.why-catch { max-width: 48em; margin: 24px 0 0; padding: 14px 18px; border-radius: 16px; background: var(--surface-2); color: var(--muted); font-size: 15px; line-height: 1.5; }
+.why-catch strong { color: var(--ink); font-weight: 600; }
+
+/* Everything else: a dense list of small tiles, a thumbnail that opens in the viewer and one line beside it. */
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; margin: 16px 0 0; padding: 0; list-style: none; border-bottom: 1px solid var(--divider); }
+.tile { display: flex; align-items: center; gap: 14px; min-width: 0; padding: 10px 0; border-top: 1px solid var(--divider); }
+.tile .zoom { --r: 12px; flex: 0 0 64px; width: 64px; }
+.tile .zoom img { width: 64px; height: 64px; }
+.tile .zoom::before, .tile .zoom::after { right: 3px; bottom: 3px; width: 22px; height: 22px; }
+.tile .zoom::after { -webkit-mask-size: 22px 22px; mask-size: 22px 22px; }
+.tile p { margin: 0; min-width: 0; color: var(--muted); font-size: 14px; line-height: 1.4; }
+.tile strong { display: block; color: var(--ink); font-size: 15px; font-weight: 600; }
+#more .try { display: inline-block; margin-top: 12px; padding: 13px 12px 11px; line-height: 1.3; }
+.try-end svg { margin-left: 2px; vertical-align: -3px; }
+
+/* How it works */
+.flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; margin: 0 0 40px; padding: 0; list-style: none; counter-reset: none; }
+.flow li { position: relative; padding: 18px 28px 18px 0; }
+.flow li + li { padding-left: 4px; }
+.flow strong { display: block; font-size: 16px; font-weight: 600; line-height: 1.3; }
+.flow span { display: block; margin-top: 4px; font-size: 14px; line-height: 1.45; color: var(--muted); }
+.flow li:not(:last-child)::after {
+  content: ""; position: absolute; top: 24px; right: 10px; width: 8px; height: 8px;
+  border-top: 2px solid var(--outline); border-right: 2px solid var(--outline); transform: rotate(45deg);
+}
+.flow li.flow-key strong { color: var(--accent); }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
+.two h3 { margin: 0 0 12px; font-size: 18px; line-height: 1.35; }
+.two p { margin: 0 0 14px; color: var(--muted); }
+.two p strong { color: var(--ink); font-weight: 600; }
+.steps { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.steps li { position: relative; padding: 0 0 14px 40px; color: var(--muted); counter-increment: step; }
+.steps li::before {
+  content: counter(step); position: absolute; left: 0; top: 0; display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; border-radius: 50%; background: var(--surface-2); color: var(--ink); font-size: 14px; font-weight: 600;
+}
+.steps strong { color: var(--ink); font-weight: 600; }
+.aside { margin-top: 8px; padding: 16px 18px; border-radius: 16px; background: var(--surface-2); font-size: 14px; color: var(--muted); }
+.aside strong { color: var(--ink); }
+
+/* Privacy facts */
+.dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; margin: 0; }
+.dl > div { padding: 16px 0 18px; border-top: 1px solid var(--divider); }
+.dl dt { font-size: 18px; font-weight: 500; line-height: 1.3; }
+.dl dd { margin: 6px 0 0; color: var(--muted); }
+.site-note { max-width: 40em; margin: 24px 0 0; padding: 18px 20px; border-radius: 16px; background: var(--surface-2); color: var(--muted); font-size: 14px; }
+.try-after { margin-top: 16px; }
+.site-note strong { color: var(--ink); }
+
+/* Get it */
+.get { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+.get-actions { margin: 8px 0 20px; }
+.req { margin: 0; padding: 0; list-style: none; }
+.req li { padding: 12px 0; border-top: 1px solid var(--divider); color: var(--muted); }
+.req li strong { display: block; color: var(--ink); font-weight: 500; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+caption { margin-bottom: 10px; text-align: left; font-size: 18px; font-weight: 500; color: var(--ink); }
+th, td { padding: 12px 12px 12px 0; border-top: 1px solid var(--divider); text-align: left; vertical-align: top; }
+th { font-weight: 500; }
+td { color: var(--muted); }
+.table-note { margin: 12px 0 0; font-size: 14px; color: var(--muted); }
+.table-emu { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--divider); font-size: 13px; }
+
+/* Source and licence */
+.links { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0; padding: 0; list-style: none; }
+.links a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 16px; border-radius: 14px; background: var(--surface-2); color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 500; }
+.links a:hover { background: var(--selected); }
+
+/* Questions */
+.faq { max-width: 48em; border-bottom: 1px solid var(--divider); }
+.faq details { border-top: 1px solid var(--divider); }
+.faq summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding: 12px 0;
+  font-size: 18px; font-weight: 500; line-height: 1.35; cursor: pointer; list-style: none;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: ""; flex: none; width: 9px; height: 9px; margin-right: 6px;
+  border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg) translateY(-3px);
+  transition: transform .15s var(--ease-std);
+}
+.faq details[open] summary::after { transform: rotate(-135deg) translateY(-2px); }
+.faq details p { margin: -4px 0 20px; max-width: 40em; color: var(--muted); }
+
+/* ---------- Screenshot viewer (js/zoom.js) ---------- */
+
+/* The page behind the viewer is held still (on the body, so the sticky header keeps its place), and the
+   scrollbar's room stays, so nothing shifts. */
+html { scrollbar-gutter: stable; }
+.lb-lock body { overflow: hidden; }
+.zoom.lb-from { visibility: hidden; }
+.lb {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: 100%; max-height: 100%; margin: 0;
+  padding: 0 max(16px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  border: 0; background: transparent; color: var(--ink); overflow: hidden; touch-action: pinch-zoom; overscroll-behavior: contain;
+}
+.lb[open] {
+  display: grid; grid-template-columns: 64px minmax(0, 1fr) 64px; grid-template-rows: 72px minmax(0, 1fr) auto;
+  grid-template-areas: "count . close" "prev frame next" ". cap .";
+}
+.lb::backdrop { background: transparent; }
+.lb-veil { position: absolute; inset: 0; z-index: -1; background: var(--canvas); }
+.lb-frame { grid-area: frame; display: grid; place-items: center; min-width: 0; min-height: 0; margin: 0 8px; }
+.lb-img {
+  z-index: 1; /* The returning screenshot passes above the fading caption. */
+  display: block; max-width: none; background: var(--surface-2); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 14%, transparent), 0 28px 64px -28px rgba(10, 20, 14, .45);
+}
+.lb-count { grid-area: count; align-self: center; margin: 0; font-size: 14px; color: var(--muted); }
+.lb-cap { grid-area: cap; justify-self: center; max-width: 62ch; margin: 16px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); text-align: center; }
+.lb-btn {
+  display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0;
+  border: 1px solid var(--divider); border-radius: 50%; background: var(--surface); color: var(--ink); cursor: pointer;
+}
+.lb-btn:hover { background: var(--surface-2); }
+.lb-btn:focus-visible { border-radius: 50%; }
+.lb-btn[hidden], .lb-count[hidden] { display: none; }
+.lb-close { grid-area: close; align-self: center; justify-self: end; }
+.lb-prev { grid-area: prev; align-self: center; justify-self: start; }
+.lb-next { grid-area: next; align-self: center; justify-self: end; }
+/* On a phone the buttons to move sit under the picture, where a thumb reaches them. */
+@media (max-width: 600px) {
+  .lb { padding-left: max(12px, env(safe-area-inset-left)); padding-right: max(12px, env(safe-area-inset-right)); padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+  .lb[open] {
+    grid-template-columns: 56px minmax(0, 1fr) 56px; grid-template-rows: 60px minmax(0, 1fr) auto 60px;
+    grid-template-areas: ". . close" "frame frame frame" "cap cap cap" "prev count next";
+  }
+  .lb-frame { margin: 0; }
+  .lb-count { justify-self: center; }
+  .lb-cap { margin-top: 10px; font-size: 13px; }
+}
+/* A phone on its side: the picture gets the height, the caption gives way (the picture keeps its description). */
+@media (max-height: 500px) and (min-width: 601px) {
+  .lb[open] { grid-template-rows: 60px minmax(0, 1fr); padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+  .lb-cap { display: none; }
+}
+
+/* ---------- Footer ---------- */
+
+.foot { margin-top: 72px; padding: 32px 0 48px; border-top: 1px solid var(--divider); font-size: 14px; color: var(--muted); }
+.foot-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+.foot p { margin: 0; }
+.foot nav { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.foot a { color: var(--muted); }
+.foot a:hover { color: var(--ink); }
+
+/* ---------- Widths ---------- */
+
+/* Below five across the cards stay stacked, picture on top: four across, then three on a tablet. */
+@media (max-width: 1179px) {
+  .feats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 20px; }
+}
+@media (max-width: 899px) {
+  .feats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 16px; }
+  .feat-switch button { padding: 0 2px; font-size: 12.5px; white-space: nowrap; }
+  .feat-body .try { padding-left: 10px; padding-right: 10px; margin-left: -10px; }
+  .feat h3 { font-size: 16px; }
+  .feat-body { padding-top: 12px; }
+  .feat-body p { font-size: 14px; line-height: 1.45; }
+}
+/* On a phone the cards are a row that scrolls sideways, one card at a time with the next one showing, as the screenshots do:
+   ten cards stacked would make the page far longer. */
+@media (max-width: 599px) {
+  .feats {
+    /* The Try buttons reach 10px left of the text. Leave room for their focus outlines too. */
+    --thumb: 100%; display: flex; gap: 16px; margin: -6px -6px -6px -16px; padding: 6px 6px 14px 16px; overflow-x: auto; scroll-snap-type: x mandatory;
+    scroll-padding-inline: 16px 6px; scrollbar-width: thin; overscroll-behavior-x: contain;
+  }
+  .feat { display: flex; flex: 0 0 min(78%, 280px); scroll-snap-align: start; }
+  .feat-body { padding-top: 12px; }
+  .feat-media .zoom::before, .feat-media .zoom::after { right: 8px; bottom: 8px; width: 30px; height: 30px; }
+  .feat-media .zoom::after { -webkit-mask-size: 30px 30px; mask-size: 30px 30px; }
+}
+@media (max-width: 1080px) {
+  .lead { grid-template-columns: 1fr; grid-template-rows: none; grid-template-areas: "text" "fig" "catch"; }
+  .lead .why-catch { align-self: start; margin: 0; }
+  .hero { gap: 40px; }
+  .hero-text { padding-top: 24px; }
+  .flow { grid-template-columns: 1fr; margin-bottom: 40px; }
+  .flow li, .flow li + li { padding: 12px 0 12px 28px; border-left: 2px solid var(--divider); margin-left: 6px; }
+  .flow li:not(:last-child)::after { top: auto; bottom: -5px; right: auto; left: -7px; border: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--canvas); box-shadow: inset 0 0 0 2px var(--outline); transform: none; z-index: 1; }
+}
+@media (max-width: 900px) {
+  .hero { grid-template-columns: minmax(0, 1fr); padding-top: 24px; }
+  .hero-logo { width: clamp(64px, 20vw, 132px); }
+  .demo { align-items: flex-start; }
+  .rows > li, .dl, .two, .get { grid-template-columns: 1fr; column-gap: 0; }
+  /* A tablet keeps the desktop's layout on a narrower gap; the widgets beside the screen get narrower too. */
+  .rows > li.paste { grid-template-columns: 184px minmax(0, 1fr); column-gap: 24px; }
+  .paste-widgets .zoom { flex-basis: 200px; }
+  .dl, .two, .get { gap: 0; }
+  .two > div + div, .get > div + div { margin-top: 32px; }
+  .nav { display: none; }
+  .theme { margin-left: auto; }
+}
+/* On a tablet or phone the working app comes straight after the promise and the buttons; the longer introduction follows it. */
+@media (max-width: 900px) {
+  .hero { gap: 0; }
+  .hero-text { display: contents; }
+  .hero-title { order: 1; }
+  .hero h1 { font-size: clamp(28px, 8vw, 34px); max-width: 18em; }
+  .hero .hero-claim { order: 1; }
+  .hero .sub { order: 2; }
+  .hero .actions { order: 3; margin-top: 28px; }
+  .hero .demo { order: 4; margin-top: 32px; }
+  .hero .lede { order: 6; margin-top: 40px; }
+}
+/* A tablet: the buttons that run the phone sit beside it, at its top, rather than under it with an empty space beside it. */
+@media (min-width: 700px) and (max-width: 900px) {
+  .hero .demo { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 40px; align-items: start; }
+  .hero .ph-controls { container: ph-controls / inline-size; width: auto; max-width: 380px; margin-top: 0; }
+}
+/* A large phone or a small tablet, with no room beside the phone: the phone and its buttons are centred, as on a phone. */
+@media (min-width: 481px) and (max-width: 699px) {
+  .hero .demo { align-items: center; }
+}
+/* Keep both actions together above the phone, even at 320px. */
+@media (max-width: 359px) {
+  .hero { padding-top: 16px; }
+  .hero h1 { font-size: 28px; }
+  .hero .sub { margin-top: 10px; font-size: 18px; }
+  .hero-claim { margin-top: 12px; font-size: 17px; }
+  .hero .demo, .hero .actions { margin-top: 20px; }
+  .top-in { min-height: 56px; }
+}
+/* A phone: the Quick Settings screen above the widgets, both centred under the text, and the caption under them. */
+@media (max-width: 719px) {
+  .rows > li.paste { grid-template-columns: minmax(0, 1fr); column-gap: 0; grid-template-rows: none; grid-template-areas: "head" "text" "tile" "pair"; }
+  .paste-tile { justify-self: center; margin-top: 20px; }
+  .paste-tile .zoom { width: 160px; }
+  .paste-pair { margin-top: 16px; }
+  /* One above the other on a phone, side by side when two fit; never wider than 300 px. */
+  .paste-widgets { justify-content: center; }
+  .paste-widgets .zoom { flex-basis: 260px; max-width: 300px; }
+  .paste-pair figcaption { max-width: 30em; margin-inline: auto; text-align: center; }
+}
+@media (max-width: 600px) {
+  /* Screens stay large enough to make out: the row scrolls sideways, one screen at a time, instead of shrinking. */
+  .shots { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; margin: -6px; padding: 6px 6px 14px; scroll-padding-inline: 6px; }
+  .shots-figure .shots > * { flex: 0 0 min(68%, 240px); scroll-snap-align: start; }
+  .shots-four .shots { display: flex; gap: 12px; }
+  .shots-four .shots > * { flex: 0 0 min(44%, 200px); }
+  /* The script normally scrolls these rows as focus moves. Without it, keep each link fully in view. */
+  :root:not(.js) .shots-four .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :root:not(.js) .feats { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+}
+/* Narrower desktops: the screens give up some width so the text column keeps a readable measure. */
+@media (min-width: 1081px) and (max-width: 1279px) {
+  .lead { grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); }
+  .shots-four .shots { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 1179px) {
+  .why-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .why-list li { padding-bottom: 16px; }
+}
+@media (max-width: 1080px) {
+  .lead .claim { max-width: 30em; }
+  .shots-four .shots { grid-template-columns: repeat(4, minmax(0, 200px)); }
+}
+@media (max-width: 899px) {
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .why-list { column-gap: 20px; }
+  .why-list p { font-size: 14px; }
+}
+@media (max-width: 599px) {
+  .why-list, .tiles { grid-template-columns: minmax(0, 1fr); }
+  .why-list li { padding-bottom: 12px; }
+  .tile { gap: 12px; padding: 7px 0; }
+  .tile .zoom { flex-basis: 56px; width: 56px; }
+  .tile .zoom img { width: 56px; height: 56px; }
+  .tile .zoom::before, .tile .zoom::after { display: none; }
+}
+@media (max-width: 480px) {
+  body { font-size: 16px; }
+  .wrap { width: calc(100% - 32px); }
+  .section { padding-top: 56px; }
+  .brand { font-size: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .001ms !important; animation-duration: .001ms !important; scroll-behavior: auto !important; }
+}

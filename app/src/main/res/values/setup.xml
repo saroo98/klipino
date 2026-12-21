@@ -1,20 +1,23 @@
 <resources>
-    <string name="setup_install">ClipHistory needs a free helper app to see what you copy. Shizuku-Next is the recommended option for the best compatibility, and it starts by itself after every restart. Tap Download, then open the downloaded file and install it. If your phone asks, allow installing apps from your browser. Already use Shizuku or another compatible app? That works too, and you can skip this step. To switch to Shizuku-Next, uninstall Shizuku first: the two can’t be installed side by side.</string>
-    <string name="setup_debugging">Connect to Wi-Fi. Tap About phone below, then tap Build number 7 times. Enter your PIN if asked. This unlocks Developer options.</string>
-    <string name="setup_pair">Tap Developer options below. Find Wireless debugging, turn it on and choose Always allow on this network.</string>
-    <string name="setup_start">Open Shizuku-Next and tap Start. The first time, it asks you to pair once: in Wireless debugging, tap Pair device with pairing code, then type the 6-digit code into Shizuku-Next’s notification.</string>
-    <string name="setup_authorise">Come back here, tap Connect and choose Always allow. Copy any text to check: it appears at the top of your history. Pause recording before copying private text that another app might not mark sensitive.</string>
-    <string name="download_shizuku">Download Shizuku-Next (recommended)</string>
+    <string name="setup_install">Android lets no app read the clipboard in the background by itself. Shizuku-Next is a free helper app that starts a service through wireless debugging; with your permission, Klipino records your copies through it. Tap Download Shizuku-Next and install the file (allow installs from your browser if asked). Then open Klipino again for step 2.</string>
+    <string name="setup_debugging">Connect to Wi-Fi. Tap About phone below and tap Build number seven times. Then return to Klipino and tap Developer options.</string>
+    <string name="setup_debugging_samsung">Connect to Wi-Fi. Tap About phone below, open Software information and tap Build number seven times. Then return to Klipino and tap Developer options.</string>
+    <string name="setup_debugging_xiaomi">Connect to Wi-Fi. Tap About phone below and tap OS version (MIUI version on older phones) seven times. Then return to Klipino and tap Developer options.</string>
+    <string name="setup_pair">In Developer options, find Wireless debugging under Debugging. Turn it on and choose Always allow on this network, then tap the words beside the switch to open its settings.</string>
+    <string name="setup_start">Open %1$s and allow notifications. Tap Start. If asked, choose Manual.</string>
+    <string name="setup_authorise">Tap Allow access and choose Always allow.</string>
+    <string name="download_shizuku">Download Shizuku-Next</string>
     <string name="setup_status_done">Done</string>
     <string name="setup_status_next">Do this next</string>
-    <string name="setup_all_done">All set. ClipHistory is connected and saves what you copy.</string>
+    <string name="setup_all_done">Recording now. Klipino can’t check what happens after a restart: see step 7.</string>
     <string name="open_about_phone">About phone</string>
     <string name="open_developer_options">Developer options</string>
+    <string name="github_updates">Updates on GitHub</string>
     <string name="source_code">Source code</string>
     <string name="licenses">Open-source licenses</string>
     <string name="last_checked">Last checked</string>
     <string name="browser_missing">Install a browser to open this link.</string>
-    <string name="history_read_failed">Saved text could not be read. Check Diagnostics and try again.</string>
-    <string name="missed_copies">Missed clipboard events this session</string>
-    <string name="missed_body">Recording is available, but some earlier clipboard events were dropped during overload. Those copies cannot be recovered.</string>
+    <string name="history_read_failed">Couldn’t read saved text.</string>
+    <string name="missed_copies">Missed copies this session</string>
+    <string name="missed_body">Some copies were missed while your phone was busy. They can’t be recovered.</string>
 </resources>

@@ -1,0 +1,4 @@
+plain | 1797200580000 | false | null | null
+quote " comma , semi ; CRLF\r\nline\nnext	tab \ slash / {"json":[1]} | 1797200580000 | true | Meeting · notes | Work
+emoji 🙂👍🏽 中文 کوردی | 1797200520000 | false | null | Ideas 💡
+=1+2 formula-looking | 1797200460000 | true | Title only | null

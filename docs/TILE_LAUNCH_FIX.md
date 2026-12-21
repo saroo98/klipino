@@ -1,3 +1,5 @@
+Klipino was named ClipHistory (app id app.cliphistory) until version 1.4.9.
+
 # Quick-copy launch fix, local build 1.3.2
 
 Package `app.cliphistory`, version code 6. This fixes the extra transition shown around 01:29–01:31 in the supplied Pixel recording. It does not certify universal zero latency or F-Droid inclusion.

@@ -1,0 +1,12 @@
+<resources>
+    <string name="picker_search">Search</string>
+    <string name="picker_pinned">Pinned</string>
+    <string name="picker_no_matches">No matches</string>
+    <string name="picker_no_pinned">No pinned clips</string>
+    <string name="share_saved">Saved to Klipino</string>
+    <string name="share_failed">Couldn’t save</string>
+    <string name="share_nothing">Nothing to save</string>
+    <string name="share_too_long">Too long to save</string>
+    <string name="shortcut_quick_copy">Quick copy</string>
+    <string name="shortcut_new_note">New note</string>
+</resources>

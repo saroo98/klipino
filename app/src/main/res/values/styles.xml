@@ -9,6 +9,11 @@
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowLightNavigationBar">true</item>
         <item name="android:windowActionModeOverlay">true</item>
+        <!-- The page colour runs behind both system bars on every Android version. -->
+        <!-- The app has its own dark colours; a phone must not darken them a second time. -->
+        <item name="android:forceDarkAllowed">false</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>
     <style name="QuickCopyTheme" parent="AppTheme">
         <item name="android:windowIsFloating">true</item>
@@ -17,7 +22,7 @@
         <item name="android:windowNoTitle">true</item>
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:backgroundDimEnabled">true</item>
-        <item name="android:backgroundDimAmount">0.18</item>
+        <item name="android:backgroundDimAmount">0.4</item>
         <item name="android:windowAnimationStyle">@null</item>
         <item name="android:windowCloseOnTouchOutside">true</item>
     </style>

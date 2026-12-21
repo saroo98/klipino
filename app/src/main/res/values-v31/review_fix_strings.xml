@@ -1,0 +1,4 @@
+<resources>
+    <!-- Android 12 and later show a notice on each copy; the welcome names it once, so it is no surprise. Older versions show none. -->
+    <string name="welcome_body">Klipino saves the text you copy in any app. Tap a saved text to copy it again. Everything stays on this phone.\n\nTo see your copies it needs Shizuku, a free helper app, because Android lets no app read the clipboard in the background by itself. The setup guide takes you through it.\n\nAndroid may then show “Shell pasted from your clipboard” when you copy. That is Klipino saving the copy.</string>
+</resources>

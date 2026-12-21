@@ -1,0 +1,6 @@
+<resources>
+    <!-- The Shizuku app the setup guide offers, named in its steps when the phone has none or more than one installed. -->
+    <string name="service_app_default">Shizuku-Next</string>
+    <!-- Help, before the setup steps (Android 12 and later show the notice it explains). -->
+    <string name="help_shell_notice">Klipino records through Shizuku, with the access Android calls Shell. So when you copy, Android may show “Shell pasted from your clipboard”: that is Klipino saving the copy. You can turn the notice off in Settings → Privacy.</string>
+</resources>

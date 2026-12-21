@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The words for the recorder's states that had none before. Every surface reads them through RecorderWords;
+         %1$s is the Shizuku app under the name this phone shows for it. -->
+    <string name="state_recording_body">New copies are saved.</string>
+    <string name="state_paused_body">Nothing is saved until you resume.</string>
+    <string name="state_not_started">Recorder not started</string>
+    <string name="state_not_started_body">Automatic recovery is off, so the recorder waits for you to start it.</string>
+    <string name="state_access_sui">Sui access needed</string>
+    <string name="state_wrong_profile">Not in the main profile</string>
+    <string name="state_android_unsupported">Android version not supported</string>
+    <string name="state_allow">Allow access</string>
+    <string name="state_open_service">Open %1$s</string>
+    <string name="settings_display">Display</string>
+    <string name="widget_no_pinned_body">Pin a clip in Klipino to keep it here.</string>
+    <!-- The widget as the launcher shows it in its list of widgets. -->
+    <string name="widget_preview_first">Meeting moved to 3 pm, room 2</string>
+    <string name="widget_preview_second">Milk, eggs, coffee, bread</string>
+    <string name="widget_preview_title">Parcel number</string>
+    <string name="widget_preview_third">JJD0140 3398 2217 50</string>
+</resources>

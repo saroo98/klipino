@@ -1,66 +1,116 @@
 {
-  "source_archive": "ClipHistory-logo-final.zip",
-  "source_archive_sha256": "c9958e9e130be0c6e3587f51239ef3ad1b3d0c40f72f9843e3723408d7903915",
+  "source_archive": "klipino-logo-kit.zip",
+  "source_archive_sha256": "9eccaf431b02437c5052f7d2ce2588f22f47f65b2680948e9c2f9a84cce2fe3c",
   "assets": [
     {
-      "source": "exports/v001/android/res/drawable/cliphistory_foreground.xml",
+      "source": "android/res/mipmap-anydpi/ic_launcher.xml",
+      "destination": "app/src/main/res/mipmap-anydpi/ic_launcher.xml",
+      "sha256": "ae92c429e7ef5c0be5e06b652315e43fb7f0fa6034c6ab005b19bc950a8ccf4c"
+    },
+    {
+      "source": "android/res/drawable/ic_launcher_foreground.xml",
       "destination": "app/src/main/res/drawable/ic_launcher_foreground.xml",
-      "sha256": "32173a3bf42282827c3f3ff5dd3910b83eda9a9b2de2407bba59f6f606354128"
+      "sha256": "cf4122128c407609b95298682916ba80fad612a86da5befafd35a897ea6fa1c3"
     },
     {
-      "source": "exports/v001/android/res/drawable/ic_cliphistory_system.xml",
-      "destination": "app/src/main/res/drawable/ic_cliphistory_system.xml",
-      "sha256": "c2d468363599e42a675b8ef84fbfe710dbc1fb9b0e7169599a12dc70ba0c3581"
+      "source": "android/res/drawable/ic_launcher_monochrome.xml",
+      "destination": "app/src/main/res/drawable/ic_launcher_monochrome.xml",
+      "sha256": "cf4122128c407609b95298682916ba80fad612a86da5befafd35a897ea6fa1c3"
     },
     {
-      "source": "exports/v001/fdroid/icon.png",
+      "source": "android/res/drawable/ic_klipino_system.xml",
+      "destination": "app/src/main/res/drawable/ic_klipino_system.xml",
+      "sha256": "cc2c4c5d34e8f947648c4b9cac2a12eaf58f763223a128cbdf73e375d7827524"
+    },
+    {
+      "source": "f-droid/fastlane/metadata/android/en-US/images/icon.png",
       "destination": "fastlane/metadata/android/en-US/images/icon.png",
-      "sha256": "71c6c83627c6ec8890da1d4d436d307eadfd08d4762e2f292f2990d77a5fc14e"
+      "sha256": "f4b5f0db0bed025f9ecb7024c1a573dfa2b739f45b98e82f0038433e284a293a"
     },
     {
-      "source": "exports/v001/fdroid/feature-graphic.png",
+      "source": "f-droid/fastlane/metadata/android/en-US/images/featureGraphic.png",
       "destination": "fastlane/metadata/android/en-US/images/featureGraphic.png",
-      "sha256": "1e794adc91e73da8a2529ddc54c974324bd5835f8e3410dd8dd72cb2558469c7"
+      "sha256": "65764203833fdff47bff613a02b567888a6d5747a3c36fc3284fd339630fc0e7"
     },
     {
-      "source": "delivery/v001/artifacts/color.svg",
-      "destination": "branding/cliphistory.svg",
-      "sha256": "f3d7c8d2b0bb877bdeb26c7ec309f4c867de4bbbb1a0ecb00f4d3cb665a1e485"
+      "source": "github/readme/klipino-readme-light.svg",
+      "destination": "branding/klipino.svg",
+      "sha256": "a06d2d221052e638b6dfac3860a79e1738c6e47b1bdff56aefb9bbcd9dd08cfd"
     },
     {
-      "source": "delivery/v001/artifacts/reverse.svg",
-      "destination": "branding/cliphistory-dark.svg",
-      "sha256": "0b35553bbe60b4b3f1473d9365da98bdfc0b502364b89e2910b24b69d39eb79e"
+      "source": "github/readme/klipino-readme-dark.svg",
+      "destination": "branding/klipino-dark.svg",
+      "sha256": "3498eb8d8c66f31fc34b703703b3d03fa2a58c440c7b49eb7262faed9fb35669"
     },
     {
-      "source": "delivery/v001/artifacts/compact.svg",
+      "source": "master/symbol/klipino-symbol-black.svg",
       "destination": "branding/symbol.svg",
-      "sha256": "6c4aba1a3b98710055d59327fc20a4a06d02f492e7bb319ab3b7d12b31738449"
+      "sha256": "cf6b01f92cc56aecc2c137ee522b8ddd49f44a63183ea2ecc0b2d49888d4a22d"
     },
     {
-      "source": "exports/v001/github/social-preview.png",
+      "source": "github/social-preview.png",
       "destination": "branding/social-preview.png",
-      "sha256": "04705e1756dc966c382433c9bdb326a062d8adc722c6f9697727b5f78ddb32b4"
+      "sha256": "028236a38fed79aab42dd3fecd0e59b84e076a520749505edad5cdf0bd2548ae"
     },
     {
-      "source": "exports/v001/website-preparation/favicon.svg",
+      "source": "web/favicon.svg",
       "destination": "branding/favicon.svg",
-      "sha256": "ee24253ccfa4a1d512552993f43cc2b93d68c208f2b4d337c44bea0bb94cfaf7"
+      "sha256": "2c385afb6295151955db4c5409a5cd7c9ded21059cca448fb9d25e3ad56ed05b"
     },
     {
-      "source": "exports/v001/website-preparation/favicon.ico",
+      "source": "web/favicon.ico",
       "destination": "branding/favicon.ico",
-      "sha256": "389ee374396afa695630e0ba35d1586556aeeb039c780570a8f9c251499bbc23"
+      "sha256": "175398c819ff74db7ac3986d422b3d08ef8b1e32432200a673fcfeed67d14401"
     },
     {
-      "source": "resources/Inter-OFL.txt",
+      "source": "web/favicon.svg",
+      "destination": "website/favicon.svg",
+      "sha256": "2c385afb6295151955db4c5409a5cd7c9ded21059cca448fb9d25e3ad56ed05b"
+    },
+    {
+      "source": "web/favicon.ico",
+      "destination": "website/favicon.ico",
+      "sha256": "175398c819ff74db7ac3986d422b3d08ef8b1e32432200a673fcfeed67d14401"
+    },
+    {
+      "source": "web/icon-32.png, then written again losslessly (same pixels and chunks, smaller file)",
+      "destination": "website/icon-32.png",
+      "sha256": "4531ebf965242731e862e742f4b6496af74357341cb76d4846cafb60908611cf"
+    },
+    {
+      "source": "web/apple-touch-icon.png, then written again losslessly (same pixels and chunks, smaller file)",
+      "destination": "website/apple-touch-icon.png",
+      "sha256": "a60f3ffe2e558372f1e7c41f0706dd22cf1013fdb91ffe649122d9c30f0712a4"
+    },
+    {
+      "source": "web/icon-192.png, then written again losslessly (same pixels and chunks, smaller file)",
+      "destination": "website/icon-192.png",
+      "sha256": "fa1bb518965782ec71fb9010db35429b971133672e5c44b15eb1f894d2ea874b"
+    },
+    {
+      "source": "web/icon-512.png, then written again losslessly (same pixels and chunks, smaller file)",
+      "destination": "website/icon-512.png",
+      "sha256": "1f7513a1d6c03646d5f527c6d2d67298e03ae779988dce6e61e6ca2d9bc6ff1b"
+    },
+    {
+      "source": "web/icon-maskable-512.png, then written again losslessly (same pixels and chunks, smaller file)",
+      "destination": "website/icon-maskable-512.png",
+      "sha256": "106b94e2791c7fa9dba4f9cb4d1a0587348abe872da7928d0b33ca1b4da30a16"
+    },
+    {
+      "source": "the previous website/og.png with only its mark redrawn from web/inline/header-mark.svg at 72 x 72 px (ARTWORK-PROVENANCE.md), then written again losslessly (same pixels and chunks, smaller file); on 2026-12-21 the phone inset was refreshed with a light History capture from Klipino 1.5.0 (ARTWORK-PROVENANCE.md)",
+      "destination": "website/og.png",
+      "sha256": "655cdd9e56cce85fef73127cc4fa04ef7d6914f913cdd3171f44cc3bda57ccfd"
+    },
+    {
+      "source": "resources/Inter-OFL.txt of the 1.3.4 artwork, unchanged",
       "destination": "LICENSES/Inter-OFL.txt",
       "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
     },
     {
-      "source": "LICENSES.md",
+      "source": "written with this integration: provenance of the logo and its lettering",
       "destination": "branding/ARTWORK-PROVENANCE.md",
-      "sha256": "91538cff9709a53e0086d34d5f2271efa4ba60416b0af0cdb11492db52b366bb"
+      "sha256": "40632dfc6b21f7f2426adf852424b8236931b3bdf763ff1d3be5e5ec066a5ebb"
     }
   ]
 }

@@ -1,4 +1,8 @@
+Klipino was named ClipHistory (app id app.cliphistory) until version 1.4.9.
+
 # ClipHistory 1.3.1 UI and UX review
+
+This review records ClipHistory 1.3.1. What Klipino does now, for example with sensitive text, is described in README.md.
 
 ## Scope and method
 

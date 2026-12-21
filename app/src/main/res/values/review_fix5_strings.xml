@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The question before a shorter "Delete after" is set. %1$s is the new limit as Settings shows it ("7 days", "1 year"). -->
+    <string name="age_trim_title">Delete items older than %1$s?</string>
+</resources>

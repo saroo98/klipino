@@ -1,4 +1,8 @@
-# Current F-Droid merge-request description
+Klipino was named ClipHistory (app id app.cliphistory) until version 1.4.9.
+
+For Klipino, use the [current submission guide](F_DROID_SUBMISSION.md). This file records the historical ClipHistory submission only.
+
+# Historical ClipHistory merge request
 
 Snapshot verified on 1 November 2026 for MR !50917, submission commit c86f77422e02a5de07ca5446c62d7c58b11541ae. All nine CI jobs passed. The report-view limitation remains explicit; read the live MR before changing any status. Release evidence: [FINAL_RELEASE.md](release-1.4.5/FINAL_RELEASE.md).
 

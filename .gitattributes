@@ -12,6 +12,10 @@
 *.yml text eol=lf
 *.sh text eol=lf
 gradlew text eol=lf
+LICENSE text eol=lf
+NOTICE text eol=lf
 *.ps1 text eol=crlf
 *.cmd text eol=crlf
 *.bat text eol=crlf
+# Files written by older builds, kept byte for byte (compatibility fixtures).
+app/src/test/resources/compat/** binary

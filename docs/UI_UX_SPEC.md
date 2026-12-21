@@ -1,6 +1,8 @@
+Klipino was named ClipHistory (app id app.cliphistory) until version 1.4.9.
+
 # ClipHistory: Complete UI/UX Design Specification
 
-Prepared from the current ClipHistory source. This is a design brief, not an assertion that the proposed redesign or additions are implemented.
+Prepared from the current ClipHistory source. This is a design brief, not an assertion that the proposed redesign or additions are implemented. It records ClipHistory as it was then; what Klipino does now, for example with sensitive text, is described in README.md.
 
 ## How to use this
 
@@ -65,7 +67,7 @@ The app should feel composed and understated: a clean reading surface, dark legi
 
 Use flat, clean surfaces. No gradients, blur, glass, paper texture, grain, glossy cards, neon, decorative photography, 3D illustrations, big empty hero areas, or marketing slogans. Calmness comes from alignment, proportion, readable type, and restrained color.
 
-The visual identity is a small rounded clipboard outline containing two short horizontal text lines. Keep it recognizable at launcher and Quick Settings sizes. No mascot, letter monogram, multicolor logo, or replacement app name.
+The visual identity is the Klipino mark, "Soft cascade": three rounded cards stepped down to the right, the newest in front, drawn as one flat filled shape (`branding/symbol.svg`). On the launcher icon it is white on the eucalyptus green; on the Quick Settings tile and the notification it is a single-colour silhouette redrawn on the 24 dp pixel grid (`ic_klipino_system.xml`). Keep it recognizable at launcher and Quick Settings sizes. No mascot, letter monogram, multicolor logo, or replacement app name.
 
 ### Fixed light palette
 
@@ -377,7 +379,7 @@ A readable secondary page with Back and title **Help & privacy**. Short sections
 **Screen privacy**
 “Screenshots of history are blocked.”
 
-Footer: **ClipHistory 1.0.0 · MIT license**. Show a scrollable page, not every paragraph compressed into the viewport. Do not add a screenshot toggle or universal password-detection claim.
+Footer: **Klipino <version> · by Saro Xizirnijad · GPL-3.0 license** (up to 1.4.9: "ClipHistory <version> · by saroo98 · MIT license"). Show a scrollable page, not every paragraph compressed into the viewport. Do not add a screenshot toggle or universal password-detection claim.
 
 ### S22: Add Quick Settings tile
 
@@ -389,7 +391,7 @@ Variant S22b: **Clipboard tile is available**, with **Done**. Do not imply the t
 
 ### S23: Quick Settings context
 
-Illustrative Android Quick Settings view with a tile labeled **Clipboard**, subtitle **Open history**, and the same clipboard glyph. The tile looks like a launcher action, not a green recording toggle.
+Illustrative Android Quick Settings view with a tile labeled **Clipboard**, subtitle **Open history**, and the app's tile glyph, the three stepped cards. The tile looks like a launcher action, not a green recording toggle.
 
 The other system controls are neutral contextual elements, not product features. Do not restyle the whole Android panel in ClipHistory's brand palette or present this conceptual system surface as an exact verified Android 17 screenshot. Caption it **System-owned context, illustrative**.
 
@@ -440,7 +442,7 @@ An optional four-frame interaction board with small external captions: **Rest**,
 
 ### S31: Launcher and tile icon assets
 
-An optional icon study on a neutral background: the same clipboard-and-two-lines glyph shown as a launcher icon and a monochrome tile glyph. The launcher uses a eucalyptus field and warm off-white glyph, with balanced internal safe space for Android masking. The tile uses a single-color silhouette/outline with no text baked into it. No mock app-store ratings, packaging, or alternate brands.
+An optional icon study on a neutral background: the same three-stepped-cards mark shown as a launcher icon and a monochrome tile glyph. The launcher uses a eucalyptus field and a white mark inside the 66 dp safe zone, so every Android mask leaves it whole; the themed icon uses the same shape as its monochrome layer. The tile uses a solid single-color silhouette with no text baked into it. No mock app-store ratings, packaging, or alternate brands.
 
 ## 8. Coverage and consistency rules
 

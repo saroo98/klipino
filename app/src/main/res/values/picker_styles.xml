@@ -1,0 +1,10 @@
+<resources>
+    <!-- Floating clip picker: same dimmed card as the quick copy dialog. -->
+    <style name="PickerTheme" parent="QuickCopyTheme" />
+    <!-- Share receiver: no visible window, no animation. -->
+    <style name="ShareTheme" parent="android:Theme.Translucent.NoTitleBar">
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:windowDisablePreview">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+    </style>
+</resources>

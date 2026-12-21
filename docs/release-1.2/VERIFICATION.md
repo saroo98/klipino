@@ -1,3 +1,5 @@
+Klipino was named ClipHistory (app id app.cliphistory) until version 1.4.9.
+
 # ClipHistory 1.2.0 verification
 
 Date: 2026-09-30. Package `app.cliphistory`, version code 3, minimum API 34, compile/target API 37.

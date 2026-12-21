@@ -1,0 +1,3 @@
+ClipHistory is now Klipino. Search saved text, organise it in coloured folders and keep pictures. Quick copy shows pins alongside recent copies. Move your history and settings with a password-protected backup. Find release notes under Settings → About → Updates on GitHub.
+
+Klipino installs separately from ClipHistory 1.4.9. Old history cannot transfer. Keep ClipHistory until you have copied anything you need. Existing Klipino users can update in place.

@@ -1,3 +1,5 @@
+Klipino was named ClipHistory (app id app.cliphistory) until version 1.4.9.
+
 # ClipHistory 1.1 redesign
 
 The owner's request approves the written 31-screen UI specification at UI_UX_SPEC.md, including full-text preview, System/Light/Dark appearance and return-after-copy preference. System-owned UI stays system-owned. Component/storyboard boards are design references rather than extra production screens.

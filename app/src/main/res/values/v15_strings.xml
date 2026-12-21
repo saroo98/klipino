@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Recorder alerts -->
+    <string name="alert_channel">Recorder alerts</string>
+    <string name="alert_channel_body">When recording stops without you stopping it.</string>
+    <string name="recorder_alerts">Alert if recording stops</string>
+    <string name="recorder_alerts_body">Sends a notification when Klipino can’t reconnect by itself.</string>
+    <string name="last_saved">Last saved</string>
+    <string name="not_yet">Not yet</string>
+
+    <!-- List, selection and filters -->
+    <string name="pinned">Pinned</string>
+    <string name="selected">Selected</string>
+    <string name="not_selected">Not selected</string>
+    <string name="select">Select</string>
+    <string name="select_all">Select all</string>
+    <string name="cancel_selection">Cancel selection</string>
+    <string name="pin">Pin</string>
+    <string name="unpin">Unpin</string>
+    <string name="share">Share</string>
+    <string name="more">More</string>
+    <string name="edit">Edit</string>
+    <string name="filter_all">All</string>
+    <string name="filter_pinned">Pinned</string>
+    <string name="empty_pinned">Nothing pinned yet</string>
+    <string name="empty_pinned_body">Pinned items stay until you delete them.</string>
+    <string name="empty_folder">This folder is empty</string>
+    <string name="empty_folder_body">Select items and choose More to move them here.</string>
+    <plurals name="selected_count"><item quantity="one">%,d selected</item><item quantity="other">%,d selected</item></plurals>
+    <plurals name="count_saved"><item quantity="one">%,d saved</item><item quantity="other">%,d saved</item></plurals>
+    <plurals name="pinned_count"><item quantity="one">%,d pinned</item><item quantity="other">%,d pinned</item></plurals>
+    <plurals name="in_folder"><item quantity="one">%1$,d in %2$s</item><item quantity="other">%1$,d in %2$s</item></plurals>
+    <plurals name="copied_count"><item quantity="one">Copied %,d item</item><item quantity="other">Copied %,d items as one</item></plurals>
+    <plurals name="deleted_count"><item quantity="one">%,d deleted</item><item quantity="other">%,d deleted</item></plurals>
+    <string name="pinned_done">Pinned</string>
+    <string name="unpinned_done">Unpinned</string>
+    <string name="sensitive_not_pinnable">Sensitive text can’t be pinned.</string>
+    <string name="sensitive_not_mergeable">Sensitive text can’t be merged.</string>
+    <string name="sensitive_not_shareable">Open sensitive text to share it.</string>
+    <string name="share_unavailable">No app can share this.</string>
+    <string name="move_to_folder">Move to folder</string>
+    <string name="no_folder">No folder</string>
+    <string name="new_folder">New folder name</string>
+    <string name="create_folder">Create and move</string>
+    <string name="moved">Moved</string>
+    <string name="move_to_top">Move to top</string>
+    <string name="merge">Merge into one</string>
+    <string name="merge_body">Creates one new item. The originals stay.</string>
+    <string name="merge_action">Merge</string>
+    <string name="merged">Merged into a new item</string>
+    <string name="separate_with">Separate with</string>
+    <string name="separator_newline">New line</string>
+    <string name="separator_blank">Empty line</string>
+    <string name="separator_space">Space</string>
+    <string name="separator_comma">Comma</string>
+    <string name="export_selected">Export</string>
+    <string name="show_in_timeline">Show in timeline</string>
+
+    <!-- Editor -->
+    <string name="new_note">New note</string>
+    <string name="title_optional">Title (optional)</string>
+    <string name="note_hint">Text</string>
+    <string name="keep_pinned">Keep pinned</string>
+    <string name="note_empty">Add some text first.</string>
+    <string name="note_too_long">This is too long to save.</string>
+    <string name="save_copy">Save as copy</string>
+    <string name="saved">Saved</string>
+    <string name="saved_offline">Saved. It joins your history when the recorder reconnects.</string>
+    <string name="discard_title">Discard changes?</string>
+    <string name="discard_body">Your edits will be lost.</string>
+    <string name="discard">Discard</string>
+
+    <!-- Retention -->
+    <string name="limit_choice_body">Pinned items and items in folders are exempt from this limit. Choosing a lower number deletes the oldest other items.</string>
+    <string name="limit_unlimited">Unlimited</string>
+    <string name="delete_after">Delete after</string>
+    <string name="storage_limit">Storage limit</string>
+    <string name="retention_body">This limit excludes pinned items and items in folders.</string>
+    <string name="age_body">Older texts and saved images are deleted. This age limit skips pinned items and items in folders.</string>
+    <string name="pinned_always_kept">Pinned items and items in folders are exempt from these limits. Sensitive text still follows your privacy settings.</string>
+    <string name="trim_title">Delete items over the new limit?</string>
+    <string name="trim_body">Items that no longer fit are deleted now. Pinned items and items in folders stay. This can’t be undone.</string>
+    <string name="age_never">Never</string>
+    <string name="age_year">1 year</string>
+    <plurals name="age_days"><item quantity="one">%d day</item><item quantity="other">%d days</item></plurals>
+    <string name="storage_mb">%d MB</string>
+    <string name="storage_max">%d MB (maximum)</string>
+    <string name="skip_apps">Don’t record from</string>
+    <string name="skip_apps_body">Text and images copied in these apps aren’t saved. While any app is ticked, copies from an app Klipino can’t identify aren’t saved either.</string>
+    <string name="skip_apps_unavailable">This phone doesn’t say which app copied, so while any app is ticked here, nothing copied is saved.</string>
+    <string name="skip_apps_none">No apps</string>
+    <plurals name="apps_count"><item quantity="one">%d app</item><item quantity="other">%d apps</item></plurals>
+
+    <!-- Text cleanup -->
+    <string name="clean_heading">Clean up copied text</string>
+    <string name="clean_whitespace">Tidy spaces</string>
+    <string name="clean_whitespace_body">Removes extra spaces and blank lines.</string>
+    <string name="clean_tracking">Remove link tracking</string>
+    <string name="clean_tracking_body">Removes tags like utm_source from links Klipino saves. The clipboard keeps the original link until you copy the cleaned one from history or Quick copy.</string>
+
+    <!-- Backup and export -->
+    <string name="backup_export">Backup &amp; export</string>
+    <string name="backup_export_summary">Encrypted backups, restore and export</string>
+    <string name="export_heading">Export</string>
+    <string name="export_text">Text file (.txt)</string>
+    <string name="export_text_summary">Easy to read anywhere</string>
+    <string name="export_csv">Spreadsheet (.csv)</string>
+    <string name="export_csv_summary">Opens in a spreadsheet app</string>
+    <string name="export_json">Data file (.json)</string>
+    <string name="export_json_summary">Keeps titles, pins and folders</string>
+    <string name="backup_heading">Encrypted backup</string>
+    <string name="backup_create">Create backup</string>
+    <string name="backup_create_summary">A password-protected file you can restore on any phone</string>
+    <string name="auto_backup">Back up automatically</string>
+    <string name="auto_backup_summary">Once a day when something changed, to a folder you choose. The last 7 are kept.</string>
+    <string name="auto_backup_pending">On. The first backup is made when there is something to save.</string>
+    <string name="auto_backup_failed">The last backup failed. Turn this off and on to choose the folder again.</string>
+    <string name="auto_backup_last">On. Last backup %1$s.</string>
+    <string name="auto_backup_last_partial">On. Last backup %1$s. Some images couldn’t be read.</string>
+    <string name="auto_backup_on">Automatic backups on</string>
+    <string name="restore">Restore or import</string>
+    <string name="restore_summary">Klipino backups, or exports from other clipboard apps</string>
+    <string name="export_privacy">A backup is encrypted with your password. An export is an ordinary file that anyone who opens it can read.</string>
+    <string name="export_nothing">Nothing to export.</string>
+    <string name="export_failed">Couldn’t save the file.</string>
+    <string name="backup_failed">Couldn’t set up backups.</string>
+    <string name="files_app_missing">No Files app is available.</string>
+    <plurals name="exported"><item quantity="one">Exported %,d item</item><item quantity="other">Exported %,d items</item></plurals>
+    <string name="backup_password_title">Choose a password</string>
+    <string name="backup_password_body">You’ll need it to restore. It can’t be recovered if you forget it.</string>
+    <string name="restore_password_title">Enter backup password</string>
+    <string name="restore_password_body">The password chosen when this backup was made.</string>
+    <string name="password">Password</string>
+    <string name="password_again">Repeat password</string>
+    <string name="password_short">Use at least 8 characters.</string>
+    <string name="password_mismatch">Passwords don’t match.</string>
+    <string name="continue_action">Continue</string>
+    <string name="restore_failed">Couldn’t restore this file.</string>
+    <string name="restore_wrong_password">Wrong password, or the file is damaged.</string>
+    <string name="restore_unknown_file">This file isn’t a backup or export Klipino can read.</string>
+    <string name="restore_nothing_new">Everything in this file is already saved.</string>
+    <string name="backup_images">Include images</string>
+    <string name="backup_images_body">Saved images go into backups too. Exports hold text only.</string>
+    <plurals name="images_count"><item quantity="one">%d image</item><item quantity="other">%d images</item></plurals>
+    <plurals name="exported_images"><item quantity="one">Exported %d image</item><item quantity="other">Exported %d images</item></plurals>
+    <plurals name="restored_images"><item quantity="one">Restored %d image</item><item quantity="other">Restored %d images</item></plurals>
+    <string name="restore_images_damaged">This file is damaged. Some of its images couldn’t be restored.</string>
+    <string name="restore_preview_images_off">Its images are skipped because Save images is off.</string>
+    <string name="restore_preview_images_kept">%1$d images. The newest %2$d are kept.</string>
+    <plurals name="restore_preview_images_kept_saved"><item quantity="one">%1$d image. With the ones already saved, the newest %2$d are kept.</item><item quantity="other">%1$d images. With the ones already saved, the newest %2$d are kept.</item></plurals>
+    <string name="restore_preview_title">Restore this file?</string>
+    <plurals name="restore_preview_more"><item quantity="one">and %,d more</item><item quantity="other">and %,d more</item></plurals>
+    <string name="restore_now">Restore</string>
+    <string name="restore_opening">Opening backup…</string>
+    <string name="restoring">Restoring…</string>
+    <string name="backup_encrypting">Encrypting backup…</string>
+    <plurals name="restored"><item quantity="one">Restored %,d item</item><item quantity="other">Restored %,d items</item></plurals>
+    <plurals name="already_saved"><item quantity="one">%,d already saved</item><item quantity="other">%,d already saved</item></plurals>
+    <plurals name="restore_skipped"><item quantity="one">%,d outside your history limits</item><item quantity="other">%,d outside your history limits</item></plurals>
+    <plurals name="restore_removed"><item quantity="one">%,d already saved item removed to make room</item><item quantity="other">%,d already saved items removed to make room</item></plurals>
+    <plurals name="restore_removed_images"><item quantity="one">%d already saved image removed to make room</item><item quantity="other">%d already saved images removed to make room</item></plurals>
+    <string name="restore_all_skipped">Nothing restored. This file is outside your history limits.</string>
+    <plurals name="restore_preview_old"><item quantity="one">%1$,d is older than “Delete after” (%2$s) and is skipped.</item><item quantity="other">%1$,d are older than “Delete after” (%2$s) and are skipped.</item></plurals>
+
+    <!-- Notifications permission -->
+    <string name="notifications_on">Notifications on</string>
+    <string name="notifications_off">Notifications are off for Klipino.</string>
+    <!-- Images and paste after picking -->
+    <string name="save_images">Save images</string>
+    <string name="save_images_body">Images you copy are kept so you can copy them again. They stay on this phone unless you put them in a backup.</string>
+    <string name="images_off">Off</string>
+    <string name="images_last">Last %d</string>
+    <string name="images_trim_title">Delete saved images?</string>
+    <plurals name="images_trim_body">
+        <item quantity="one">This deletes %d saved image now. It can’t be undone.</item>
+        <item quantity="other">This deletes %d saved images now. It can’t be undone.</item>
+    </plurals>
+    <string name="clear_body_images">Deletes all saved text and images except pinned items and items in folders.</string>
+    <string name="image">Image</string>
+    <string name="image_row">Image %1$d, %2$s. Tap to copy, hold for more.</string>
+    <string name="image_pick">Image %1$d, %2$s. Tap to copy.</string>
+    <string name="image_pick_paste">Image %1$d, %2$s. Tap to copy and paste it.</string>
+    <string name="image_copied">Image copied</string>
+    <string name="image_deleted">Image deleted</string>
+    <string name="image_gone">That image is gone.</string>
+    <string name="image_copy_failed">Couldn’t copy image</string>
+    <string name="images_deleted">Images deleted</string>
+    <string name="paste_after_pick">Paste after picking</string>
+    <string name="paste_after_pick_body">Quick copy pastes what you pick into the text field you were using.</string>
+</resources>

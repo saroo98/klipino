@@ -1,3 +1,5 @@
+Klipino was named ClipHistory (app id app.cliphistory) until version 1.4.9.
+
 # ClipHistory: F-Droid submission preparation
 
 Checked on 2026-09-30 against the owner's [Quick Start Guide](https://f-droid.org/en/docs/Submitting_to_F-Droid_Quick_Start_Guide/), the [Inclusion Policy](https://f-droid.org/en/docs/Inclusion_Policy/), current [contributor instructions](https://gitlab.com/fdroid/fdroiddata/-/blob/master/CONTRIBUTING.md) and the [App inclusion merge-request template](https://gitlab.com/fdroid/fdroiddata/-/blob/master/.gitlab/merge_request_templates/App%20inclusion.md).

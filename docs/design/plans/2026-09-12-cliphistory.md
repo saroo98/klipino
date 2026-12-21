@@ -1,3 +1,5 @@
+Klipino was named ClipHistory (app id app.cliphistory) until version 1.4.9.
+
 # ClipHistory Implementation Plan
 
 **Goal:** Implement the approved local-only Android clipboard app and an auditable build/test handover.

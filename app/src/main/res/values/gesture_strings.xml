@@ -1,0 +1,7 @@
+<resources>
+    <item type="id" name="action_delete_entry" />
+    <item type="id" name="action_move_entry_up" />
+    <item type="id" name="action_move_entry_down" />
+    <string name="move_up">Move up</string>
+    <string name="move_down">Move down</string>
+</resources>

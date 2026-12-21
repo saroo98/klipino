@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 48" width="190" height="48" role="img" aria-label="Download APK">
+  <rect width="190" height="48" rx="14" fill="#305841"/>
+  <g transform="translate(17 12)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></g>
+  <text x="52" y="30" fill="#fff" font-family="system-ui, sans-serif" font-size="16" font-weight="600">Download APK</text>
+</svg>

@@ -1,0 +1,87 @@
+/* Colours, shapes and type of the app (res/values/colors.xml, values-night/colors.xml, ui/Ui.kt),
+   shared by the page and the simulated app. */
+
+:root,
+.theme-light {
+  --canvas: #F7F8F4;
+  --surface: #FFFFFF;
+  --surface-2: #ECEFE9;
+  --ink: #202922;
+  --muted: #606B62;
+  --divider: #DCE2DA;
+  --outline: #7F8B81;
+  --accent: #365F4B;
+  --on-accent: #FFFFFF;
+  --selected: #E0EBDD;
+  --danger: #A33D35;
+  --mark: #365F4B;
+  --inverse-accent: #B2D2B7;
+  --icon-bg: #365F4B;
+  --scrim: rgba(0, 0, 0, .4);
+  color-scheme: light;
+}
+
+.theme-dark {
+  --canvas: #151B17;
+  --surface: #202923;
+  --surface-2: #303C34;
+  --ink: #EDF2EB;
+  --muted: #AFBBAF;
+  --divider: #364239;
+  --outline: #627467;
+  --accent: #B2D2B7;
+  --on-accent: #18271D;
+  --selected: #334C3A;
+  --danger: #F0AAA0;
+  --mark: #B2D2B7;
+  --inverse-accent: #365F4B;
+  --icon-bg: #365F4B;
+  --scrim: rgba(0, 0, 0, .55);
+  color-scheme: dark;
+}
+
+:root[data-theme="dark"] {
+  --canvas: #151B17;
+  --surface: #202923;
+  --surface-2: #303C34;
+  --ink: #EDF2EB;
+  --muted: #AFBBAF;
+  --divider: #364239;
+  --outline: #627467;
+  --accent: #B2D2B7;
+  --on-accent: #18271D;
+  --selected: #334C3A;
+  --danger: #F0AAA0;
+  --mark: #B2D2B7;
+  --inverse-accent: #365F4B;
+  --scrim: rgba(0, 0, 0, .55);
+  color-scheme: dark;
+}
+
+:root {
+  /* Radii from Ui.kt: buttons and fields 14, search 16, chips 18, cards 16, rows 12, sheets 24. */
+  --r-btn: 14px;
+  --r-field: 14px;
+  --r-search: 16px;
+  --r-chip: 18px;
+  --r-card: 16px;
+  --r-row: 12px;
+  --r-sheet: 24px;
+
+  /* The app's type scale in sp, used as px: page title 28, page 22, section 18, item 16, body 16, small 14 and 13. */
+  --t-brand: 28px;
+  --t-page: 22px;
+  --t-section: 18px;
+  --t-item: 16px;
+  --t-body: 16px;
+  --t-small: 14px;
+  --t-note: 13px;
+
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
+
+  /* Motion from res/anim: sheets enter in 220 ms (decelerate), leave in 180 ms (accelerate); rows move in 150 ms. */
+  --ease-in: cubic-bezier(.55, 0, 1, .45);
+  --ease-out: cubic-bezier(0, .55, .45, 1);
+  --ease-std: cubic-bezier(.2, 0, 0, 1);
+}

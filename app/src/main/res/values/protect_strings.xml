@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Pins and folders protect items from history limits. Sensitive-text rules still apply. -->
+    <!-- Under the folders in the Move to folder sheet -->
+    <string name="protect_folder_note">Folders protect items from history limits. Sensitive text still follows your privacy settings.</string>
+
+    <!-- Asked before taking away the last pin or folder would delete items at once -->
+    <string name="protect_unpin_title">Unpin?</string>
+    <string name="protect_unfile_title">Remove from folder?</string>
+    <string name="protect_unfile_action">Remove</string>
+    <string name="protect_save_title">Save changes?</string>
+    <plurals name="protect_delete_body">
+        <item quantity="one">Without a pin or a folder, items follow your history limits. This deletes %,d item now, the oldest one. It can’t be undone.</item>
+        <item quantity="other">Without a pin or a folder, items follow your history limits. This deletes %,d items now, the oldest first. It can’t be undone.</item>
+    </plurals>
+
+    <!-- After "4,000 / 5,000 saved · 3 pinned" on the main page: items in folders that aren't pinned, which don't count towards the limit either -->
+    <plurals name="protect_in_folders">
+        <item quantity="one">%,d in folders</item>
+        <item quantity="other">%,d in folders</item>
+    </plurals>
+
+    <!-- Under the storage limit in Settings when pinned and filed text alone is larger than the limit -->
+    <string name="protect_storage_over">Pinned items and items in folders take more than this. They’re kept.</string>
+
+    <!-- The recorder's state when pinned and filed text fills all the room history may take -->
+    <string name="protect_full_state">History is full</string>
+    <string name="protect_full_state_body">Pinned items and items in folders fill all the room Klipino can use, so new copies aren’t saved. Unpin some, take some out of folders or delete some, then try again.</string>
+</resources>

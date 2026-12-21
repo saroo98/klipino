@@ -1,0 +1,44 @@
+<resources>
+    <!-- Copy a part of a saved text -->
+    <string name="copy_parts">Copy a part</string>
+    <string name="copy_parts_body">When you open a saved text, a link, email address, phone number or code in it gets its own copy button.</string>
+    <string name="part_links">Links</string>
+    <string name="part_emails">Email addresses</string>
+    <string name="part_phones">Phone numbers</string>
+    <string name="part_codes">Codes</string>
+    <string name="copy_parts_all">Links, email addresses, phone numbers and codes</string>
+    <string name="setting_off">Off</string>
+    <string name="copy_part_link">Copy link %s</string>
+    <string name="copy_part_email">Copy email address %s</string>
+    <string name="copy_part_phone">Copy phone number %s</string>
+    <string name="copy_part_code">Copy code %s</string>
+    <!-- Pinned and folders while picking -->
+    <string name="quick_filters_body">Switch between recent, pinned and your folders while you pick.</string>
+    <!-- Order of pinned items -->
+    <string name="order_pinned">Order pinned items</string>
+    <string name="move_up_item">Move up: %s</string>
+    <string name="move_down_item">Move down: %s</string>
+    <!-- App lock -->
+    <string name="app_lock">App lock</string>
+    <string name="app_lock_body">Ask for your fingerprint or the phone’s screen lock before showing saved text.</string>
+    <string name="lock_after">Lock again</string>
+    <string name="lock_now">When I leave the app</string>
+    <string name="lock_1">After 1 minute away</string>
+    <string name="lock_5">After 5 minutes away</string>
+    <string name="unlock_title">Unlock Klipino</string>
+    <string name="locked_title">Klipino is locked</string>
+    <string name="unlock">Unlock</string>
+    <string name="app_lock_setup_title">Set a screen lock first</string>
+    <string name="app_lock_setup_body">App lock uses this phone’s fingerprint, PIN, pattern or password. Set a screen lock in the phone’s settings, then turn App lock on.</string>
+    <string name="open_security_settings">Open security settings</string>
+    <string name="widget_locked">Locked. Tap to open Klipino.</string>
+    <string name="widget_shows">Home screen widget</string>
+    <string name="widget_all">Pinned, then recent</string>
+    <string name="widget_pinned_only">Pinned only</string>
+    <string name="widget_recent_only">Recent only</string>
+    <string name="qr_code">QR code</string>
+    <string name="qr_code_body">Show a saved text as a QR code that another device can scan.</string>
+    <string name="qr_hint">Point another device’s camera at this code to get the text.</string>
+    <string name="qr_too_long">This text is too long for a QR code.</string>
+    <string name="qr_description">QR code of this text</string>
+</resources>

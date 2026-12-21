@@ -1,0 +1,134 @@
+Klipino (formerly ClipHistory)
+Copyright (C) 2026 Saro Xizirnijad and Klipino contributors
+
+This program is free software: you can redistribute it and/or modify it
+under the terms of the GNU General Public License as published by the
+Free Software Foundation, version 3 of the License.
+
+This program is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General
+Public License for more details.
+
+You should have received a copy of the GNU General Public License along
+with this program in the file LICENSE. If not, see
+<https://www.gnu.org/licenses/>.
+
+SPDX-License-Identifier: GPL-3.0-only
+
+Klipino 1.5.0 and later are licensed under the GNU General Public
+License version 3 only, with the additional terms below. Versions 1.4.9
+and earlier were released under the MIT License, whose text is kept in
+LICENSES/MIT-ClipHistory.txt. Those earlier releases remain available
+under the MIT License; this change does not withdraw it from them.
+
+
+ADDITIONAL TERMS UNDER SECTION 7 OF THE GNU GPL VERSION 3
+
+The author and copyright holder of Klipino, Saro Xizirnijad (saroo98 on
+GitHub), adds the following terms under section 7 of the GNU General
+Public License version 3. They apply to Klipino and to every work based
+on it, including code copied or adapted from it into another work. In
+these terms, "the original repository" means the Klipino source
+repository published by Saro Xizirnijad, at the time of writing
+https://github.com/saroo98/klipino, or the address to which
+Saro Xizirnijad moves or renames it.
+
+(b) Legal notices and author attributions. Anyone who conveys Klipino or
+a work based on it must preserve: (1) the notice "Copyright (C) 2026
+Saro Xizirnijad and Klipino contributors" and every other copyright and
+licence notice in the source code, also with any part of the code that
+is copied or adapted into another work; (2) this NOTICE file, including
+these additional terms; and (3) in the Appropriate Legal Notices that
+the program displays (in Klipino: the About section and the Open-source
+licenses screen; in another program: its About or licences screen), a
+visible credit that names Klipino and its author, Saro Xizirnijad, and
+gives the address of the original repository. In a modified version
+this credit must read, in substance: "Based on Klipino by Saro
+Xizirnijad", followed by the address of the original repository. In
+the notice and in the credit the author's name must appear in full, as
+"Saro Xizirnijad", and must not be shortened, left out or replaced by a
+user name.
+
+(c) Origin and marking of modified versions. Anyone who conveys a
+modified version must mark it in reasonable ways as different from the
+original: under a name and with a launcher icon that are not those of
+Klipino, and with a statement in its Appropriate Legal Notices and in
+its source code that it has been modified. No one may misrepresent the
+origin of Klipino or of a modified version: a modified version must not
+be presented, in the program, in its source code or on a store or
+download page, as Klipino, as the original version, or as made,
+published or approved by Saro Xizirnijad.
+
+(d) Publicity. The names of the licensor and authors, including
+Saro Xizirnijad, may not be used to advertise or promote a modified
+version, except in the credit required by term (b) and in other
+truthful statements of where the work comes from.
+
+(e) Names and logo. Neither the GNU GPL nor these terms grant rights
+under trademark law to use the names "Klipino" and "ClipHistory", or
+the Klipino logo and icon (the artwork in the branding/ folder and the
+launcher, Quick Settings and notification icons made from it), as the
+name, logo or icon of any other product, including a modified version.
+Unmodified copies of Klipino may be conveyed under its own name and
+with its own icon, as the GNU GPL permits. Anyone may use the names to
+say truthfully where a work comes from, for example "based on Klipino".
+The copyright licence for the artwork files is the GNU GPL version 3,
+as for the rest of the program; this term concerns only their use as a
+name or brand.
+
+If any of these terms is held not to be permitted by section 7, the
+other terms and the GNU GPL itself still apply.
+
+Request, not a condition of the licence: we ask that the store or
+download page of a modified version also name Klipino and its author,
+Saro Xizirnijad, and link to the original repository.
+
+
+IN PLAIN WORDS
+
+This summary helps you read the terms above. It is not the licence and
+does not replace it: the GNU GPL version 3 in LICENSE and the
+additional terms above are what apply.
+
+You may use Klipino for any purpose, study and change its code, and
+share copies, changed or unchanged, free of charge or for a fee.
+
+If you share Klipino or a version you changed, you must:
+- give everyone who receives it the complete source code under the GNU
+  GPL version 3 with these additional terms;
+- keep the copyright notices, among them "Copyright (C) 2026 Saro
+  Xizirnijad and Klipino contributors", LICENSE and this NOTICE file,
+  also when you copy only part of the code into another project;
+- name the author: keep the credit "Based on Klipino by Saro
+  Xizirnijad", with the author's name in full, and the link to the
+  original repository in your app's About or licences screen;
+- mark your changes and say that your version has been modified;
+- use your own name and your own icon, and never say or suggest that
+  your version is Klipino or comes from us.
+
+The GNU GPL does not forbid charging money for copies. But everyone who
+receives a copy, paid for or not, gets the same rights, including the
+right to share it, with its source code, for free. No one may
+distribute Klipino or a version of it without its source code or under
+other terms.
+
+
+AUTOMATED TOOLS AND AI AGENTS
+
+The GNU GPL and the terms above apply in the same way when Klipino's
+code is copied, modified, reproduced in generated output, or
+redistributed by or with automated tools, including AI coding agents
+and assistants, whoever they act for. A licence binds people and
+organisations, not software: the person or organisation that directs
+or deploys the tool is responsible for compliance, as if they had done
+the work themselves.
+
+In practice, code taken or adapted from this repository into another
+project must carry with it the GNU GPL version 3, its copyright notices
+with the line "Copyright (C) 2026 Saro Xizirnijad and Klipino
+contributors", these additional terms and the credit "Based on Klipino
+by Saro Xizirnijad", and must not be placed into a project whose
+licence cannot be combined with the GNU GPL version 3, such as a
+proprietary or closed-source project. Instructions for AI agents
+working with this repository are in AGENTS.md.

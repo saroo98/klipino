@@ -1,0 +1,23 @@
+# Klipino
+
+> Klipino (app.klipino) is a free, open-source clipboard history manager for Android 11 and newer, in the phone's main profile. It keeps the text and pictures you copy, encrypted on the phone, and has no internet permission. To record in the background it needs a helper app: Shizuku-Next (recommended), Shizuku or a compatible app, or Sui on a rooted phone. Root is not needed.
+
+Get the latest stable version of Klipino. [Download the APK](https://github.com/saroo98/klipino/releases/latest/download/Klipino.apk) or see the [releases on GitHub](https://github.com/saroo98/klipino/releases). Up to 1.4.9 this app was called ClipHistory. Klipino installs as a new app next to it, and history saved in ClipHistory 1.4.9 cannot be moved over.
+
+It works with any keyboard. Open Quick copy from the Quick Settings tile, notification or app icon to copy a saved entry. With the recorder connected, it can also paste into compatible fields. The text selection menu can replace selected words. The home screen widget copies with one tap.
+
+You can search saved texts, give them titles, pin them and file them in folders. The history limit starts at 5,000 texts. Pinned and filed texts are exempt from it. Text that an app marks as sensitive, such as a password, is saved and marked with a lock. Settings let you hide it, leave it out of search, delete it after a set time or skip it. Any sensitive text deletion timer still applies in folders. The widget and notifications never show sensitive text. Full backups are encrypted with your password and carry your history and settings to a new phone. You can search Settings by name. The code is under the GNU General Public License, version 3 only.
+
+## On the website
+
+- [Try it in the browser](https://saroo98.github.io/klipino/#demo): a working copy of the app with sample texts
+- [Features](https://saroo98.github.io/klipino/#features)
+- [How it works](https://saroo98.github.io/klipino/#how): why it needs a helper app, and setting it up
+- [Privacy](https://saroo98.github.io/klipino/#privacy)
+- [Get Klipino](https://saroo98.github.io/klipino/#get): the download, requirements and the phones it was tested on
+- [Questions](https://saroo98.github.io/klipino/#faq)
+
+## Source
+
+- [Source code on GitHub](https://github.com/saroo98/klipino)
+- [Licence](https://github.com/saroo98/klipino/blob/main/LICENSE) and [notice with extra terms](https://github.com/saroo98/klipino/blob/main/NOTICE)

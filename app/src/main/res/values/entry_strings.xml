@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Edits, copies, merges and folders that can't do all they say -->
+    <string name="no_room_kept">There isn’t room for this without removing an item you’re keeping, so nothing was saved. Pinned items don’t count toward the limits.</string>
+    <string name="text_already_saved">This exact text is already saved, so no new item was made.</string>
+    <plurals name="skip_apps_limit"><item quantity="one">You can skip up to %d app.</item><item quantity="other">You can skip up to %d apps.</item></plurals>
+</resources>

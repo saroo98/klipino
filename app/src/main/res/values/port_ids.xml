@@ -1,3 +1,4 @@
 <resources>
     <item name="delete_undo_notice" type="id" />
+    <item name="notice_anchor" type="id" />
 </resources>

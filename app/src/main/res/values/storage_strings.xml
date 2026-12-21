@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pinned_full_title">No room for more pinned or folder items</string>
+    <string name="pinned_full_body">Pinned items and items in folders are never removed to make room, and together they can take up to %d MB. Unpin some, take some out of folders or delete some, then try again.</string>
+    <string name="restore_pinned_full">Couldn’t restore: the pinned and folder items in this file don’t fit next to the ones already saved.</string>
+    <string name="restore_no_room">Couldn’t restore: this file is too large to add to what is already saved.</string>
+</resources>

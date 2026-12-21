@@ -1,3 +1,5 @@
+Klipino was named ClipHistory (app id app.cliphistory) until version 1.4.9.
+
 # ClipHistory 1.4.4 release
 
 Published 1 November 2026. The signed [GitHub release](https://github.com/saroo98/cliphistory-android/releases/tag/v1.4.4) uses source commit `f240f9b39ba8425747d4180e7b6932f09717b817`, package `app.cliphistory`, version code 14 and Android 11/API 30 minimum.

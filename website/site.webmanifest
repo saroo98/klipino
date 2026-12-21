@@ -1,0 +1,19 @@
+{
+  "name": "Klipino",
+  "short_name": "Klipino",
+  "description": "Free, open-source clipboard manager for Android 11+. Klipino keeps your clipboard history offline and encrypted: no ads, no telemetry, no internet permission.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "lang": "en-GB",
+  "dir": "ltr",
+  "background_color": "#F7F8F4",
+  "theme_color": "#F7F8F4",
+  "categories": ["utilities"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

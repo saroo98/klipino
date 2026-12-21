@@ -1,3 +1,5 @@
+Klipino was named ClipHistory (app id app.cliphistory) until version 1.4.9.
+
 # ClipHistory 1.3.4 branding validation
 
 The approved logo is integrated without new dependencies or permissions. Selection, dimensions and exact copied asset hashes are in [branding](../../branding/README.md). Version 1.3.3 and its release assets remain unchanged.

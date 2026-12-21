@@ -1,3 +1,5 @@
+Klipino was named ClipHistory (app id app.cliphistory) until version 1.4.9.
+
 # ClipHistory 1.4 local qualification
 
 Version **1.4.0 / code 10**, package `app.cliphistory`, implements the approved 8 October encryption plan. Source baseline: `6009e25f548a5f1a45d6cf129d288056e76d5b8f` (1.3.4/code 8). This is local qualification of an uncommitted working tree. No commit, tag, push, public release or F-Droid recipe update has been performed. Earlier 1.3.4 reproducibility and external CI do not qualify this binary.

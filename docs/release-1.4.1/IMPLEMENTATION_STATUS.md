@@ -1,3 +1,5 @@
+Klipino was named ClipHistory (app id app.cliphistory) until version 1.4.9.
+
 # ClipHistory review follow-up, 31 October 2026
 
 ## Scope and completion criteria

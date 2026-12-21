@@ -7,24 +7,33 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Optional app lock: shows the phone's own fingerprint or screen-lock sheet. Grants no access to either. -->
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
     <queries>
         <package android:name="moe.shizuku.privileged.api" />
         <package android:name="com.churan.shizako" />
         <package android:name="eu.darken.porter" />
         <package android:name="com.hamondev.shevery" />
         <package android:name="af.shizuku.plus.api" />
+        <!-- Xiaomi, Redmi and POCO: the Autostart list, opened from Background reliability. -->
+        <package android:name="com.miui.securitycenter" />
+        <!-- The same phones: an app's battery choice, opened by "Open app battery settings". -->
+        <package android:name="com.miui.powerkeeper" />
         <intent><action android:name="android.settings.VIEW_ADVANCED_POWER_USAGE_DETAIL" /><data android:scheme="package" /></intent>
         <intent><action android:name="android.settings.APPLICATION_DETAILS_SETTINGS" /><data android:scheme="package" /></intent>
         <intent><action android:name="android.settings.IGNORE_BATTERY_OPTIMIZATION_SETTINGS" /></intent>
+        <!-- Lists launcher apps for "Don't record from". -->
+        <intent><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent>
     </queries>
     <application
         android:name=".ClipApplication"
-        android:appComponentFactory="app.cliphistory.ClipAppComponentFactory"
+        android:appComponentFactory="app.klipino.ClipAppComponentFactory"
         android:label="${appLabel}"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher"
         android:theme="@style/AppTheme"
         android:allowBackup="false"
+        android:largeHeap="true"
         android:fullBackupContent="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:usesCleartextTraffic="false"
@@ -36,6 +45,29 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
+        </activity>
+        <!-- Floating clip picker: "Klipino" in the text-selection toolbar, plus the quick copy shortcut. -->
+        <activity android:name=".ui.PickerActivity" android:exported="true" android:label="@string/app_name"
+            android:theme="@style/PickerTheme" android:excludeFromRecents="true" android:taskAffinity="">
+            <intent-filter>
+                <action android:name="android.intent.action.PROCESS_TEXT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="app.klipino.QUICK_COPY" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <!-- Share target: saves shared text without showing a screen. -->
+        <activity android:name=".ui.ShareActivity" android:exported="true" android:label="@string/app_name"
+            android:theme="@style/ShareTheme" android:excludeFromRecents="true" android:noHistory="true">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
         </activity>
         <provider
             android:name="rikka.shizuku.ShizukuProvider"
@@ -43,9 +75,15 @@
             android:multiprocess="false"
             android:exported="true"
             android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
+        <!-- Saved images: read by another app only through a per-image grant (clipboard or share). -->
+        <provider
+            android:name=".client.ImageProvider"
+            android:authorities="${applicationId}.images"
+            android:exported="false"
+            android:grantUriPermissions="true" />
         <service android:name=".ui.ClipboardTileService"
             android:label="${tileLabel}"
-            android:icon="@drawable/ic_cliphistory_system"
+            android:icon="@drawable/ic_klipino_system"
             android:exported="true"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <!-- Bind while QS is visible rather than waiting for an active
@@ -62,5 +100,12 @@
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
             </intent-filter>
         </receiver>
+        <receiver android:name=".ui.HistoryWidget" android:exported="true" android:label="@string/widget_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/history_widget_info" />
+        </receiver>
+        <service android:name=".ui.HistoryWidget$Service" android:exported="false" android:permission="android.permission.BIND_REMOTEVIEWS" />
+        <receiver android:name=".ui.HistoryWidget$CopyReceiver" android:exported="false" />
+        <service android:name=".ui.AutoBackup$Job" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
     </application>
 </manifest>

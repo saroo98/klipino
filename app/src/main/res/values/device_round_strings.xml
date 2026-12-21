@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- After a restore or import with more items than the history limit: the limit was raised to keep them -->
+    <string name="restore_limit_raised">History limit raised to %1$,d so nothing was left out.</string>
+    <string name="restore_limit_unlimited">History limit set to Unlimited so nothing was left out.</string>
+    <!-- Under a package name in Don't record from: an app a restore added that isn't on this phone -->
+    <string name="skip_apps_not_installed">Not installed</string>
+</resources>

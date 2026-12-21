@@ -1,0 +1,6 @@
+{"format":"cliphistory-export","version":1,"exported_at":"2026-12-13T22:23:45.678Z","count":4,"entries":[
+{"text":"plain","time":1797200625678,"time_iso":"2026-12-14T01:23:45+03:00","pinned":false},
+{"text":"quote \" comma , semi ; CRLF\r\nline\nnext\ttab \\ slash / {\"json\":[1]}","time":1797200624678,"time_iso":"2026-12-14T01:23:44+03:00","pinned":true,"title":"Meeting · notes","folder":"Work"},
+{"text":"emoji 🙂👍🏽 中文 کوردی","time":1797200565678,"time_iso":"2026-12-14T01:22:45+03:00","pinned":false,"folder":"Ideas 💡"},
+{"text":"=1+2 formula-looking","time":1797200505678,"time_iso":"2026-12-14T01:21:45+03:00","pinned":true,"title":"Title only"}
+]}

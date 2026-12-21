@@ -22,7 +22,7 @@ def main():
     p.add_argument('--output',type=Path,required=True)
     p.add_argument('--expected-version',required=True,help='Exact isolated validation version being measured')
     p.add_argument('--smoke',action='store_true',help='Two immediate trials; never substitutes for the timed test')
-    args=p.parse_args();package='app.cliphistory.validation'
+    args=p.parse_args();package='app.klipino.validation'
     def adb(*parts,binary=False):
         command=['shell',shlex.join(parts[1:])] if parts and parts[0]=='shell' else list(parts)
         r=subprocess.run([args.adb,'-s',args.serial,*command],capture_output=True,timeout=40)
@@ -35,16 +35,16 @@ def main():
     if any(line.strip().endswith(package+':clipboard') for line in adb('shell','ps','-A','-o','NAME').splitlines()):
         raise RuntimeError('Stop the validation recorder before an offline synthetic check')
     args.output.mkdir(parents=True,exist_ok=False)
-    ident=uuid.uuid4().hex[:12];device='/sdcard/Download/cliphistory-validation-'+ident
+    ident=uuid.uuid4().hex[:12];device='/sdcard/Download/klipino-validation-'+ident
     adb('shell','mkdir',device)
-    xml='/sdcard/cliphistory-validation-timing-'+ident+'.xml'
+    xml='/sdcard/klipino-validation-timing-'+ident+'.xml'
     local=args.output/'config.pbtxt'
     # Isolate frame timelines from verbose ftrace traffic so startup frames and
     # touch timestamps survive the entire bounded capture.
     local.write_text('buffers { size_kb: 4096 fill_policy: RING_BUFFER }\n'
         'buffers { size_kb: 32768 fill_policy: RING_BUFFER }\nduration_ms: 8000\n'
         'data_sources { config { name: "android.surfaceflinger.frametimeline" target_buffer: 0 } }\n'
-        'data_sources { config { name: "linux.ftrace" target_buffer: 1 ftrace_config { atrace_categories: "gfx" atrace_categories: "view" atrace_categories: "input" atrace_categories: "wm" atrace_apps: "app.cliphistory.validation" atrace_apps: "com.android.systemui" } } }\n')
+        'data_sources { config { name: "linux.ftrace" target_buffer: 1 ftrace_config { atrace_categories: "gfx" atrace_categories: "view" atrace_categories: "input" atrace_categories: "wm" atrace_apps: "app.klipino.validation" atrace_apps: "com.android.systemui" } } }\n')
     def tree():
         adb('shell','uiautomator','dump',xml)
         return ET.fromstring(adb('shell','cat',xml))
@@ -65,7 +65,7 @@ def main():
         raise RuntimeError('Missing UI control: '+label)
     def capture_setting(value):
         adb('shell','cmd','statusbar','collapse')
-        adb('shell','am','start','-W','-n',package+'/app.cliphistory.ui.MainActivity')
+        adb('shell','am','start','-W','-n',package+'/app.klipino.ui.MainActivity')
         for _ in range(4):
             root=tree()
             if find(root,'More options') is not None:break
@@ -75,9 +75,10 @@ def main():
         if find(root,'Synthetic newest text') is None:raise RuntimeError('Expected synthetic history is not visible')
         tap(n);tap(await_tree('Settings')[1])
         for _ in range(18):
-            root=tree();n=find(root,'Allow screenshots')
+            # The switch blocks screenshots: value and the result say whether they are allowed.
+            root=tree();n=find(root,'Block screenshots')
             if n is not None:
-                original=n.get('checked')=='true'
+                original=n.get('checked')!='true'
                 if original!=value:tap(n)
                 return original
             scroll=next((n for n in root.iter('node') if n.get('scrollable')=='true' and n.get('package')==package),None)
@@ -90,7 +91,7 @@ def main():
                 str((x1+x2)//2),str(y1+int(height*.35)),'650')
         raise RuntimeError('Screenshot control not reached')
     original=capture_setting(True)
-    producer=package+'.test/app.cliphistory.SyntheticClipboardActivity'
+    producer=package+'.test/app.klipino.SyntheticClipboardActivity'
     adb('shell','am','start','-W','-n',producer)
     intervals=[0,0] if args.smoke else [60]*10+[120]*2
     trials=[];started=time.monotonic()
@@ -110,7 +111,7 @@ def main():
             if 'Quick copy' not in tile.get('content-desc',''):raise RuntimeError('Validation tile is not configured for quick copy')
             if adb('shell','pidof','screenrecord'):raise RuntimeError('Another screen recording is active')
             adb('shell','dumpsys','gfxinfo',package,'reset')
-            video=f'{device}/trial-{number:02d}.mp4';trace=f'/data/misc/perfetto-traces/cliphistory-validation-{ident}-trial-{number:02d}.perfetto'
+            video=f'{device}/trial-{number:02d}.mp4';trace=f'/data/misc/perfetto-traces/klipino-validation-{ident}-trial-{number:02d}.perfetto'
             recording=subprocess.Popen([args.adb,'-s',args.serial,'shell',shlex.join(['screenrecord','--time-limit','6','--bit-rate','8000000','--size','672x1496',video])],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
             deadline=time.monotonic()+5
             while not adb('shell','pidof','screenrecord'):
@@ -119,7 +120,7 @@ def main():
                 input=local.read_bytes(),capture_output=True,timeout=40)
             if trace_start.returncode:raise RuntimeError(trace_start.stderr.decode(errors='replace'))
             marker=f'{ident}_trial_{number}'
-            adb('shell','log','-t','ClipHistoryFrameTest',marker)
+            adb('shell','log','-t','KlipinoFrameTest',marker)
             tap_time=time.monotonic();tap(tile)
             root,close=await_tree('Close quick copy')
             labels=[n.get('text','') for n in root.iter('node') if n.get('package')==package]
@@ -134,7 +135,7 @@ def main():
             panel=[bounds(n) for n in text_nodes if n.get('class')=='android.widget.ScrollView']
             stats=adb('shell','dumpsys','gfxinfo',package,'framestats')
             (args.output/f'trial-{number:02d}-frames.txt').write_text(stats)
-            logs=adb('logcat','-d','-v','epoch','-s','ClipHistoryFrameTest:I','ClipHistoryTileTrace:D','*:S')
+            logs=adb('logcat','-d','-v','epoch','-s','KlipinoFrameTest:I','KlipinoTileTrace:D','*:S')
             (args.output/f'trial-{number:02d}-events.txt').write_text(logs)
             tap(close);adb('shell','cmd','statusbar','collapse')
             if find(tree(),'Close quick copy') is not None:raise RuntimeError('Panel did not close')

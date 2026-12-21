@@ -1,0 +1,17 @@
+<resources>
+    <string name="guide_pair">In Wireless debugging, tap Pair device with pairing code. Keep the six-digit code visible, pull down notifications and enter it in %1$s’s notification.</string>
+    <string name="guide_running">When %1$s says Running, return to Klipino.</string>
+    <string name="guide_pair_again">If it asks to pair, open Wireless debugging, tap Pair device with pairing code and enter the six-digit code in %1$s’s notification.</string>
+    <string name="guide_start_again">Open %1$s and tap Start. When it says Running, return to Klipino.</string>
+    <string name="guide_access_why">%1$s gives Klipino access through Android’s debugging shell so it can record your copies. You can revoke this permission in %1$s at any time.</string>
+    <string name="guide_step_verify">Check recording</string>
+    <string name="guide_test_before">The connection test replaces your clipboard with a short test text and checks that Klipino sees it. The test text won’t appear in history.</string>
+    <string name="guide_test_passed">Recording is working. Copy something in another app and return to Klipino. Your new copy will appear in history.</string>
+    <string name="guide_battery_unrestricted">If you see Allow background usage, tap the words beside the switch, leave it on and choose Unrestricted. The switch alone can leave battery optimization on.</string>
+    <string name="guide_battery_xiaomi">Choose No restrictions for Klipino and %1$s.</string>
+    <string name="guide_helper_battery_off">Battery optimization is off for %1$s</string>
+    <string name="guide_helper_battery_on">Battery optimization is on for %1$s</string>
+    <string name="guide_restart_status">Check this yourself</string>
+    <string name="guide_restart_start">Some phones still require you to open %1$s and tap Start after restarting.</string>
+    <string name="guide_autostart_manual">Open Settings → Apps → Permissions → Autostart and turn it on for Klipino and %1$s.</string>
+</resources>

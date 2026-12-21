@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="design_skip_title">Skip sensitive text?</string>
+    <string name="design_skip_body">Klipino stops saving text that apps mark as sensitive and deletes all saved sensitive text, including entries in folders. This can’t be undone.</string>
+    <string name="design_skip_confirm">Skip and delete</string>
+</resources>

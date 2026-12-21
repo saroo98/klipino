@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sizes shared by the main page, the widget and Quick copy -->
+    <string name="custom_small">Small</string>
+    <string name="custom_medium">Medium</string>
+    <string name="custom_large">Large</string>
+    <string name="custom_images">Images</string>
+    <string name="custom_lines">Lines per item</string>
+    <plurals name="custom_lines_count">
+        <item quantity="one">%d line</item>
+        <item quantity="other">%d lines</item>
+    </plurals>
+    <string name="custom_pair">%1$s, %2$s</string>
+
+    <!-- Main page -->
+    <string name="custom_image_size">Image size</string>
+    <string name="custom_image_size_body">How large saved images are shown on the main page.</string>
+
+    <!-- Image quality -->
+    <string name="custom_image_quality">Image quality</string>
+    <string name="custom_image_quality_body">For images you copy from now on. Images already saved stay as they are.</string>
+    <string name="custom_quality_original">Original</string>
+    <string name="custom_quality_original_body">Keeps the picture exactly as it was copied.</string>
+    <string name="custom_quality_high">High</string>
+    <string name="custom_quality_high_body">Looks the same and takes much less space. Very large pictures are reduced to 2560 pixels on the long side.</string>
+    <string name="custom_quality_smaller">Smaller</string>
+    <string name="custom_quality_smaller_body">Lighter still. Pictures are reduced to 1600 pixels on the long side.</string>
+    <string name="custom_quality_note">Moving pictures are always kept as copied.</string>
+
+    <!-- Home screen widget -->
+    <string name="custom_shows">Shows</string>
+    <string name="custom_text_size">Text size</string>
+    <string name="custom_widget_lines_body">A title takes the first line.</string>
+    <string name="custom_background">Background</string>
+    <string name="custom_background_body">Soft and Clear let your wallpaper show through.</string>
+    <string name="custom_solid">Solid</string>
+    <string name="custom_soft">Soft</string>
+    <string name="custom_clear">Clear</string>
+
+    <!-- Quick copy -->
+    <string name="custom_size">Size</string>
+    <string name="custom_size_body">Choose the panel height. It adjusts to fit small screens and the space above the keyboard.</string>
+    <string name="custom_compact">Compact</string>
+    <string name="custom_standard">Standard</string>
+    <string name="custom_tall">Tall</string>
+    <string name="custom_position">Position</string>
+    <string name="custom_top">Top</string>
+    <string name="custom_middle">Middle</string>
+    <string name="custom_bottom">Bottom</string>
+    <string name="custom_search">Search field</string>
+    <string name="custom_filters">Pinned and folders</string>
+    <string name="custom_picker_note">Size and position apply to Quick copy from the tile, the notification and the app icon. The list in the text selection menu follows Lines per item, Search field and Pinned and folders.</string>
+</resources>

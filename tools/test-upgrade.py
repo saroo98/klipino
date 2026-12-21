@@ -3,6 +3,10 @@
 
 Uses root adbd only to seed/read a synthetic stopped app's private test fixture.
 The recorder itself must run through non-root Shizuku as shell UID 2000.
+
+Klipino was named ClipHistory (app id app.cliphistory) until version 1.4.9. This check updates a
+published ClipHistory release (1.1.0 or 1.2.0) in place, so it applies only to builds under that old
+app id. Klipino is installed as a new app; history moves to it by a backup and a restore.
 """
 import argparse
 import hashlib
@@ -110,6 +114,7 @@ def main():
         root=tree()
         # ElementTree leaf nodes are false-y despite being present.
         permission=find(root,'Allow all the time')
+        if permission is None:permission=find(root,'Always allow')
         if permission is None:permission=find(root,'Allow')
         if permission is not None:tap(permission)
         # A successful attachment is evidenced by migrated private frames below.

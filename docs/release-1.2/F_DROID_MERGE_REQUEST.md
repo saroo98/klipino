@@ -1,3 +1,5 @@
+Klipino was named ClipHistory (app id app.cliphistory) until version 1.4.9.
+
 # New app: ClipHistory
 
 ClipHistory keeps a private, searchable rolling history of plain-text clipboard entries using an explicitly authorised Shizuku shell recorder. Saved history remains readable offline. The native interface supports direct copying, full-text preview, pause, configurable limits, light/dark/system appearance and a Quick Settings entry point.

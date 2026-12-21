@@ -1,3 +1,5 @@
+Klipino was named ClipHistory (app id app.cliphistory) until version 1.4.9.
+
 # ClipHistory 1.4.1: review follow-up and local qualification
 
 **31 October 2026. Local candidate, version code 11. Not a published release or F-Droid acceptance.**

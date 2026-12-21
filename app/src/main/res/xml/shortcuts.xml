@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="quick_copy"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_copy"
+        android:shortcutShortLabel="@string/shortcut_quick_copy">
+        <intent
+            android:action="app.klipino.QUICK_COPY"
+            android:targetPackage="app.klipino"
+            android:targetClass="app.klipino.ui.PickerActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="new_note"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_note"
+        android:shortcutShortLabel="@string/shortcut_new_note">
+        <intent
+            android:action="app.klipino.NEW_NOTE"
+            android:targetPackage="app.klipino"
+            android:targetClass="app.klipino.ui.MainActivity" />
+    </shortcut>
+</shortcuts>

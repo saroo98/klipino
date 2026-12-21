@@ -3,7 +3,7 @@
 
 Emulator-only CI helper. It reuses the native-UI mechanism of the existing drivers
 (tools/test-encrypted-upgrade.py connect_old and tools/test-upgrade.py): open
-ClipHistory validation, press its own Connect / Start recorder control, and press
+Klipino validation, press its own Connect / Start recorder control, and press
 the service manager's own "Allow all the time" button when the manager's real
 prompt appears. Nothing is granted through pm, appops or the manager's private
 configuration. Done means the recorder helper runs with the expected UID and the
@@ -18,12 +18,12 @@ import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-PACKAGE = 'app.cliphistory.validation'
-MAIN = PACKAGE + '/app.cliphistory.ui.MainActivity'
-DUMP = '/data/local/tmp/cliphistory-ci-ui.xml'
-ALLOW = ('Allow all the time', 'Allow')         # only inside the manager's own prompt
+PACKAGE = 'app.klipino.validation'
+MAIN = PACKAGE + '/app.klipino.ui.MainActivity'
+DUMP = '/data/local/tmp/klipino-ci-ui.xml'
+ALLOW = ('Allow all the time', 'Always allow', 'Allow')  # only inside the manager's own prompt
 DISMISS = ('Explore the app', 'Continue', 'Not now')  # the app's optional first-run sheets
-START = ('Start recorder', 'Connect', 'Reconnect')    # the app's own connection controls
+START = ('Start recorder', 'Allow access', 'Connect', 'Reconnect')  # the app's own connection controls
 READY = ('Listening', 'Recording')
 UNSUPPORTED = ('Check your service setup',)  # a service mode the app cannot use
 ROOT_REFUSED = ('Start your service without root',)  # the app's deliberate root (UID 0) refusal
@@ -110,7 +110,7 @@ def main():
             anr = next((n for n in nodes if (n.get('text') or '').endswith("isn't responding")), None)
             if anr is not None:
                 title = anr.get('text')
-                if title.startswith(('ClipHistory', 'Shizuku', 'Shizako')):
+                if title.startswith(('Klipino', 'Shizuku', 'Shizako')):
                     raise RuntimeError('Product or service under test is not responding: ' + title)
                 wait = next((n for n in nodes if n.get('text') == 'Wait'), None)
                 if wait is None:
@@ -125,6 +125,13 @@ def main():
                 event('Pressed the service manager prompt control: ' + allow.get('text'))
                 tap(allow)
                 report['prompt_answered'] = True
+                time.sleep(0.5)
+                continue
+            # Android's own notification permission prompt, which the app asks for when it starts recording.
+            notify = next((n for n in nodes if (n.get('resource-id') or '').endswith(':id/permission_allow_button')), None)
+            if notify is not None:
+                event('Pressed the Android notification permission prompt: ' + (notify.get('text') or ''))
+                tap(notify)
                 time.sleep(0.5)
                 continue
             uid = helper_uid()

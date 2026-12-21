@@ -1,3 +1,5 @@
+Klipino was named ClipHistory (app id app.cliphistory) until version 1.4.9.
+
 # Xiaomi device tests for the 1.4.3 candidate
 
 Tested on 1 November 2026 with Pcloudy's free real-device trial. Only synthetic clipboard text was used. All device sessions were released. These checks do not cover HyperOS 3, real reboot recovery or long-duration background reliability.

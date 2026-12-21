@@ -1,3 +1,5 @@
+Klipino was named ClipHistory (app id app.cliphistory) until version 1.4.9.
+
 # ClipHistory 1.1.0 UI delivery
 
 Implemented from the written 31-scene design specification. The input was a written design specification, not 31 supplied reference images. This is a native Android implementation of that specification, rather than a claim of pixel matching unseen images.

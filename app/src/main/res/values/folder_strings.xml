@@ -1,0 +1,34 @@
+<resources>
+    <!-- Moving a folder chip without the hold-and-move gesture -->
+    <string name="folder_move_left">Move left</string>
+    <string name="folder_move_right">Move right</string>
+    <string name="folder_moved_place">%1$s moved to place %2$d of %3$d</string>
+    <item name="folder_move_left_action" type="id" />
+    <item name="folder_move_right_action" type="id" />
+
+    <!-- The folder of a note, in the editor -->
+    <string name="note_folder">Folder</string>
+    <string name="note_folder_use">Use new folder</string>
+    <string name="note_folder_name_missing">Enter a name for the folder.</string>
+    <!-- What a screen reader says for a folder named like a fixed choice beside it (All, Pinned, No folder) -->
+    <string name="folder_named">Folder %1$s</string>
+
+    <!-- The colour of a chip under the search field (All, Pinned, a folder): hold the chip, or name the new folder's colour -->
+    <string name="chip_color_title">Colour for %1$s</string>
+    <string name="chip_color_action">Change colour</string>
+    <item name="chip_color_action" type="id" />
+    <string name="folder_color">Colour</string>
+    <string name="color_default">Default</string>
+    <string name="color_red">Red</string>
+    <string name="color_orange">Orange</string>
+    <string name="color_gold">Gold</string>
+    <string name="color_green">Green</string>
+    <string name="color_teal">Teal</string>
+    <string name="color_blue">Blue</string>
+    <string name="color_purple">Purple</string>
+    <string name="color_pink">Pink</string>
+    <string name="color_grey">Grey</string>
+    <string name="color_custom">Custom</string>
+    <string name="color_hue">Hue</string>
+    <string name="color_intensity">Intensity</string>
+</resources>
