@@ -231,7 +231,8 @@ class UiSmokeInstrumentation:Instrumentation() {
             report.putString("stream","PASS: $assertions assertions. Synthetic history, UI fixtures and preferences only; no Shizuku runtime claim.\n")
             finish(Activity.RESULT_OK,report)
         } catch(t:Throwable) {
-            report.putString("stream","FAIL after $assertions assertions: ${t.stackTraceToString()}\n")
+            val detail=if(suite=="ui") "after $assertions assertions" else suite
+            report.putString("stream","FAIL $detail: ${t.stackTraceToString()}\n")
             finish(Activity.RESULT_CANCELED,report)
         }
     }

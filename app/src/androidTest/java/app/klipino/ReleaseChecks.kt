@@ -384,25 +384,31 @@ class ReleaseChecks(private val test:Instrumentation) {
             // Saved first: the producer can only confirm a copy until the text field replaces its message.
             val pastes=listOf(false,true).associateWith { "Synthetic paste ${if(it)"on" else "off"} $run" }
             pastes.values.forEach { captured(it) }
+            // The off case leaves the field empty. Replacing it can expose the previous field to accessibility.
+            producer(SyntheticClipboardActivity.PASTE_TARGET)
+            fun target()=nodes(test.uiAutomation.rootInActiveWindow).firstOrNull {
+                it.packageName==test.context.packageName && it.className=="android.widget.EditText"
+            }
+            fun readyField()=target()?.takeIf { it.isFocused && it.isShowingHintText }
+            fun pasted()=target()?.let { if(it.isShowingHintText) "" else it.text?.toString() }
             try {
                 for((paste,text) in pastes) {
                     settings.pasteAfterPick=paste
-                    producer(SyntheticClipboardActivity.PASTE_TARGET)
-                    fun target()=nodes(test.uiAutomation.rootInActiveWindow).firstOrNull { it.className=="android.widget.EditText" }
                     val fieldEnd=SystemClock.elapsedRealtime()+8000
-                    while(target()?.isFocused!=true && SystemClock.elapsedRealtime()<fieldEnd)SystemClock.sleep(60)
-                    checkThat(target()?.let { it.isFocused && it.isShowingHintText }==true,"Another app's empty text field has focus")
+                    var field=readyField()
+                    while(field==null && SystemClock.elapsedRealtime()<fieldEnd) { SystemClock.sleep(60);field=readyField() }
+                    checkThat(field!=null,"Another app's empty text field has focus (pasteAfterPick=$paste)")
                     val picker=test.startActivitySync(Intent(context,PickerActivity::class.java).setAction(PickerActivity.ACTION_QUICK_COPY)
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) as PickerActivity
                     @Suppress("UNCHECKED_CAST") fun rows()=PickerActivity::class.java.getDeclaredField("shown").apply { isAccessible=true }.get(picker) as List<DaemonClient.Row>
                     var row:DaemonClient.Row?=null
                     until("Quick copy lists the synthetic entry") { row=rows().firstOrNull { it.preview==text };row!=null }
                     main { PickerActivity::class.java.getDeclaredMethod("pick",DaemonClient.Row::class.java).apply { isAccessible=true }.invoke(picker,row) }
-                    fun pasted()=target()?.takeUnless { it.isShowingHintText }?.text?.toString().orEmpty()
                     val pasteEnd=SystemClock.elapsedRealtime()+if(paste)8000 else 2500
-                    while(SystemClock.elapsedRealtime()<pasteEnd && pasted().isEmpty())SystemClock.sleep(60)
-                    if(paste)checkThat(pasted()==text,"Paste after picking puts the exact pick into the other app's field")
-                    else checkThat(target()!=null && pasted().isEmpty(),"With Paste after picking off the other app's field stays empty")
+                    var actual=pasted()
+                    while(actual.isNullOrEmpty() && SystemClock.elapsedRealtime()<pasteEnd) { SystemClock.sleep(60);actual=pasted() }
+                    if(paste)checkThat(actual==text,"Paste after picking puts the exact pick into the other app's field")
+                    else checkThat(actual=="","With Paste after picking off the other app's field stays empty")
                 }
             } finally { settings.pasteAfterPick=pasteSetting }
             main { activity.startActivity(Intent(context,MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
@@ -598,7 +604,7 @@ class ReleaseChecks(private val test:Instrumentation) {
     }
     fun run(suite:String):String {
         try { when(suite) { "regression"->regression();"capacity"->capacity();"storage-threading"->storageThreading();"layout"->layout();"live"->live();"recovery-failures"->recoveryFailures();"recovery-pending"->recoveryPendingStop();else->error("Unknown suite") } }
-        catch(t:Throwable) { throw IllegalStateException(log.toString(),t) }
+        catch(t:Throwable) { throw IllegalStateException("After $checks release assertions: ${t.message ?: t.javaClass.simpleName}\n$log",t) }
         return log.append("PASS $checks release assertions ($suite). Synthetic data only.\n").toString()
     }
 }
