@@ -7,7 +7,7 @@ name: Website
 on:
   push:
     branches: [main]
-    paths: ['website/**']
+    paths: ['website/**', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 permissions:
@@ -25,6 +25,9 @@ jobs:
     name: Deploy website
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      # Pages looks up artifacts across all attempts of this run.
+      PAGES_ARTIFACT: github-pages-${{ github.run_attempt }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -48,11 +51,18 @@ jobs:
       - name: Upload website
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
+          name: ${{ env.PAGES_ARTIFACT }}
           path: website
+
+      # Remove once deploy-pages retries missing artifacts (actions/deploy-pages#451).
+      - name: Allow the upload to appear in Pages
+        run: sleep ${{ github.run_attempt == '1' && 15 || 60 }}
 
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        with:
+          artifact_name: ${{ env.PAGES_ARTIFACT }}
 
       - name: Notify search engines of the updated homepage
         if: env.INDEXNOW_KEY != ''
