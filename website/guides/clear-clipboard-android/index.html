@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to clear the clipboard on Android</title>
+<meta name="description" content="Replace the current Android clipboard, delete individual clips in Gboard or Samsung Keyboard and clear Klipino history without losing saved replies.">
+<link rel="canonical" href="https://saroo98.github.io/klipino/guides/clear-clipboard-android/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="author" content="Saro Xizirnijad">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#151B17">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Klipino">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://saroo98.github.io/klipino/guides/clear-clipboard-android/">
+<meta property="og:title" content="How to clear the clipboard on Android">
+<meta property="og:description" content="Replace the current Android clipboard, delete individual clips in Gboard or Samsung Keyboard and clear Klipino history without losing saved replies.">
+<meta property="og:image" content="https://saroo98.github.io/klipino/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "name": "How to clear the clipboard on Android",
+      "url": "https://saroo98.github.io/klipino/guides/clear-clipboard-android/",
+      "description": "Replace the current Android clipboard, delete individual clips in Gboard or Samsung Keyboard and clear Klipino history without losing saved replies.",
+      "inLanguage": "en-GB",
+      "image": "https://saroo98.github.io/klipino/img/history-light.webp",
+      "dateModified": "2026-12-23",
+      "author": {
+        "@type": "Person",
+        "name": "Saro Xizirnijad",
+        "url": "https://github.com/saroo98"
+      },
+      "headline": "How to clear the clipboard on Android",
+      "datePublished": "2026-12-23",
+      "mainEntityOfPage": "https://saroo98.github.io/klipino/guides/clear-clipboard-android/",
+      "articleSection": "Clipboard basics"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Klipino",
+          "item": "https://saroo98.github.io/klipino/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://saroo98.github.io/klipino/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How to clear the clipboard on Android",
+          "item": "https://saroo98.github.io/klipino/guides/clear-clipboard-android/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script>
+  document.documentElement.classList.add('js');
+  try { if (localStorage.getItem('klipino-site-theme') === 'light') { var d = document.documentElement, m = document.querySelector('meta[name="theme-color"]'), c = document.querySelector('meta[name="color-scheme"]'); d.setAttribute('data-theme', 'light'); if (m) m.setAttribute('content', '#F7F8F4'); if (c) c.setAttribute('content', 'light'); } } catch (e) {}
+</script>
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/site.css">
+<link rel="stylesheet" href="../../css/guides.css">
+<script defer src="../../js/site.js"></script>
+<script defer src="../../js/guides.js"></script>
+<script defer src="../../js/zoom.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../../" aria-label="Klipino home">
+      <svg class="logo-stack" width="30" height="30" viewBox="18 18 72 72" aria-hidden="true">
+        <circle cx="54" cy="54" r="36" fill="#365F4B"/>
+        <g fill="#F7F8F4">
+          <path d="M34.5 42A7.5 7.5 0 0 1 42 34.5H51A7.5 7.5 0 0 1 57.873 39H49.5A10.5 10.5 0 0 0 39 49.5V57.873A7.5 7.5 0 0 1 34.5 51Z"/>
+          <path d="M42 49.5A7.5 7.5 0 0 1 49.5 42H58.5A7.5 7.5 0 0 1 65.373 46.5H57A10.5 10.5 0 0 0 46.5 57V65.373A7.5 7.5 0 0 1 42 58.5Z"/>
+          <path d="M49.5 57A7.5 7.5 0 0 1 57 49.5H66A7.5 7.5 0 0 1 73.5 57V66A7.5 7.5 0 0 1 66 73.5H57A7.5 7.5 0 0 1 49.5 66Z"/>
+        </g>
+      </svg>
+      Klipino
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a class="guides-link" href="../">Guides</a>
+      <a href="../../#features">Features</a>
+      <a href="../../#privacy">Privacy</a>
+      <a href="https://github.com/saroo98/klipino/releases/latest">Get Klipino</a>
+    </nav>
+    <button class="theme" id="theme" type="button" aria-label="Theme: Dark. Switch to light">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor"/></svg>
+      <span class="theme-label">Dark</span>
+    </button>
+  </div>
+</header>
+<main id="main" class="wrap reading">
+<article>
+<header class="guide-intro">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../../">Klipino</a><span aria-hidden="true">/</span><a href="../">Guides</a><span aria-hidden="true">/</span>Clipboard basics
+  </nav>
+  <h1>How to clear the clipboard on Android</h1>
+  <p>To stop a private item appearing the next time you tap <strong>Paste</strong>, copy a harmless word such as “blue”. That replaces the current clip. To remove the old item from saved history too, check your keyboard and any clipboard manager you use.</p>
+  <p class="byline"><a rel="author" href="https://github.com/saroo98">Saro Xizirnijad</a> <span>Klipino 2.0.1</span> <time datetime="2026-12-23">Reviewed 23 December 2026</time></p>
+</header>
+<div class="spread">
+  <nav class="on-page" aria-label="On this page">
+    <details>
+      <summary>On this page</summary>
+      <a href="#current">Replace what Paste will insert</a>
+      <a href="#gboard">Delete from Gboard</a>
+      <a href="#samsung">Delete from Samsung Keyboard</a>
+      <a href="#klipino">Remove a saved copy in Klipino</a>
+      <a href="#bulk">What does Clear history remove?</a>
+      <a href="#copies">Check what’s left</a>
+    <a href="#related">Related guides</a>
+    </details>
+  </nav>
+  <div class="chapters">
+<section class="chapter">
+<h2 id="current">Replace what Paste will insert</h2>
+<p>You copied a phone number and only want to remove that one number. Leave the rest of your history intact.</p>
+<ol>
+  <li>If Klipino is recording and you don’t want the replacement saved, tap <strong>⋮ → Pause recording</strong> in Klipino.</li>
+  <li>Type “blue” in a blank note. Select just that word and tap <strong>Copy</strong>. Simply typing it won’t change the clipboard.</li>
+  <li>Hold a blank line in the note and tap <strong>Paste</strong>. If you see “blue”, the number is no longer the current clip. Delete the test note when you’re done.</li>
+  <li>If you paused Klipino, choose <strong>⋮ → Resume recording</strong>. Check the histories below for the original number.</li>
+</ol>
+<p>This leaves a harmless word available to Paste. It doesn’t leave the system clipboard empty. If you only want to remove an older entry and the current clip is fine, skip the replacement and go directly to the relevant list.</p>
+</section>
+<section class="chapter">
+<h2 id="gboard">Delete from Gboard</h2>
+<ol>
+  <li>Tap a text field to open Gboard. Tap <strong>Clipboard</strong> above the keys, or open the four-square menu to find it.</li>
+  <li>For one item, hold its preview and tap <strong>Delete</strong>. A short tap pastes it, so check that you have the menu first.</li>
+  <li>For several, tap the pencil if shown, select only the clips you want to remove and tap the bin. Review the selection before confirming.</li>
+  <li>Scroll to <strong>Pinned</strong>. Remove any unwanted pins separately. If only <strong>Unpin</strong> is available, unpin the item, then check Recent and delete it there if it remains.</li>
+</ol>
+<p>Closing the keyboard hides the list. Reopen it to check your changes. If you can’t find Clipboard, <a href="../where-is-clipboard-on-android/#gboard">find the toolbar button</a> first.</p>
+</section>
+<section class="chapter">
+<h2 id="samsung">Delete from Samsung Keyboard</h2>
+<ol>
+  <li>Open <strong>Clipboard</strong> on the Samsung Keyboard toolbar or under the three dots. If your Galaxy uses Gboard, use the steps above.</li>
+  <li>Tap the bin icon, select the text or screenshots to remove and review the count. Use <strong>All</strong> only if you want everything selectable gone.</li>
+  <li>Tap <strong>Delete</strong> and confirm. Check pinned items separately. If one can’t be selected, unpin it before deleting.</li>
+</ol>
+<p><a href="https://www.samsung.com/jp/support/mobile-devices/how-do-i-use-the-galaxy-clipboard/" hreflang="ja">Samsung’s illustrated instructions</a> show the selection screen. Deletion here can’t be undone. A screenshot in Gallery still has its own file.</p>
+</section>
+<section class="chapter">
+<h2 id="klipino">Remove a saved copy in Klipino</h2>
+<figure class="side"><a class="zoom" href="../../img/history-light.webp" data-dark="../../img/history-dark.webp" data-size="1080 2400"><img class="shot-light" loading="lazy" decoding="async" src="../../img/history-light-540.webp" width="1080" height="2400" alt="Klipino history with pictures above pinned and recent texts"><img class="shot-dark" loading="lazy" decoding="async" src="../../img/history-dark-540.webp" width="1080" height="2400" alt="Klipino history with pictures above pinned and recent texts"></a><figcaption>Tap a row to copy it. Tap View to read it first.</figcaption></figure>
+<p>Deleting a keyboard entry can leave a separate copy in Klipino. Open <strong>All</strong> if filters are visible. Tap <strong>View</strong> to check the item. Tapping the row copies it back to Android.</p>
+<ul>
+  <li><strong>One text.</strong> Swipe the row left past halfway. This also works for a pinned text. Tap <strong>Undo</strong> straight away if you removed the wrong row.</li>
+  <li><strong>Several texts.</strong> Hold one entry, tap the others and check the selection before choosing <strong>Delete</strong>. Check folders for related copies too.</li>
+  <li><strong>One picture.</strong> Hold the thumbnail, check the larger image and tap <strong>Delete</strong>.</li>
+</ul>
+<p>If a search comes up empty, clear it and browse by time. <strong>Exclude sensitive text from search</strong> can leave a saved item out of results. Hiding a row or removing it from a folder doesn’t delete it.</p>
+</section>
+<section class="chapter">
+<h2 id="bulk">What does Clear history remove?</h2>
+<p><strong>Check your pictures first.</strong> Klipino’s <strong>⋮ → Clear history</strong> removes saved pictures and texts that are neither pinned nor in a folder. The command applies across history, even if you were looking at search results. Pictures can’t be pinned.</p>
+<ol>
+  <li>Save any pictures you need elsewhere. For text you want to keep, <a href="../pin-and-organise/">pin it or move it into a folder</a>. Sensitive text still follows its privacy timer.</li>
+  <li>Open <strong>⋮ → Clear history</strong>. If the option is unavailable, <a href="../troubleshooting/">check the recorder connection</a>.</li>
+  <li>Read the confirmation, then choose <strong>Clear history</strong> only if you want to remove everything listed. If you made a mistake, use <strong>Undo</strong> while it’s visible.</li>
+  <li>Return to <strong>All</strong>. Check pinned and filed texts. Delete any remaining unwanted entries individually.</li>
+</ol>
+</section>
+<section class="chapter">
+<h2 id="copies">Check what’s left</h2>
+<p>Copying harmless text changes the next paste. Deleting history changes the saved list. Neither retracts a message you already sent, removes a picture from Gallery or edits an earlier backup or export.</p>
+<p>If the item was a password, check any other keyboards or devices you use for clipboard sharing. If someone else saw it, change it with the service that issued it. For future copies, see <a href="../privacy/">how to pause recording or skip marked text</a>.</p>
+</section>
+  </div>
+</div>
+</article>
+<section class="further" id="related">
+  <h2>Related guides</h2>
+  <ul class="entries">
+      <li><a href="../where-is-clipboard-on-android/"><span>Where is the clipboard on Android?</span></a></li>
+      <li><a href="../privacy/"><span>How Klipino protects your data</span></a></li>
+      <li><a href="../recover-clipboard-history/"><span>How to recover deleted clipboard history on Android</span></a></li>
+  </ul>
+</section>
+</main>
+<footer class="wrap reading guide-footer">
+  <a class="button" href="https://github.com/saroo98/klipino/releases/latest">Download Klipino</a>
+  <a href="../">All guides</a>
+  <a href="../../#privacy">Privacy</a>
+  <a href="https://github.com/saroo98/klipino">Source</a>
+  <a href="#top">Back to top ↑</a>
+</footer>
+</body>
+</html>

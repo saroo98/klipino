@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to recover deleted clipboard history on Android</title>
+<meta name="description" content="Check where an overwritten or expired copy might still exist, undo a deletion in Klipino and decide whether an older backup can help.">
+<link rel="canonical" href="https://saroo98.github.io/klipino/guides/recover-clipboard-history/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="author" content="Saro Xizirnijad">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#151B17">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Klipino">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://saroo98.github.io/klipino/guides/recover-clipboard-history/">
+<meta property="og:title" content="How to recover deleted clipboard history on Android">
+<meta property="og:description" content="Check where an overwritten or expired copy might still exist, undo a deletion in Klipino and decide whether an older backup can help.">
+<meta property="og:image" content="https://saroo98.github.io/klipino/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "name": "How to recover deleted clipboard history on Android",
+      "url": "https://saroo98.github.io/klipino/guides/recover-clipboard-history/",
+      "description": "Check where an overwritten or expired copy might still exist, undo a deletion in Klipino and decide whether an older backup can help.",
+      "inLanguage": "en-GB",
+      "image": "https://saroo98.github.io/klipino/img/guides/search.png",
+      "dateModified": "2026-12-23",
+      "author": {
+        "@type": "Person",
+        "name": "Saro Xizirnijad",
+        "url": "https://github.com/saroo98"
+      },
+      "headline": "How to recover deleted clipboard history on Android",
+      "datePublished": "2026-12-23",
+      "mainEntityOfPage": "https://saroo98.github.io/klipino/guides/recover-clipboard-history/",
+      "articleSection": "Clipboard basics"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Klipino",
+          "item": "https://saroo98.github.io/klipino/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://saroo98.github.io/klipino/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How to recover deleted clipboard history on Android",
+          "item": "https://saroo98.github.io/klipino/guides/recover-clipboard-history/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script>
+  document.documentElement.classList.add('js');
+  try { if (localStorage.getItem('klipino-site-theme') === 'light') { var d = document.documentElement, m = document.querySelector('meta[name="theme-color"]'), c = document.querySelector('meta[name="color-scheme"]'); d.setAttribute('data-theme', 'light'); if (m) m.setAttribute('content', '#F7F8F4'); if (c) c.setAttribute('content', 'light'); } } catch (e) {}
+</script>
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/site.css">
+<link rel="stylesheet" href="../../css/guides.css">
+<script defer src="../../js/site.js"></script>
+<script defer src="../../js/guides.js"></script>
+<script defer src="../../js/zoom.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../../" aria-label="Klipino home">
+      <svg class="logo-stack" width="30" height="30" viewBox="18 18 72 72" aria-hidden="true">
+        <circle cx="54" cy="54" r="36" fill="#365F4B"/>
+        <g fill="#F7F8F4">
+          <path d="M34.5 42A7.5 7.5 0 0 1 42 34.5H51A7.5 7.5 0 0 1 57.873 39H49.5A10.5 10.5 0 0 0 39 49.5V57.873A7.5 7.5 0 0 1 34.5 51Z"/>
+          <path d="M42 49.5A7.5 7.5 0 0 1 49.5 42H58.5A7.5 7.5 0 0 1 65.373 46.5H57A10.5 10.5 0 0 0 46.5 57V65.373A7.5 7.5 0 0 1 42 58.5Z"/>
+          <path d="M49.5 57A7.5 7.5 0 0 1 57 49.5H66A7.5 7.5 0 0 1 73.5 57V66A7.5 7.5 0 0 1 66 73.5H57A7.5 7.5 0 0 1 49.5 66Z"/>
+        </g>
+      </svg>
+      Klipino
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a class="guides-link" href="../">Guides</a>
+      <a href="../../#features">Features</a>
+      <a href="../../#privacy">Privacy</a>
+      <a href="https://github.com/saroo98/klipino/releases/latest">Get Klipino</a>
+    </nav>
+    <button class="theme" id="theme" type="button" aria-label="Theme: Dark. Switch to light">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor"/></svg>
+      <span class="theme-label">Dark</span>
+    </button>
+  </div>
+</header>
+<main id="main" class="wrap reading">
+<article>
+<header class="guide-intro">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../../">Klipino</a><span aria-hidden="true">/</span><a href="../">Guides</a><span aria-hidden="true">/</span>Clipboard basics
+  </nav>
+  <h1>How to recover deleted clipboard history on Android</h1>
+  <p>If Klipino still shows <strong>Undo</strong>, tap it now. Otherwise, avoid copying anything else. An overwritten clip may still be on your keyboard, in a saved history or in the original app. If the last copy is gone, installing a clipboard manager now can’t bring it back.</p>
+  <p class="byline"><a rel="author" href="https://github.com/saroo98">Saro Xizirnijad</a> <span>Klipino 2.0.1</span> <time datetime="2026-12-23">Reviewed 23 December 2026</time></p>
+</header>
+<div class="spread">
+  <nav class="on-page" aria-label="On this page">
+    <details>
+      <summary>On this page</summary>
+      <a href="#first">What just happened?</a>
+      <a href="#keyboard">Check the keyboard you used</a>
+      <a href="#search">Find a copy Klipino already saved</a>
+      <a href="#source">Rebuild the missing item from its source</a>
+      <a href="#backup">Check a backup before restoring</a>
+      <a href="#limits">When recovery isn’t possible</a>
+    <a href="#related">Related guides</a>
+    </details>
+  </nav>
+  <div class="chapters">
+<section class="chapter">
+<h2 id="first">What just happened?</h2>
+<figure class="side"><a class="zoom" href="../../img/e/undo-light.webp" data-dark="../../img/e/undo-dark.webp" data-size="1080 2400"><img class="shot-light" loading="lazy" decoding="async" src="../../img/e/undo-light.webp" width="1080" height="2400" alt="Undo button beside the deletion countdown"><img class="shot-dark" loading="lazy" decoding="async" src="../../img/e/undo-dark.webp" width="1080" height="2400" alt="Undo button beside the deletion countdown"></a><figcaption>Undo sits at the bottom of the list.</figcaption></figure>
+<ul>
+  <li><strong>You cut text by mistake.</strong> Stay in the editor. Try its Undo command before typing or closing the document. If the text is still on the clipboard, you can also paste it back at the cursor.</li>
+  <li><strong>You copied something else.</strong> The new item took the old one’s place on Android’s clipboard. <a href="#keyboard">Check keyboard history</a> before the older item expires.</li>
+  <li><strong>You deleted a saved entry.</strong> Use any Undo offered by the app where you deleted it. In Klipino, the countdown beside Undo shows how long you have. Once it ends there’s no recycle bin to open.</li>
+  <li><strong>You restarted the phone.</strong> Check saved histories and the original app. Restarting again won’t restore an earlier clipboard.</li>
+</ul>
+</section>
+<section class="chapter">
+<h2 id="keyboard">Check the keyboard you used</h2>
+<ol>
+  <li>Tap a blank line in a private, unsent draft. If the draft is a safe place for the text, hold the cursor and tap <strong>Paste</strong>. Avoid shared documents and search boxes.</li>
+  <li>Open <strong>Clipboard</strong> above the keys. On Gboard, check the four-square menu. On Samsung Keyboard, try the three dots. <a href="../where-is-clipboard-on-android/">Find a missing clipboard button</a>.</li>
+  <li>Check the recent items and the pinned section. If you see the missing text, tap it to paste it into a suitable destination and save the result. For a password, use your password manager instead of a note.</li>
+</ol>
+<p>If the keyboard asks you to turn history on, it can keep future copies. It can’t reconstruct everything you copied while it was off. A clip that <a href="../clipboard-disappears/">expired on Gboard</a> could still exist elsewhere.</p>
+</section>
+<section class="chapter">
+<h2 id="search">Find a copy Klipino already saved</h2>
+<figure class="side"><a class="zoom" href="../../img/guides/search.png" data-size="360 800"><img loading="lazy" decoding="async" src="../../img/guides/search.png" width="360" height="800" alt="Two results for Lisbon, including the hotel street address"></a><figcaption>Search for the city to recover the hotel address.</figcaption></figure>
+<p>Say you remember copying a hotel address just before a booking number. You know the city but can’t remember the street.</p>
+<ol>
+  <li>Open Klipino. Clear the search field and choose <strong>All</strong> if filters are visible. Check pins as well as recent texts.</li>
+  <li>Type the city into <strong>Search saved text</strong>. Try a distinctive word or the last few digits of the booking number. A search for “79460321” also finds “7946 0321”.</li>
+  <li>If you find the booking but not the address, tap <strong>View → Show in timeline</strong> on the booking. Look immediately above and below it. Use <strong>View</strong> to read an entry without replacing the clipboard.</li>
+  <li>For a picture, clear the search and check the <a href="../image-history/">saved thumbnails</a>. A text search won’t read words inside a photo.</li>
+</ol>
+<p>If <strong>Exclude sensitive text from search</strong> is on, browse by time instead. A row labelled <strong>Sensitive text hidden</strong> still exists. Tap <strong>View</strong> somewhere private. You can leave your privacy settings alone.</p>
+</section>
+<section class="chapter">
+<h2 id="source">Rebuild the missing item from its source</h2>
+<ul>
+  <li><strong>A link.</strong> Check the conversation it came from. If you opened it, look through that day’s browser history. Copying a link alone doesn’t add it to browsing history.</li>
+  <li><strong>A paragraph you wrote.</strong> Check drafts, autosave and document version history. If you pasted it into another message, search that conversation for a few words.</li>
+  <li><strong>A photo or screenshot.</strong> Look in the original chat, Gallery or Screenshots album. Losing a clipboard preview doesn’t delete the original file.</li>
+  <li><strong>A one-time code.</strong> Request a fresh code if the old one expired. Finding the digits won’t make the code valid again.</li>
+</ul>
+</section>
+<section class="chapter">
+<h2 id="backup">Check a backup before restoring</h2>
+<p>A useful backup was made <strong>after the copy was saved and before it disappeared</strong>. For example, if you copied the text on Monday and deleted it on Wednesday, start with Tuesday’s file. An automatic backup made later may already reflect the deletion.</p>
+<ol>
+  <li>Keep the older file intact. If today’s history matters, <a href="../backup-and-restore/">make a separate encrypted backup</a> under a different name before restoring.</li>
+  <li>Open <strong>⋮ → Backup &amp; export → Restore or import</strong>. Select the older <strong>.chbackup</strong> file, check the date, enter its password and tap <strong>Continue</strong>.</li>
+  <li>Review the counts and skipped items. A count alone can’t confirm that a particular message is present. A full backup can restore settings as well as history. Back out before tapping <strong>Restore</strong> if you’re unsure.</li>
+  <li>If you proceed, read the report and search again. Pictures and sensitive text must have been included in the file. Expired sensitive entries are skipped, and your current privacy rules can exclude marked text.</li>
+</ol>
+</section>
+<section class="chapter">
+<h2 id="limits">When recovery isn’t possible</h2>
+<p>If the original is gone, Paste has changed, and no keyboard, app or backup kept a copy, Android has no earlier version to offer. Clearing app data or reinstalling a keyboard can remove the history you still have.</p>
+<p>For future copies, <a href="../troubleshooting/">check that Klipino is recording</a>. It can’t fill gaps from before setup, a pause or a stopped recorder. For important work, save the original document and keep a backup.</p>
+</section>
+  </div>
+</div>
+</article>
+<section class="further" id="related">
+  <h2>Related guides</h2>
+  <ul class="entries">
+      <li><a href="../where-is-clipboard-on-android/"><span>Where is the clipboard on Android?</span></a></li>
+      <li><a href="../clipboard-disappears/"><span>Why does my Android clipboard disappear after one hour?</span></a></li>
+      <li><a href="../backup-and-restore/"><span>How to move clipboard history to a new phone</span></a></li>
+  </ul>
+</section>
+</main>
+<footer class="wrap reading guide-footer">
+  <a class="button" href="https://github.com/saroo98/klipino/releases/latest">Download Klipino</a>
+  <a href="../">All guides</a>
+  <a href="../../#privacy">Privacy</a>
+  <a href="https://github.com/saroo98/klipino">Source</a>
+  <a href="#top">Back to top ↑</a>
+</footer>
+</body>
+</html>

@@ -114,12 +114,13 @@
   </nav>
   <h1>How to keep clipboard history on Android</h1>
   <p>On Android 11 or newer, <a href="../shizuku-setup/">set up Klipino with Shizuku</a> to save new copies in the background. Your history stays on your phone. You can search saved text and browse <a href="../image-history/">copied pictures</a> without changing keyboards.</p>
-  <p class="byline"><span>Klipino 2.0.1</span> <time datetime="2026-12-23">23 December 2026</time></p>
+  <p class="byline"><a rel="author" href="https://github.com/saroo98">Saro Xizirnijad</a> <span>Klipino 2.0.1</span> <time datetime="2026-12-23">Reviewed 23 December 2026</time></p>
 </header>
 <div class="spread">
   <nav class="on-page" aria-label="On this page">
     <details>
       <summary>On this page</summary>
+      <a href="#how-history-works">Where does the first copy go?</a>
       <a href="#first-copies">Copy two things and paste the first</a>
       <a href="#search">Find the address you copied yesterday</a>
       <a href="#copy-a-part">Paste only the booking reference</a>
@@ -130,6 +131,15 @@
   </nav>
   <div class="chapters">
 <section class="chapter">
+<h2 id="how-history-works">Where does the first copy go?</h2>
+<p>Android’s <a href="https://developer.android.com/develop/ui/views/touch-and-input/copy-paste">clipboard</a> holds one current clip. Copy a second address and <strong>Paste</strong> gives you the second one. A keyboard or clipboard manager can save the first address separately while it is still available.</p>
+<ul>
+  <li><strong>Need it now?</strong> <a href="../where-is-clipboard-on-android/">Open Clipboard above the keys</a>. If it’s missing, <a href="../recover-clipboard-history/">look for another saved copy</a> before copying anything else.</li>
+  <li><strong>Need the same few replies?</strong> Pin them in the keyboard you already use. <a href="../choose-android-clipboard/">Compare keyboard options</a> if you also need pictures or Windows sync.</li>
+  <li><strong>Need to search last week’s copies?</strong> Set up a history before you need it. Klipino keeps its own list on the phone. It can’t read a keyboard’s earlier private list.</li>
+</ul>
+</section>
+<section class="chapter">
 <h2 id="first-copies">Copy two things and paste the first</h2>
 <figure class="side"><a class="zoom" href="../../img/history-light.webp" data-dark="../../img/history-dark.webp" data-size="1080 2400"><img class="shot-light" loading="lazy" decoding="async" src="../../img/history-light-540.webp" width="1080" height="2400" alt="Klipino history with pictures above pinned and recent texts"><img class="shot-dark" loading="lazy" decoding="async" src="../../img/history-dark-540.webp" width="1080" height="2400" alt="Klipino history with pictures above pinned and recent texts"></a><figcaption>Tap a row to copy it. Tap View to read it first.</figcaption></figure>
 <ol>
@@ -138,12 +148,12 @@
   <li>Open Klipino. You should see both entries. Tap the hotel name to put it back on the clipboard.</li>
   <li>Back in your note, hold an empty line and tap <strong>Paste</strong>. You’ll get “Hotel Miradouro” even though you copied the train line last.</li>
 </ol>
-<p>Klipino can’t recover a copy you lost before recording began. If you need it now, check your keyboard’s clipboard or go back to the original app. If either new line is missing, <a href="../troubleshooting/">check the recorder</a>.</p>
+<p>Klipino can’t recover a copy you lost before recording began. If you need it now, <a href="../recover-clipboard-history/">check for another copy</a> on your keyboard or in the original app. If either new line is missing, <a href="../troubleshooting/">check the recorder</a>.</p>
 </section>
 <section class="chapter">
 <h2 id="search">Find the address you copied yesterday</h2>
 <figure class="side"><a class="zoom" href="../../img/guides/search.png" data-size="360 800"><img loading="lazy" decoding="async" src="../../img/guides/search.png" width="360" height="800" alt="Lisbon highlighted in a saved link and hotel address"></a><figcaption>One search finds both the walk and the hotel.</figcaption></figure>
-<p>Type “Lisbon” in <strong>Search saved text</strong>. Klipino checks titles and the full text, including lines you can’t see in the list. For a phone number, typing “79460321” also finds “7946 0321”.</p>
+<p>Type “Lisbon” in <strong>Search saved text</strong>. Klipino checks titles and the full text, including lines you can’t see in the list. For a phone number, typing “79460321” also finds “7946 0321”. A search of 7 to 15 digits can skip spaces within one line. For numbers with dashes, try a continuous part or include the dashes as written.</p>
 <p>If you copied the address shortly after the hotel name, search for the name. Tap <strong>View</strong> beside the result, then <strong>Show in timeline</strong>. Look at the entries on either side. Tapping the row itself copies the whole entry.</p>
 </section>
 <section class="chapter">

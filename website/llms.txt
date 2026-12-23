@@ -10,16 +10,25 @@ You can search saved texts, give them titles, pin them and file them in folders.
 
 ## On the website
 
-- [Try it in the browser](https://saroo98.github.io/klipino/#demo): a working copy of the app with sample texts
 - [Features](https://saroo98.github.io/klipino/#features)
 - [How it works](https://saroo98.github.io/klipino/#how): why it needs a helper app, and setting it up
 - [Privacy](https://saroo98.github.io/klipino/#privacy)
 - [Get Klipino](https://saroo98.github.io/klipino/#get): the download, requirements and the phones it was tested on
 - [Questions](https://saroo98.github.io/klipino/#faq)
 
+## Android clipboard reference
+
+- [Android 10 to 17](https://saroo98.github.io/klipino/guides/android-restrictions/#android-versions) covers clipboard access, read notices, previews and automatic clearing. Android holds one current clip. A keyboard or manager can keep its own history.
+- [Privacy by location](https://saroo98.github.io/klipino/guides/privacy/#encryption) distinguishes the Android preview, on-device encryption, password-protected backups and readable exports.
+- [Device coverage](https://saroo98.github.io/klipino/guides/compatibility/#tested-phones) separates physical phones from emulators. [Test methods](https://saroo98.github.io/klipino/guides/benchmarks/#repeat) include raw data and verification commands. The battery estimate excludes the recorder and cannot predict daily drain.
+
 ## Android clipboard guides
 
 - [All guides](https://saroo98.github.io/klipino/guides/)
+- [Where is the clipboard on Android?](https://saroo98.github.io/klipino/guides/where-is-clipboard-on-android/)
+- [How to recover deleted clipboard history on Android](https://saroo98.github.io/klipino/guides/recover-clipboard-history/)
+- [How to clear the clipboard on Android](https://saroo98.github.io/klipino/guides/clear-clipboard-android/)
+- [Why does my Android clipboard disappear after one hour?](https://saroo98.github.io/klipino/guides/clipboard-disappears/)
 - [How to keep clipboard history on Android](https://saroo98.github.io/klipino/guides/android-clipboard-history/)
 - [How to save clipboard history without changing your keyboard](https://saroo98.github.io/klipino/guides/keep-your-keyboard/)
 - [How to set up Shizuku for Klipino](https://saroo98.github.io/klipino/guides/shizuku-setup/)
@@ -31,6 +40,7 @@ You can search saved texts, give them titles, pin them and file them in folders.
 - [How to move clipboard history to a new phone](https://saroo98.github.io/klipino/guides/backup-and-restore/)
 - [Why has Klipino stopped recording?](https://saroo98.github.io/klipino/guides/troubleshooting/)
 - [Which phones and Android versions support Klipino?](https://saroo98.github.io/klipino/guides/compatibility/)
+- [Which clipboard should I use on Android?](https://saroo98.github.io/klipino/guides/choose-android-clipboard/)
 - [Gboard Clipboard vs Klipino](https://saroo98.github.io/klipino/guides/gboard-comparison/)
 - [Samsung Clipboard vs Klipino](https://saroo98.github.io/klipino/guides/samsung-comparison/)
 - [Klipino battery usage and performance tests](https://saroo98.github.io/klipino/guides/benchmarks/)

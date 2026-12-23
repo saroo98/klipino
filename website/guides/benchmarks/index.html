@@ -153,16 +153,18 @@
   </nav>
   <h1>Klipino battery usage and performance tests</h1>
   <p>Klipino saved all 90 test copies in order on an Android 14 emulator. On three phones, median reopen times ranged from 59 to 126 ms. Only the Redmi Note 8 ran on battery. Its estimate covers the main app and leaves out the separate clipboard recorder.</p>
-  <p class="byline"><span>Klipino 2.0.1</span> <time datetime="2026-12-23">23 December 2026</time></p>
+  <p class="byline"><a rel="author" href="https://github.com/saroo98">Saro Xizirnijad</a> <span>Klipino 2.0.1</span> <time datetime="2026-12-23">Reviewed 23 December 2026</time></p>
 </header>
 <div class="spread">
   <nav class="on-page" aria-label="On this page">
     <details>
       <summary>On this page</summary>
       <a href="#open">How quickly does Klipino reopen?</a>
+      <a href="#variation">How much did the timings vary?</a>
       <a href="#battery">How much battery did the app use?</a>
       <a href="#recording">Did each copy reach history?</a>
       <a href="#repeat">Repeat the tests</a>
+      <a href="#history-tests">Does a restart reset a deletion timer?</a>
       <a href="#evidence">What has someone else checked?</a>
     <a href="#related">Related guides</a>
     </details>
@@ -180,6 +182,19 @@
 </tbody></table>
 <p>Each phone name links to the raw timings. We used <a href="https://developer.android.com/topic/performance/issues/launch-time">Android’s launch timing</a> from <code>am start -W</code> (TotalTime). The median sits halfway between the 12th and 13th sorted readings. The 95th percentile (P95) is the 23rd. A first launch after restarting the phone can take longer.</p>
 <p>Each phone kept its own history and settings. All three ran Shizuku-Next 14.0.43-next. These times describe opening the main screen on each phone. They don’t measure how quickly a new copy reaches storage.</p>
+</section>
+<section class="chapter">
+<h2 id="variation">How much did the timings vary?</h2>
+<p>On the Redmi 13C, one reopen took 192 ms. Was that typical? We split each phone’s 24 recorded reopens into the original four groups of six and calculated the median in each group.</p>
+<table>
+<thead><tr><th scope="col">Phone</th><th scope="col">Group medians in order (ms)</th><th scope="col">Slowest reopen</th></tr></thead>
+<tbody>
+<tr><th scope="row">Galaxy A15</th><td>59, 57.5, 62, 58.5</td><td>71 ms</td></tr>
+<tr><th scope="row">Redmi 13C</th><td>121, 131, 126.5, 126</td><td>192 ms</td></tr>
+<tr><th scope="row">Redmi Note 8</th><td>84.5, 83.5, 81, 81</td><td>149 ms</td></tr>
+</tbody></table>
+<p>Even the slowest group on the 13C had a median of 131 ms. A single run would have given a misleading picture. The samples don’t tell us what caused the 192 ms result. The phones also have different hardware, so the table can’t isolate the effect of Android version.</p>
+<p>To reproduce this from the <a href="#open">phone files</a>, skip the two warmups. For each block with <code>arm</code> set to <code>open</code>, sort the six <code>total_ms</code> values and average the third and fourth. This is a second look at the same 72 runs.</p>
 </section>
 <section class="chapter">
 <h2 id="battery">How much battery did the app use?</h2>
@@ -222,6 +237,21 @@
 <p><a href="klipino-2.0.1-recording.zip" download>Download the recording test</a>. Compare the writer logs with the full export and check the recorder’s CPU counters.</p>
 <pre tabindex="0" role="region" aria-label="Recording test verification command"><code>python verify.py results</code></pre>
 <p>To generate a new set, follow README.md on a disposable Android 14 emulator with clipboard sharing off. The test replaces the clipboard, resets emulator battery statistics and exports the entire test history. Keep personal data off that emulator.</p>
+</section>
+<section class="chapter">
+<h2 id="history-tests">Does a restart reset a deletion timer?</h2>
+<p>In Klipino 2.0.1, restarting the recorder during the same boot preserves the original deadline. After a phone reboot, timed sensitive entries expire. Here is how we checked the distinction.</p>
+<table>
+<thead><tr><th scope="col">Test input</th><th scope="col">Observed in the history tests</th></tr></thead>
+<tbody>
+<tr><th scope="row">One-minute timer</th><td>At 59,999 ms the entry was readable. At 60,000 ms it disappeared from lookup and search. The ordinary entry remained.</td></tr>
+<tr><th scope="row">Reopen stored history</th><td>Recreating the history store during the same simulated boot kept the deadline. Changing the boot identifier made the timed text unavailable.</td></tr>
+<tr><th scope="row">Copy the same text again</th><td>Copying the same value unmarked 39 seconds later kept its earlier deadline and sensitive status.</td></tr>
+</tbody></table>
+<p>These are <a href="https://github.com/saroo98/klipino/blob/v2.0.1/app/src/test/java/app/klipino/SensitivePolicyTest.kt">controlled tests with a simulated clock and storage</a>. They check the history rules. They don’t measure Android’s clipboard timer, a phone’s restart speed or whether the helper starts again.</p>
+<p>To repeat the 40 policy tests, use the <a href="https://github.com/saroo98/klipino/blob/v2.0.1/BUILDING.md">build instructions</a> with the <a href="https://github.com/saroo98/klipino/tree/v2.0.1">2.0.1 source</a>. Run this from the project directory. No phone or personal clipboard is involved.</p>
+<pre tabindex="0" role="region" aria-label="Run sensitive text policy tests"><code>./gradlew -PunsignedRelease :app:testDebugUnitTest --tests app.klipino.SensitivePolicyTest</code></pre>
+<p>For the settings that control these rules, see <a href="../privacy/#sensitive-text">sensitive text and automatic deletion</a>.</p>
 </section>
 <section class="chapter">
 <h2 id="evidence">What has someone else checked?</h2>

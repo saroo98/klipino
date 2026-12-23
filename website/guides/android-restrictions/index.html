@@ -114,16 +114,17 @@
   </nav>
   <h1>Why Android restricts clipboard access</h1>
   <p>Android restricts clipboard access so a background app can’t quietly read a password or sign-in code you copied in another app. Since Android 10, ordinary apps can read the clipboard only when they have focus or serve as your default keyboard.</p>
-  <p class="byline"><span>Klipino 2.0.1</span> <time datetime="2026-12-23">23 December 2026</time></p>
+  <p class="byline"><a rel="author" href="https://github.com/saroo98">Saro Xizirnijad</a> <span>Klipino 2.0.1</span> <time datetime="2026-12-23">Reviewed 23 December 2026</time></p>
 </header>
 <div class="spread">
   <nav class="on-page" aria-label="On this page">
     <details>
       <summary>On this page</summary>
       <a href="#paste-and-history">Why Paste only gives you the last copy</a>
-      <a href="#android-versions">What changed in Android 10, 12 and 13?</a>
+      <a href="#android-versions">Android 10 to 17 at a glance</a>
       <a href="#record-with-shizuku">How Klipino records while you use another app</a>
       <a href="#notices">Why does Android say “Shell pasted from your clipboard”?</a>
+      <a href="#empty-clip">Why can getPrimaryClip() return null?</a>
       <a href="#private-copies">Before copying a password</a>
     <a href="#related">Related guides</a>
     </details>
@@ -135,16 +136,23 @@
 <p>If you need the train number now, open <strong>Clipboard</strong> on your keyboard and check its recent items. If nothing saved it, go back to the ticket. Installing a clipboard manager afterwards won’t recover it.</p>
 </section>
 <section class="chapter">
-<h2 id="android-versions">What changed in Android 10, 12 and 13?</h2>
-<ul>
-  <li><a href="https://developer.android.com/about/versions/10/privacy/changes">Android 10</a> limited background reads. Your default keyboard can still read a copy while you’re typing in another app.</li>
-  <li><a href="https://developer.android.com/about/versions/12/behavior-changes-all">Android 12</a> added clipboard access notices. A message saying an app “pasted from your clipboard” can appear when it first reads a clip from another app, even if no text appears in a field.</li>
-  <li><a href="https://developer.android.com/privacy-and-security/risks/secure-clipboard-handling">Android 13</a> began clearing the system clipboard automatically after a delay. That doesn’t erase a separate history an app has already saved.</li>
-</ul>
+<h2 id="android-versions">Android 10 to 17 at a glance</h2>
+<p>Start with the version in <strong>Settings → About phone</strong>. The system decides who can read the current clip. The keyboard and any history app decide what they keep. Changing the keyboard can change the list you see without changing Android’s rules.</p>
+<table>
+<thead><tr><th scope="col">Android</th><th scope="col">What to expect when you copy</th></tr></thead>
+<tbody>
+<tr><th scope="row">10</th><td>Ordinary apps need <a href="https://developer.android.com/about/versions/10/privacy/changes">input focus or the default keyboard role</a> to read a clip. A background service alone doesn’t qualify. Klipino requires Android 11 or newer.</td></tr>
+<tr><th scope="row">11</th><td>The focus rule still applies. <a href="https://developer.android.com/tools/adb">Wireless debugging</a> makes it possible to start a compatible helper without a PC. On some phones the recorder can’t identify the source app.</td></tr>
+<tr><th scope="row">12 and 12L</th><td>Android can <a href="https://developer.android.com/about/versions/12/behavior-changes-all">name the app reading a clip</a> from another app. That notice alone doesn’t mean anyone sent or pasted the text into a document.</td></tr>
+<tr><th scope="row">13</th><td>Android added a <a href="https://developer.android.com/develop/ui/views/touch-and-input/copy-paste">copy preview</a> and <a href="https://developer.android.com/privacy-and-security/risks/secure-clipboard-handling">automatic clearing</a>. A source app can mark text sensitive to hide it in the preview. Paste still supplies the actual text.</td></tr>
+<tr><th scope="row">14 to 17</th><td>The focus rule and system cleanup still matter. If the preview has gone, check <a href="../where-is-clipboard-on-android/">keyboard history</a> before assuming the text is lost. A saved copy can outlast the current one.</td></tr>
+</tbody></table>
+<p>The table describes the platform rules. See <a href="../compatibility/#tested-phones">which versions we checked on phones and emulators</a>. A <a href="https://developer.android.com/reference/android/os/UserManager#DISALLOW_CROSS_PROFILE_COPY_PASTE">work profile policy</a> can also stop a copy crossing from work to personal apps.</p>
 </section>
 <section class="chapter">
 <h2 id="record-with-shizuku">How Klipino records while you use another app</h2>
-<p>With your approval, Shizuku starts Klipino’s recorder with Android’s <a href="https://github.com/RikkaApps/Shizuku-API#differences-of-the-privilege-between-adb-and-root">debugging shell privileges</a>. Android tells the recorder when you copy something. This works with your existing keyboard and doesn’t require root. Shell access extends beyond the clipboard, so grant it only to apps you trust.</p>
+<p>With your approval, Shizuku starts Klipino’s recorder with Android’s <a href="https://github.com/RikkaApps/Shizuku-API#differences-of-the-privilege-between-adb-and-root">debugging shell privileges</a>. Android tells the recorder when you copy something. This works with your existing keyboard and doesn’t require root. Shell access extends beyond the clipboard, so grant it only to apps you trust. See <a href="https://github.com/saroo98/klipino/blob/v2.0.1/app/src/main/java/app/klipino/daemon/PlatformClipboardBridge.kt">how the recorder listens for changes</a>.</p>
+<p>If the helper stops, Klipino can still show saved history. Starting it again lets recording resume. Copies missed during the gap can’t be replayed. <a href="../troubleshooting/">Check the recorder connection</a> if a new copy never appears.</p>
 <ol>
   <li>On Android 11 or newer, <a href="../shizuku-setup/">set up Shizuku</a> and wait for Klipino to say <strong>Recording</strong>.</li>
   <li>In a note, copy “Train 42” and then “Seat 8” separately. Paste into an empty line. You should see “Seat 8”.</li>
@@ -156,6 +164,16 @@
 <figure class="side"><a class="zoom" href="../../img/guides/benchmark-90.png" data-size="1080 2400"><img loading="lazy" decoding="async" src="../../img/guides/benchmark-90.png" width="1080" height="2400" alt="Shell pasted from your clipboard below harmless sample texts"></a><figcaption>Android’s Shell notice appears at the bottom of this test screen.</figcaption></figure>
 <p>When Klipino records through Shizuku, Android can label that read as <strong>Shell</strong>. You may see this notice just after copying, even if you haven’t pasted anything.</p>
 <p>Check <strong>Settings → Privacy → Clipboard access notices</strong> in Klipino. Android controls these notices for all apps, so hiding them also hides warnings about other clipboard readers.</p>
+</section>
+<section class="chapter">
+<h2 id="empty-clip">Why can getPrimaryClip() return null?</h2>
+<p>On Android 10 or newer, a null result can mean the app has no input focus. For example, an Activity may have started while the previous window still owns focus. <a href="https://developer.android.com/reference/android/content/ClipboardManager">ClipboardManager</a> can return null in that case even when another app can paste.</p>
+<ol>
+  <li>Check an ordinary editable field in the same profile. If Paste works there, the clipboard has content that field accepts.</li>
+  <li>In your app, let the user tap Paste in a focused window. Handle a missing clip gracefully. Avoid polling in the background.</li>
+  <li>If the clip exists but contains no plain text, check its type. <a href="https://developer.android.com/develop/ui/views/receive-rich-content">An image can arrive as a content URI</a>. Don’t log the clip to debug this.</li>
+</ol>
+<p>Writing text from a Copy button is simpler. It doesn’t require Shizuku. <a href="../android-clipboard-kotlin/">Mark private text before copying it</a> so the system can hide its preview.</p>
 </section>
 <section class="chapter">
 <h2 id="private-copies">Before copying a password</h2>

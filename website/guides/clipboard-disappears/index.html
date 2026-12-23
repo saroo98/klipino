@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why does my Android clipboard disappear after one hour?</title>
+<meta name="description" content="Find out why Gboard clips expire, how Android clears the current copy and what to pin or save if you need the text again tomorrow.">
+<link rel="canonical" href="https://saroo98.github.io/klipino/guides/clipboard-disappears/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="author" content="Saro Xizirnijad">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#151B17">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Klipino">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://saroo98.github.io/klipino/guides/clipboard-disappears/">
+<meta property="og:title" content="Why does my Android clipboard disappear after one hour?">
+<meta property="og:description" content="Find out why Gboard clips expire, how Android clears the current copy and what to pin or save if you need the text again tomorrow.">
+<meta property="og:image" content="https://saroo98.github.io/klipino/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "name": "Why does my Android clipboard disappear after one hour?",
+      "url": "https://saroo98.github.io/klipino/guides/clipboard-disappears/",
+      "description": "Find out why Gboard clips expire, how Android clears the current copy and what to pin or save if you need the text again tomorrow.",
+      "inLanguage": "en-GB",
+      "image": "https://saroo98.github.io/klipino/img/guides/pinned-reply.png",
+      "dateModified": "2026-12-23",
+      "author": {
+        "@type": "Person",
+        "name": "Saro Xizirnijad",
+        "url": "https://github.com/saroo98"
+      },
+      "headline": "Why does my Android clipboard disappear after one hour?",
+      "datePublished": "2026-12-23",
+      "mainEntityOfPage": "https://saroo98.github.io/klipino/guides/clipboard-disappears/",
+      "articleSection": "Clipboard basics"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Klipino",
+          "item": "https://saroo98.github.io/klipino/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://saroo98.github.io/klipino/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Why does my Android clipboard disappear after one hour?",
+          "item": "https://saroo98.github.io/klipino/guides/clipboard-disappears/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script>
+  document.documentElement.classList.add('js');
+  try { if (localStorage.getItem('klipino-site-theme') === 'light') { var d = document.documentElement, m = document.querySelector('meta[name="theme-color"]'), c = document.querySelector('meta[name="color-scheme"]'); d.setAttribute('data-theme', 'light'); if (m) m.setAttribute('content', '#F7F8F4'); if (c) c.setAttribute('content', 'light'); } } catch (e) {}
+</script>
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/site.css">
+<link rel="stylesheet" href="../../css/guides.css">
+<script defer src="../../js/site.js"></script>
+<script defer src="../../js/guides.js"></script>
+<script defer src="../../js/zoom.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../../" aria-label="Klipino home">
+      <svg class="logo-stack" width="30" height="30" viewBox="18 18 72 72" aria-hidden="true">
+        <circle cx="54" cy="54" r="36" fill="#365F4B"/>
+        <g fill="#F7F8F4">
+          <path d="M34.5 42A7.5 7.5 0 0 1 42 34.5H51A7.5 7.5 0 0 1 57.873 39H49.5A10.5 10.5 0 0 0 39 49.5V57.873A7.5 7.5 0 0 1 34.5 51Z"/>
+          <path d="M42 49.5A7.5 7.5 0 0 1 49.5 42H58.5A7.5 7.5 0 0 1 65.373 46.5H57A10.5 10.5 0 0 0 46.5 57V65.373A7.5 7.5 0 0 1 42 58.5Z"/>
+          <path d="M49.5 57A7.5 7.5 0 0 1 57 49.5H66A7.5 7.5 0 0 1 73.5 57V66A7.5 7.5 0 0 1 66 73.5H57A7.5 7.5 0 0 1 49.5 66Z"/>
+        </g>
+      </svg>
+      Klipino
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a class="guides-link" href="../">Guides</a>
+      <a href="../../#features">Features</a>
+      <a href="../../#privacy">Privacy</a>
+      <a href="https://github.com/saroo98/klipino/releases/latest">Get Klipino</a>
+    </nav>
+    <button class="theme" id="theme" type="button" aria-label="Theme: Dark. Switch to light">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor"/></svg>
+      <span class="theme-label">Dark</span>
+    </button>
+  </div>
+</header>
+<main id="main" class="wrap reading">
+<article>
+<header class="guide-intro">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../../">Klipino</a><span aria-hidden="true">/</span><a href="../">Guides</a><span aria-hidden="true">/</span>Clipboard basics
+  </nav>
+  <h1>Why does my Android clipboard disappear after one hour?</h1>
+  <p>Gboard normally clears unpinned copies after about an hour. Android 13 and newer can also clear the current clipboard. The two timers are separate. If you can still see the text in Gboard, hold it and tap <strong>Pin</strong> before it disappears.</p>
+  <p class="byline"><a rel="author" href="https://github.com/saroo98">Saro Xizirnijad</a> <span>Klipino 2.0.1</span> <time datetime="2026-12-23">Reviewed 23 December 2026</time></p>
+</header>
+<div class="spread">
+  <nav class="on-page" aria-label="On this page">
+    <details>
+      <summary>On this page</summary>
+      <a href="#which">Which copy disappeared?</a>
+      <a href="#hour">Is it always exactly an hour?</a>
+      <a href="#pin">Keep a reply beyond the hour</a>
+      <a href="#history">Keep things you didn’t think to pin</a>
+      <a href="#limits">Why a saved Klipino entry might disappear</a>
+    <a href="#related">Related guides</a>
+    </details>
+  </nav>
+  <div class="chapters">
+<section class="chapter">
+<h2 id="which">Which copy disappeared?</h2>
+<p>Imagine you copy a gate code at noon and a train number five minutes later. <strong>Paste</strong> now inserts the train number. The gate code may still be on your keyboard. No timer had to expire for Paste to change.</p>
+<ul>
+  <li><strong>Paste gives you something newer.</strong> A later copy replaced the one you wanted. Open <a href="../where-is-clipboard-on-android/">your keyboard’s Clipboard</a> and check earlier items.</li>
+  <li><strong>Paste is missing, but the text is pinned.</strong> In a field that accepts text, tap the pin to insert it. The keyboard kept its own copy.</li>
+  <li><strong>The keyboard list is empty, but Paste still works.</strong> Save the text in the right place now. The keyboard may have cleared its list or never kept it.</li>
+  <li><strong>Both are empty.</strong> Check the original message, a saved history or a backup. <a href="../recover-clipboard-history/">Look for a lost copy</a> before changing any settings.</li>
+</ul>
+</section>
+<section class="chapter">
+<h2 id="hour">Is it always exactly an hour?</h2>
+<p><a href="https://support.google.com/gboard/community-guide/446950596/">Google’s Gboard team</a> describes a one-hour lifetime for unpinned clips. <a href="https://support.google.com/gboard/answer/10742542?hl=en">Gboard Help</a> explains how to keep selected text. Other keyboards can use different limits. <a href="../choose-android-clipboard/#keyboard">Check what your keyboard keeps</a>.</p>
+<p>On <a href="https://developer.android.com/privacy-and-security/risks/secure-clipboard-handling">Android 13 and later</a>, Android also clears the system clipboard after a delay. The <a href="https://android.googlesource.com/platform/frameworks/base/+/refs/heads/android16-release/services/core/java/com/android/server/clipboard/ClipboardService.java">Android 16 reference implementation</a> defaults to one hour and allows that interval to vary. Don’t rely on a particular minute for either saving or erasing a copy.</p>
+<p>Android 11 and 12 can still lose a keyboard entry when the keyboard’s own timer runs out. A password app may also clear a code sooner. If only one kind of clip disappears, check the app you copied it from.</p>
+</section>
+<section class="chapter">
+<h2 id="pin">Keep a reply beyond the hour</h2>
+<p>For a delivery instruction you reuse every week, pin the message while you can still see it. You can do this with the keyboard you already have.</p>
+<ol>
+  <li>Tap a blank note to open the keyboard. Open <strong>Clipboard</strong> from the toolbar.</li>
+  <li>On <strong>Gboard</strong>, hold the reply, choose <strong>Pin</strong> and look under <strong>Pinned</strong>.</li>
+  <li>On <strong>Samsung Keyboard</strong>, tap the pin icon, select the reply and tap <strong>Done</strong>. On versions with a long-press menu, hold the item and choose Pin.</li>
+  <li>Close and reopen the panel. Tap the pinned reply in a draft to check that you kept the whole message.</li>
+</ol>
+<p>A pin belongs to the keyboard that saved it. Before changing keyboards, clearing app data or moving phones, save important text in a document. Keep passwords in a password manager.</p>
+</section>
+<section class="chapter">
+<h2 id="history">Keep things you didn’t think to pin</h2>
+<figure class="pair"><div><a class="zoom" href="../../img/guides/pin-action.png" data-size="1080 2400"><img loading="lazy" decoding="async" src="../../img/guides/pin-action.png" width="1080" height="2400" alt="Selected reply above the Pin button"></a><a class="zoom" href="../../img/guides/pinned-reply.png" data-size="1080 2400"><img loading="lazy" decoding="async" src="../../img/guides/pinned-reply.png" width="1080" height="2400" alt="The museum reply in the Pinned filter"></a></div><figcaption>An example with a museum reply. Hold the text, tap Pin and check Pinned.</figcaption></figure>
+<p>If you only realise tomorrow that you need today’s address, a separate history can help. It has to be recording when you copy. On Android 11 or newer, <a href="../shizuku-setup/">set up Klipino with Shizuku</a> and wait for <strong>Recording</strong>.</p>
+<ol>
+  <li>Copy two harmless bits of text, such as “Platform 4” and “Coach B”. Open Klipino and check for both. If one is missing, <a href="../troubleshooting/">check the recorder</a> now.</li>
+  <li>Tomorrow, type “Platform” into <strong>Search saved text</strong>. Tap the result to copy it again and paste it where you need it.</li>
+  <li>For something you use frequently, hold the text in Klipino and tap <strong>Pin</strong>. To group several items for the same journey, <a href="../pin-and-organise/">move them into a folder</a>.</li>
+</ol>
+</section>
+<section class="chapter">
+<h2 id="limits">Why a saved Klipino entry might disappear</h2>
+<figure class="side"><a class="zoom" href="../../img/f/saves-b-light.webp" data-dark="../../img/f/saves-b-dark.webp" data-size="1080 2400"><img class="shot-light" loading="lazy" decoding="async" src="../../img/f/saves-b-light-480.webp" width="1080" height="2400" alt="History limit set to 5,000 saved texts and Delete after set to Never"><img class="shot-dark" loading="lazy" decoding="async" src="../../img/f/saves-b-dark-480.webp" width="1080" height="2400" alt="History limit set to 5,000 saved texts and Delete after set to Never"></a><figcaption>Count and age have separate controls.</figcaption></figure>
+<p>Open <strong>⋮ → Settings → History &amp; backup</strong>. Check these controls before reducing a limit. A smaller limit can remove existing entries as soon as you confirm.</p>
+<ul>
+  <li><strong>Delete after</strong> sets an age limit for ordinary texts and saved pictures. <strong>Never</strong> turns off age-based cleanup.</li>
+  <li><strong>History limit</strong> controls the number of ordinary texts. New installations start at 5,000. <strong>Storage limit</strong> can still remove older entries even if you choose Unlimited for the count.</li>
+  <li><strong>Pins and folders</strong> protect texts from routine trimming. Pictures have separate limits. Text marked sensitive can go in a folder but can’t be pinned.</li>
+</ul>
+<p>Under <strong>Privacy → Sensitive text</strong>, <strong>Auto-delete sensitive text</strong> is off by default. If you turn it on, timed entries disappear when their timer runs out or the phone restarts, even inside a folder. <a href="../privacy/#sensitive-text">Check the privacy rules</a> before changing it. Increasing a limit won’t bring back an item already deleted.</p>
+</section>
+  </div>
+</div>
+</article>
+<section class="further" id="related">
+  <h2>Related guides</h2>
+  <ul class="entries">
+      <li><a href="../recover-clipboard-history/"><span>How to recover deleted clipboard history on Android</span></a></li>
+      <li><a href="../pin-and-organise/"><span>How to pin clipboard items on Android</span></a></li>
+      <li><a href="../android-restrictions/"><span>Why Android restricts clipboard access</span></a></li>
+  </ul>
+</section>
+</main>
+<footer class="wrap reading guide-footer">
+  <a class="button" href="https://github.com/saroo98/klipino/releases/latest">Download Klipino</a>
+  <a href="../">All guides</a>
+  <a href="../../#privacy">Privacy</a>
+  <a href="https://github.com/saroo98/klipino">Source</a>
+  <a href="#top">Back to top ↑</a>
+</footer>
+</body>
+</html>

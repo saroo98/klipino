@@ -114,7 +114,7 @@
   </nav>
   <h1>How Klipino protects your data</h1>
   <p>Klipino encrypts clipboard history on your phone and has no internet permission. By default, that history includes sensitive text, which you can see and search. You can hide it, exclude it from search or skip it entirely. To keep a password out of history, pause recording before you copy it.</p>
-  <p class="byline"><span>Klipino 2.0.1</span> <time datetime="2026-12-23">23 December 2026</time></p>
+  <p class="byline"><a rel="author" href="https://github.com/saroo98">Saro Xizirnijad</a> <span>Klipino 2.0.1</span> <time datetime="2026-12-23">Reviewed 23 December 2026</time></p>
 </header>
 <div class="spread">
   <nav class="on-page" aria-label="On this page">
@@ -123,6 +123,7 @@
       <a href="#pause">Keep one copy out of history</a>
       <a href="#exclude-apps">Exclude a password manager</a>
       <a href="#sensitive-text">Hide sensitive text, set a timer or skip it</a>
+      <a href="#encryption">What changes when you copy, save or export?</a>
       <a href="#app-lock">Lock history when you hand over your phone</a>
     <a href="#related">Related guides</a>
     </details>
@@ -133,7 +134,7 @@
 <figure class="side square"><a class="zoom square" href="../../img/e/notif-light.webp" data-dark="../../img/e/notif-dark.webp" data-size="1020 340"><img class="shot-light" loading="lazy" decoding="async" src="../../img/e/notif-light.webp" width="1020" height="340" alt="Recorder notification with Pause, Quick copy and Stop recorder"><img class="shot-dark" loading="lazy" decoding="async" src="../../img/e/notif-dark.webp" width="1020" height="340" alt="Recorder notification with Pause, Quick copy and Stop recorder"></a><figcaption>Pause from the notification before you copy.</figcaption></figure>
 <ol>
   <li>Open Klipino, tap <strong>⋮</strong> and choose <strong>Pause recording</strong>. Check for <strong>Recording paused</strong>.</li>
-  <li>Switch apps, copy what you need and paste it. If you want to replace the password on Android’s clipboard, copy a harmless word while Klipino is still paused.</li>
+  <li>Switch apps, copy what you need and paste it. To <a href="../clear-clipboard-android/">replace the password on Android’s clipboard</a>, copy a harmless word while Klipino is still paused.</li>
   <li>Return to <strong>⋮</strong> and tap <strong>Resume recording</strong>. Klipino skips the copies you made during the pause.</li>
 </ol>
 <p>Pausing leaves the recorder connected. To shut it down, choose <strong>Stop recorder</strong> in Settings and confirm. Tap <strong>Start recorder</strong> when you want it back.</p>
@@ -149,15 +150,29 @@
 <p>A lock beside an entry marks sensitive text. The widget and notifications never show it. Klipino skips pictures marked sensitive. Under <strong>Privacy → Sensitive text</strong>, choose what to do with marked text.</p>
 <ul>
   <li><strong>Hide sensitive text</strong> hides it in history and Quick copy. Tap <strong>View</strong> to read it. Tapping the row still copies it. Turn on <strong>Exclude sensitive text from search</strong> separately to keep it out of results.</li>
-  <li><strong>Auto-delete sensitive text</strong> is off by default. It starts at five minutes and applies to existing entries too, even in folders. Restarting the phone expires timed entries. A longer duration under <strong>Delete sensitive text after</strong> won’t extend a timer already running.</li>
+  <li><strong>Auto-delete sensitive text</strong> is off by default. It starts at five minutes and applies to existing entries too, even in folders. <a href="../benchmarks/#history-tests">Restarting the phone expires timed entries</a>. A longer duration under <strong>Delete sensitive text after</strong> won’t extend a timer already running.</li>
   <li><strong>Skip passwords and other sensitive text</strong> stops Klipino saving marked text. Confirming <strong>Skip and delete</strong> also removes all marked text from history, including entries in folders. There’s no Undo.</li>
 </ul>
 <p>Deleting a saved entry leaves Android’s clipboard, other apps’ copies and <a href="../backup-and-restore/">older backups</a> alone.</p>
 </section>
 <section class="chapter">
+<h2 id="encryption">What changes when you copy, save or export?</h2>
+<p>A single password can exist in several places. What protects it depends on which copy you’re looking at.</p>
+<table>
+<thead><tr><th scope="col">Location</th><th scope="col">What protects the copy</th></tr></thead>
+<tbody>
+<tr><th scope="row">Android clipboard</th><td>The <a href="../android-clipboard-kotlin/">sensitive flag</a> hides the value in the Android 13+ copy preview. Apps allowed to paste still receive the value. Your keyboard may keep its own copy.</td></tr>
+<tr><th scope="row">Klipino history</th><td>Klipino encrypts saved text and pictures with AES-256-GCM. A key in <a href="https://developer.android.com/privacy-and-security/keystore">Android Keystore</a> protects the history key. <a href="#app-lock">App lock</a> controls who can open the history on an unlocked phone.</td></tr>
+<tr><th scope="row">Encrypted backup</th><td>A <strong>.chbackup</strong> file uses a separate key derived from your backup password. New full backups include marked text unless you turn it off. Anyone with the file and password can restore it.</td></tr>
+<tr><th scope="row">TXT, CSV or JSON</th><td>These exports are readable files. Marked text starts excluded each time. If you include it, anyone who can open the file can read it.</td></tr>
+</tbody></table>
+<p>For example, turning on <strong>Hide sensitive text</strong> changes how Klipino displays the entry. It won’t remove that text from a file you made yesterday. Review <a href="../backup-and-restore/#create-backup">what a backup contains</a> before sharing a file or lending a phone.</p>
+<p>Check the 2.0.1 implementation in <a href="https://github.com/saroo98/klipino/blob/v2.0.1/app/src/main/java/app/klipino/client/HistoryKeys.kt">history key storage</a>, <a href="https://github.com/saroo98/klipino/blob/v2.0.1/app/src/main/java/app/klipino/client/ImageStore.kt">picture storage</a> and the <a href="https://github.com/saroo98/klipino/blob/v2.0.1/app/src/main/java/app/klipino/core/BackupCodec.kt">backup format</a>. The <a href="https://github.com/saroo98/klipino/blob/v2.0.1/SECURITY.md">security notes</a> explain how the recorder handles unlocked data.</p>
+</section>
+<section class="chapter">
 <h2 id="app-lock">Lock history when you hand over your phone</h2>
 <figure class="side square"><a class="zoom square" href="../../img/e/lock-light.webp" data-dark="../../img/e/lock-dark.webp" data-size="1080 620"><img class="shot-light" loading="lazy" decoding="async" src="../../img/e/lock-light.webp" width="1080" height="620" alt="App lock and Hide history in Recents controls"><img class="shot-dark" loading="lazy" decoding="async" src="../../img/e/lock-dark.webp" width="1080" height="620" alt="App lock and Hide history in Recents controls"></a><figcaption>App lock asks you to unlock before opening history.</figcaption></figure>
-<p>Klipino encrypts saved text and pictures with AES-256-GCM and protects the key with Android Keystore. Anyone who can open Klipino on your unlocked phone can still read your history unless you turn on App lock.</p>
+<p>Anyone who can open Klipino on your unlocked phone can still read your history unless you turn on App lock.</p>
 <ol>
   <li>Set a screen lock on your phone. Under <strong>Privacy → Screen &amp; access</strong>, turn on <strong>App lock</strong> and unlock when Android asks.</li>
   <li>Tap <strong>Lock again → When I leave the app</strong>, then <strong>Done</strong>. Open another app and return to check for the unlock prompt. Recording continues while history is locked.</li>

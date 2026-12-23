@@ -17,6 +17,12 @@ python website/tools/set-site-url.py https://example.org/
 
 Without an address it writes the default, `https://saroo98.github.io/klipino/`.
 
+Keep the review date and app version tied to the evidence in each guide. When the Android version or app behaviour changes, check the affected examples and sources. Keep phone results separate from emulator and unit tests.
+
+The Pages workflow adds a Markdown download to each guide. HTML is the source. To preview the downloads, run `python tools/ci/guide-markdown.py path/to/a/copy/of/website` from the repository root. The script edits that copy in place.
+
+After publishing, check the sitemap in Google Search Console and Bing Webmaster Tools. Check which searches reach individual guides without the app name. Bing’s citation report measures references separately from clicks.
+
 When the page changes, also update:
 
 - `<lastmod>` in `sitemap.xml`;

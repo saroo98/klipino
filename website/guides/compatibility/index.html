@@ -114,7 +114,7 @@
   </nav>
   <h1>Which phones and Android versions support Klipino?</h1>
   <p>Klipino runs on Android 11 or newer in the phone’s main profile. To save new copies in the background, you need Shizuku-Next, Shizuku or a compatible helper running in Shell mode. You can keep your keyboard and leave your phone unrooted.</p>
-  <p class="byline"><span>Klipino 2.0.1</span> <time datetime="2026-12-23">23 December 2026</time></p>
+  <p class="byline"><a rel="author" href="https://github.com/saroo98">Saro Xizirnijad</a> <span>Klipino 2.0.1</span> <time datetime="2026-12-23">Reviewed 23 December 2026</time></p>
 </header>
 <div class="spread">
   <nav class="on-page" aria-label="On this page">
@@ -132,7 +132,7 @@
 <section class="chapter">
 <h2 id="check-android">Check your Android version and profile</h2>
 <ol>
-  <li>Open Settings → About phone and find <a href="https://support.google.com/android/answer/7680439?hl=en">Android version</a>. On a Galaxy, look in <strong>Software information</strong>. If your phone lists HyperOS or MIUI, look for the separate Android version number.</li>
+  <li>Open Settings → About phone and find <a href="https://support.google.com/android/answer/7680439?hl=en">Android version</a>. On a Galaxy, look in <strong>Software information</strong>. If your phone lists HyperOS or MIUI, look for the separate Android version number. Check <a href="../android-restrictions/#android-versions">the clipboard rules for your version</a>.</li>
   <li>Use the main phone profile for both Klipino and the helper. Klipino doesn’t support recording in a work profile or a secondary user account.</li>
   <li>Check whether your phone allows <a href="../shizuku-setup/#wireless-debugging">wireless debugging</a>. If your organisation blocks debugging, leave that policy in place. You may still be able to <a href="../gboard-comparison/#pin-in-gboard">pin replies in Gboard</a>.</li>
 </ol>
@@ -140,13 +140,16 @@
 <section class="chapter">
 <h2 id="tested-phones">Which phones have recorded a test copy?</h2>
 <p>For the <a href="https://github.com/saroo98/klipino/blob/v2.0.1/docs/release-2.0.1/RELEASE.md#release-record">Klipino 2.0.1 release checks</a>, we updated three phones from 1.5.0 to 2.0.0 and then to 2.0.1 using the signed APKs.</p>
-<ul>
-  <li>Redmi Note 8 with Android 11</li>
-  <li>Redmi 13C with Android 15</li>
-  <li>Samsung Galaxy A15 with Android 17</li>
-</ul>
-<p>On each phone, we copied text in another app and found it in Klipino’s search results. The saved, pinned and filed counts matched before and after the update. Each phone kept its history limits, permissions and Quick Settings tile position.</p>
-<p>We also checked the renamed tile on an Android 14 emulator and a deliberately stopped recorder on Android 17. <a href="https://github.com/saroo98/klipino/blob/v2.0.1/docs/release-2.0.0/RELEASE.md#release-record">The 21 emulator runs across Android 11 to 17</a> covered version 2.0.0. The <a href="https://github.com/saroo98/klipino/blob/v2.0.1/DEVICE_TESTS.md">Pixel 8 Pro checks</a> used earlier versions.</p>
+<table>
+<thead><tr><th scope="col">Phone</th><th scope="col">Android</th><th scope="col">New copy found</th></tr></thead>
+<tbody>
+<tr><th scope="row">Redmi Note 8</th><td>11</td><td>Yes</td></tr>
+<tr><th scope="row">Redmi 13C</th><td>15</td><td>Yes</td></tr>
+<tr><th scope="row">Galaxy A15</th><td>17</td><td>Yes</td></tr>
+</tbody></table>
+<p>Each test started in another app. We searched Klipino for the new text and compared the totals for saved, pinned and filed entries. The counts matched on all three phones. Each phone also kept its history limits, permissions and Quick Settings tile position. These checks don’t establish overnight recording or the behaviour of every model from the same manufacturer.</p>
+<h3>What the emulators covered</h3>
+<p>We also checked the renamed tile on an Android 14 emulator and a deliberately stopped recorder on Android 17. <a href="https://github.com/saroo98/klipino/blob/v2.0.1/docs/release-2.0.0/RELEASE.md#release-record">The 21 emulator runs across Android 11 to 17</a> covered version 2.0.0. We have no 2.0.1 phone results here for Android 12, 13, 14 or 16. The <a href="https://github.com/saroo98/klipino/blob/v2.0.1/DEVICE_TESTS.md">Pixel 8 Pro checks</a> used earlier versions.</p>
 </section>
 <section class="chapter">
 <h2 id="helper">Choose a compatible helper</h2>

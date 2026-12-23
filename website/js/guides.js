@@ -9,7 +9,7 @@
     const shelves = document.querySelectorAll('.shelf');
     const count = document.getElementById('count');
     function filter() {
-      const terms = input.value.toLowerCase().split(/[\s-]+/).filter(word => word && !['a', 'the', 'on', 'to', 'how', 'do', 'i', 'my', 'in'].includes(word));
+      const terms = input.value.toLowerCase().split(/[\s?-]+/).filter(word => word && !['a', 'the', 'on', 'to', 'how', 'do', 'i', 'my', 'in'].includes(word));
       let hits = 0;
       for (const item of entries) {
         const text = (item.dataset.topics + ' ' + item.textContent).toLowerCase();

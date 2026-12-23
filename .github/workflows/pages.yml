@@ -1,4 +1,4 @@
-# Publish website/ to GitHub Pages as it is: no build step, no secrets.
+# Publish the static website with optional guide downloads.
 #
 # Needs Settings > Pages > Source: GitHub Actions. Pages from Actions never runs Jekyll, so the
 # hidden website/.nojekyll is not needed (the upload leaves hidden files out).
@@ -7,7 +7,7 @@ name: Website
 on:
   push:
     branches: [main]
-    paths: ['website/**', '.github/workflows/pages.yml']
+    paths: ['website/**', 'tools/ci/guide-markdown.py', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 permissions:
@@ -39,6 +39,10 @@ jobs:
 
       - name: Configure Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - name: Add Markdown downloads for the guides
+        continue-on-error: true
+        run: python3 tools/ci/guide-markdown.py website
 
       - name: Prepare site verification for IndexNow
         if: github.repository == 'saroo98/klipino' && github.ref == 'refs/heads/main'
