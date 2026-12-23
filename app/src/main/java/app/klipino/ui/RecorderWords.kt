@@ -65,5 +65,6 @@ fun recorderStateOf(status:Bundle,offline:Boolean):RecorderState {
 }
 /** The state as the person is told about it: [state] with what the status knows about a stop of their own and about the cause of a fault. */
 fun situationOf(status:Bundle,state:RecorderState):Situation=situation(state,status.getBoolean("explicitStop"),
-    issueKind(status.getString("connectionIssue").orEmpty().ifEmpty { status.getString("issue").orEmpty() }),status.getBoolean("waitingForOwner"),status.getBoolean("serviceIsSui"))
+    issueKind(status.getString("connectionIssue").orEmpty().ifEmpty { status.getString("issue").orEmpty() }),status.getBoolean("waitingForOwner"),
+    status.getBoolean("serviceIsSui"),status.getBoolean("firstSetup"))
 fun situationOf(status:Bundle,offline:Boolean):Situation=situationOf(status,recorderStateOf(status,offline))

@@ -167,18 +167,19 @@ fun noticeButtons(state: Situation): List<NoticeButton> = buildList {
 /**
  * Names the state. Access that was taken away in the service app comes first: that app force-stops Klipino to
  * apply it, which looks like the person's own stop, and "Start recorder" would only lead to the real cause.
- * After that the person's own stop wins over everything that is merely not running.
+ * A force stop before the first connection must not hide how to install or start the service.
  */
 fun situation(
     state: RecorderState,
     stoppedByUser: Boolean = false,
     issue: IssueKind = IssueKind.NONE,
     waitingForTap: Boolean = false,
-    serviceIsSui: Boolean = false
+    serviceIsSui: Boolean = false,
+    firstSetup: Boolean = false
 ): Situation = when {
     state == RecorderState.PERMISSION -> if (serviceIsSui) Situation.ACCESS_NEEDED_SUI else Situation.ACCESS_NEEDED
     state == RecorderState.DENIED -> if (serviceIsSui) Situation.SHELL_NEEDED_SUI else Situation.ACCESS_OFF
-    stoppedByUser -> Situation.STOPPED_BY_YOU
+    stoppedByUser && !(firstSetup && (state == RecorderState.MISSING || state == RecorderState.STOPPED)) -> Situation.STOPPED_BY_YOU
     // The service app did not start the recorder: say so while the quiet retries go on.
     issue == IssueKind.HELPER_NOT_STARTED && (state == RecorderState.CONNECTING || state == RecorderState.ATTENTION) -> Situation.RECORDER_NOT_STARTED
     else -> when (state) {

@@ -441,7 +441,7 @@ class DaemonClient(private val context: Context) {
         }
         if(!ready || pendingStop || !mayConnect(options,boot,false,activatedThisSession)) {
             // Also met after the service app took access away (that looks like a stop of their own), so no button is named.
-            if(options.explicitlyStopped)message="Recorder stopped by you."
+            if(options.explicitlyStopped && options.setupCompleted)message="Recorder stopped by you."
             changed();return
         }
         // Opening the app is the step a refused background start asks for, also while the recorder is still connected.
@@ -566,6 +566,7 @@ class DaemonClient(private val context: Context) {
         // Until the saved choices are read nothing can be said yet about a stop or a start.
         putString("connectionStage",(if(ready)connectionStage() else ConnectionStage.CONNECTING).name)
         putBoolean("serviceIsSui",serviceIsSui());putBoolean("explicitStop",options.explicitlyStopped)
+        putBoolean("firstSetup",!options.setupCompleted)
     }
     /** The recorder's state as every surface names it. [status] is the last status the caller read, when it has one. Main thread only. */
     fun situation(status:Bundle?=null):Situation=

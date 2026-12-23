@@ -49,6 +49,12 @@ class RecorderWordsTest {
         assertEquals(Situation.ACCESS_OFF,situation(RecorderState.DENIED,stoppedByUser=true))
         assertEquals(Situation.SHELL_NEEDED_SUI,situation(RecorderState.DENIED,stoppedByUser=true,serviceIsSui=true))
     }
+    @Test fun forceStopDuringSetupKeepsTheNextServiceStepVisible() {
+        fun afterStop(state:RecorderState)=situation(state,stoppedByUser=true,firstSetup=true)
+        assertEquals(Situation.SERVICE_MISSING,afterStop(RecorderState.MISSING))
+        assertEquals(Situation.SERVICE_STOPPED,afterStop(RecorderState.STOPPED))
+        assertEquals(Situation.STOPPED_BY_YOU,afterStop(RecorderState.ATTENTION))
+    }
     @Test fun thePersonsOwnStopIsNamedAsTheirs() {
         listOf(RecorderState.STOPPED,RecorderState.MISSING,RecorderState.ATTENTION,RecorderState.CONNECTING,RecorderState.UNSUPPORTED)
             .forEach { assertEquals(Situation.STOPPED_BY_YOU,situation(it,stoppedByUser=true)) }
