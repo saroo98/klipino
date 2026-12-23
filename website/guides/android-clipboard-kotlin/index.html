@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to mark Android clipboard text as sensitive in Kotlin | Klipino</title>
+<meta name="description" content="Set the sensitive flag before copying, then check the Android preview and the pasted value.">
+<link rel="canonical" href="https://saroo98.github.io/klipino/guides/android-clipboard-kotlin/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="author" content="Saro Xizirnijad">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#151B17">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Klipino">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://saroo98.github.io/klipino/guides/android-clipboard-kotlin/">
+<meta property="og:title" content="How to mark Android clipboard text as sensitive in Kotlin | Klipino">
+<meta property="og:description" content="Set the sensitive flag before copying, then check the Android preview and the pasted value.">
+<meta property="og:image" content="https://saroo98.github.io/klipino/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "name": "How to mark Android clipboard text as sensitive in Kotlin",
+      "url": "https://saroo98.github.io/klipino/guides/android-clipboard-kotlin/",
+      "description": "Set the sensitive flag before copying, then check the Android preview and the pasted value.",
+      "inLanguage": "en-GB",
+      "image": "https://saroo98.github.io/klipino/img/history-light.webp",
+      "dateModified": "2026-12-23",
+      "author": {
+        "@type": "Person",
+        "name": "Saro Xizirnijad",
+        "url": "https://github.com/saroo98"
+      },
+      "headline": "How to mark Android clipboard text as sensitive in Kotlin",
+      "datePublished": "2026-12-23",
+      "mainEntityOfPage": "https://saroo98.github.io/klipino/guides/android-clipboard-kotlin/",
+      "articleSection": "Tests and code"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Klipino",
+          "item": "https://saroo98.github.io/klipino/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://saroo98.github.io/klipino/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How to mark Android clipboard text as sensitive in Kotlin",
+          "item": "https://saroo98.github.io/klipino/guides/android-clipboard-kotlin/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script>
+  document.documentElement.classList.add('js');
+  try { if (localStorage.getItem('klipino-site-theme') === 'light') { var d = document.documentElement, m = document.querySelector('meta[name="theme-color"]'), c = document.querySelector('meta[name="color-scheme"]'); d.setAttribute('data-theme', 'light'); if (m) m.setAttribute('content', '#F7F8F4'); if (c) c.setAttribute('content', 'light'); } } catch (e) {}
+</script>
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/site.css">
+<link rel="stylesheet" href="../../css/guides.css">
+<script defer src="../../js/site.js"></script>
+<script defer src="../../js/guides.js"></script>
+<script defer src="../../js/zoom.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../../" aria-label="Klipino home">
+      <svg class="logo-stack" width="30" height="30" viewBox="18 18 72 72" aria-hidden="true">
+        <circle cx="54" cy="54" r="36" fill="#365F4B"/>
+        <g fill="#F7F8F4">
+          <path d="M34.5 42A7.5 7.5 0 0 1 42 34.5H51A7.5 7.5 0 0 1 57.873 39H49.5A10.5 10.5 0 0 0 39 49.5V57.873A7.5 7.5 0 0 1 34.5 51Z"/>
+          <path d="M42 49.5A7.5 7.5 0 0 1 49.5 42H58.5A7.5 7.5 0 0 1 65.373 46.5H57A10.5 10.5 0 0 0 46.5 57V65.373A7.5 7.5 0 0 1 42 58.5Z"/>
+          <path d="M49.5 57A7.5 7.5 0 0 1 57 49.5H66A7.5 7.5 0 0 1 73.5 57V66A7.5 7.5 0 0 1 66 73.5H57A7.5 7.5 0 0 1 49.5 66Z"/>
+        </g>
+      </svg>
+      Klipino
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a class="guides-link" href="../">Guides</a>
+      <a href="../../#features">Features</a>
+      <a href="../../#privacy">Privacy</a>
+      <a href="https://github.com/saroo98/klipino/releases/latest">Get Klipino</a>
+    </nav>
+    <button class="theme" id="theme" type="button" aria-label="Theme: Dark. Switch to light">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor"/></svg>
+      <span class="theme-label">Dark</span>
+    </button>
+  </div>
+</header>
+<main id="main" class="wrap reading">
+<article>
+<header class="guide-intro">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../../">Klipino</a><span aria-hidden="true">/</span><a href="../">Guides</a><span aria-hidden="true">/</span>Tests and code
+  </nav>
+  <h1>How to mark Android clipboard text as sensitive in Kotlin</h1>
+  <p>Set <code>ClipDescription.EXTRA_IS_SENSITIVE</code> to <code>true</code> before calling <code>setPrimaryClip()</code>. Android 13 and newer hide the value in the system copy preview. The user can still paste the original text, and a clipboard manager can still save it.</p>
+  <p class="byline"><span>Klipino 2.0.1</span> <time datetime="2026-12-23">23 December 2026</time></p>
+</header>
+<div class="spread">
+  <nav class="on-page" aria-label="On this page">
+    <details>
+      <summary>On this page</summary>
+      <a href="#copy-sensitive-text">Mark a new text clip as sensitive</a>
+      <a href="#copy-button">Connect a Copy button</a>
+      <a href="#check-the-flag">Test with a harmless value</a>
+    <a href="#related">Related guides</a>
+    </details>
+  </nav>
+  <div class="chapters">
+<section class="chapter">
+<h2 id="copy-sensitive-text">Mark a new text clip as sensitive</h2>
+<p>Add this extension to a Kotlin file in the same package as your Activity. Set <code>compileSdk</code> to 33 or higher. You can keep <code>minSdk</code> at 30 (Android 11). Copying text from your own app doesn’t require Shizuku. See the <a href="https://github.com/saroo98/klipino/blob/v2.0.1/LICENSE">project licence</a> and <a href="https://github.com/saroo98/klipino/blob/v2.0.1/NOTICE">notice</a> before reusing code.</p>
+<pre><code>import android.content.ClipData
+import android.content.ClipDescription
+import android.content.ClipboardManager
+import android.os.PersistableBundle
+
+fun ClipboardManager.copySensitiveText(value: String) {
+    val clip = ClipData.newPlainText("Private text", value)
+    val extras = PersistableBundle()
+    extras.putBoolean(ClipDescription.EXTRA_IS_SENSITIVE, true)
+    clip.description.extras = extras
+    setPrimaryClip(clip)
+}</code></pre>
+<p>The Kotlin compiler inserts the string key into the app, so you can set the flag on Android 11 and 12 too. Keep the label generic. Leave the value out of logs and confirmation messages.</p>
+</section>
+<section class="chapter">
+<h2 id="copy-button">Connect a Copy button</h2>
+<p>In your Activity’s <code>onCreate()</code>, add these lines after you initialise <code>copyButton</code>. Import <code>android.content.ClipboardManager</code> if the Activity is in another file.</p>
+<pre><code>val clipboard = getSystemService(ClipboardManager::class.java)
+copyButton.isEnabled = clipboard != null
+if (clipboard != null) {
+    copyButton.setOnClickListener {
+        clipboard.copySensitiveText("test-ticket-42")
+    }
+}</code></pre>
+<p>After testing, replace the sample string with the value to copy. Read it when the user taps <strong>Copy</strong>. On Android 11 and 12, show a short confirmation such as “Copied”. On newer versions, <a href="https://developer.android.com/develop/ui/views/touch-and-input/copy-paste">Android supplies the confirmation</a>.</p>
+</section>
+<section class="chapter">
+<h2 id="check-the-flag">Test with a harmless value</h2>
+<figure class="side"><a class="zoom" href="../../img/history-light.webp" data-dark="../../img/history-dark.webp" data-size="1080 2400"><img class="shot-light" loading="lazy" decoding="async" src="../../img/history-light-540.webp" width="1080" height="2400" alt="History with a small lock beside the example sign-in code"><img class="shot-dark" loading="lazy" decoding="async" src="../../img/history-dark-540.webp" width="1080" height="2400" alt="History with a small lock beside the example sign-in code"></a><figcaption>A lock marks the sensitive entry in history.</figcaption></figure>
+<ol>
+  <li>Tap <strong>Copy</strong>. On Android 13 or newer, check that the system preview hides “test-ticket-42”. Android 11 and 12 lack that standard preview.</li>
+  <li>Paste into an empty note. You should see “test-ticket-42” in full.</li>
+  <li>If Klipino was recording with its default settings, look for a lock beside the test entry. If you already skip sensitive text, the new entry should be absent.</li>
+</ol>
+<p>Android describes the <a href="https://developer.android.com/reference/android/content/ClipDescription#EXTRA_IS_SENSITIVE">sensitive flag</a> as a display hint. It doesn’t encrypt the text or set an expiry time. If a value must stay inside your app, keep it off the clipboard. For saved copies, review <a href="../privacy/#sensitive-text">Klipino’s sensitive text settings</a>.</p>
+</section>
+  </div>
+</div>
+</article>
+<section class="further" id="related">
+  <h2>Related guides</h2>
+  <ul class="entries">
+      <li><a href="../android-restrictions/"><span>Why Android restricts clipboard access</span></a></li>
+      <li><a href="../privacy/"><span>How Klipino protects your data</span></a></li>
+      <li><a href="../benchmarks/"><span>Klipino battery usage and performance tests</span></a></li>
+  </ul>
+</section>
+</main>
+<footer class="wrap reading guide-footer">
+  <a class="button" href="https://github.com/saroo98/klipino/releases/latest">Download Klipino</a>
+  <a href="../">All guides</a>
+  <a href="../../#privacy">Privacy</a>
+  <a href="https://github.com/saroo98/klipino">Source</a>
+  <a href="#top">Back to top ↑</a>
+</footer>
+</body>
+</html>

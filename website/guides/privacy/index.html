@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Klipino protects your data</title>
+<meta name="description" content="Pause recording, exclude apps and choose which sensitive copies you can see and search.">
+<link rel="canonical" href="https://saroo98.github.io/klipino/guides/privacy/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="author" content="Saro Xizirnijad">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#151B17">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Klipino">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://saroo98.github.io/klipino/guides/privacy/">
+<meta property="og:title" content="How Klipino protects your data">
+<meta property="og:description" content="Pause recording, exclude apps and choose which sensitive copies you can see and search.">
+<meta property="og:image" content="https://saroo98.github.io/klipino/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "name": "How Klipino protects your data",
+      "url": "https://saroo98.github.io/klipino/guides/privacy/",
+      "description": "Pause recording, exclude apps and choose which sensitive copies you can see and search.",
+      "inLanguage": "en-GB",
+      "image": "https://saroo98.github.io/klipino/img/e/notif-light.webp",
+      "dateModified": "2026-12-23",
+      "author": {
+        "@type": "Person",
+        "name": "Saro Xizirnijad",
+        "url": "https://github.com/saroo98"
+      },
+      "headline": "How Klipino protects your data",
+      "datePublished": "2026-12-23",
+      "mainEntityOfPage": "https://saroo98.github.io/klipino/guides/privacy/",
+      "articleSection": "Privacy and backups"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Klipino",
+          "item": "https://saroo98.github.io/klipino/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://saroo98.github.io/klipino/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How Klipino protects your data",
+          "item": "https://saroo98.github.io/klipino/guides/privacy/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script>
+  document.documentElement.classList.add('js');
+  try { if (localStorage.getItem('klipino-site-theme') === 'light') { var d = document.documentElement, m = document.querySelector('meta[name="theme-color"]'), c = document.querySelector('meta[name="color-scheme"]'); d.setAttribute('data-theme', 'light'); if (m) m.setAttribute('content', '#F7F8F4'); if (c) c.setAttribute('content', 'light'); } } catch (e) {}
+</script>
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/site.css">
+<link rel="stylesheet" href="../../css/guides.css">
+<script defer src="../../js/site.js"></script>
+<script defer src="../../js/guides.js"></script>
+<script defer src="../../js/zoom.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../../" aria-label="Klipino home">
+      <svg class="logo-stack" width="30" height="30" viewBox="18 18 72 72" aria-hidden="true">
+        <circle cx="54" cy="54" r="36" fill="#365F4B"/>
+        <g fill="#F7F8F4">
+          <path d="M34.5 42A7.5 7.5 0 0 1 42 34.5H51A7.5 7.5 0 0 1 57.873 39H49.5A10.5 10.5 0 0 0 39 49.5V57.873A7.5 7.5 0 0 1 34.5 51Z"/>
+          <path d="M42 49.5A7.5 7.5 0 0 1 49.5 42H58.5A7.5 7.5 0 0 1 65.373 46.5H57A10.5 10.5 0 0 0 46.5 57V65.373A7.5 7.5 0 0 1 42 58.5Z"/>
+          <path d="M49.5 57A7.5 7.5 0 0 1 57 49.5H66A7.5 7.5 0 0 1 73.5 57V66A7.5 7.5 0 0 1 66 73.5H57A7.5 7.5 0 0 1 49.5 66Z"/>
+        </g>
+      </svg>
+      Klipino
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a class="guides-link" href="../">Guides</a>
+      <a href="../../#features">Features</a>
+      <a href="../../#privacy">Privacy</a>
+      <a href="https://github.com/saroo98/klipino/releases/latest">Get Klipino</a>
+    </nav>
+    <button class="theme" id="theme" type="button" aria-label="Theme: Dark. Switch to light">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor"/></svg>
+      <span class="theme-label">Dark</span>
+    </button>
+  </div>
+</header>
+<main id="main" class="wrap reading">
+<article>
+<header class="guide-intro">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../../">Klipino</a><span aria-hidden="true">/</span><a href="../">Guides</a><span aria-hidden="true">/</span>Privacy and backups
+  </nav>
+  <h1>How Klipino protects your data</h1>
+  <p>Klipino encrypts clipboard history on your phone and has no internet permission. By default, that history includes sensitive text, which you can see and search. You can hide it, exclude it from search or skip it entirely. To keep a password out of history, pause recording before you copy it.</p>
+  <p class="byline"><span>Klipino 2.0.1</span> <time datetime="2026-12-23">23 December 2026</time></p>
+</header>
+<div class="spread">
+  <nav class="on-page" aria-label="On this page">
+    <details>
+      <summary>On this page</summary>
+      <a href="#pause">Keep one copy out of history</a>
+      <a href="#exclude-apps">Exclude a password manager</a>
+      <a href="#sensitive-text">Hide sensitive text, set a timer or skip it</a>
+      <a href="#app-lock">Lock history when you hand over your phone</a>
+    <a href="#related">Related guides</a>
+    </details>
+  </nav>
+  <div class="chapters">
+<section class="chapter">
+<h2 id="pause">Keep one copy out of history</h2>
+<figure class="side square"><a class="zoom square" href="../../img/e/notif-light.webp" data-dark="../../img/e/notif-dark.webp" data-size="1020 340"><img class="shot-light" loading="lazy" decoding="async" src="../../img/e/notif-light.webp" width="1020" height="340" alt="Recorder notification with Pause, Quick copy and Stop recorder"><img class="shot-dark" loading="lazy" decoding="async" src="../../img/e/notif-dark.webp" width="1020" height="340" alt="Recorder notification with Pause, Quick copy and Stop recorder"></a><figcaption>Pause from the notification before you copy.</figcaption></figure>
+<ol>
+  <li>Open Klipino, tap <strong>⋮</strong> and choose <strong>Pause recording</strong>. Check for <strong>Recording paused</strong>.</li>
+  <li>Switch apps, copy what you need and paste it. If you want to replace the password on Android’s clipboard, copy a harmless word while Klipino is still paused.</li>
+  <li>Return to <strong>⋮</strong> and tap <strong>Resume recording</strong>. Klipino skips the copies you made during the pause.</li>
+</ol>
+<p>Pausing leaves the recorder connected. To shut it down, choose <strong>Stop recorder</strong> in Settings and confirm. Tap <strong>Start recorder</strong> when you want it back.</p>
+</section>
+<section class="chapter">
+<h2 id="exclude-apps">Exclude a password manager</h2>
+<p>Some apps leave passwords unmarked. With the recorder connected, open <strong>⋮ → Settings</strong>, scroll to <strong>Privacy</strong> and tap <strong>Don’t record from</strong>. Tick your password manager. The change takes effect immediately for new text and pictures.</p>
+<p>While any box is ticked, Klipino also skips copies whose source Android can’t identify. On Android 11 that can mean every copy. Try copying a shopping list from another app. If it never appears, untick all apps and pause recording manually when needed.</p>
+</section>
+<section class="chapter">
+<h2 id="sensitive-text">Hide sensitive text, set a timer or skip it</h2>
+<figure class="side"><a class="zoom" href="../../img/e/skip-light.webp" data-dark="../../img/e/skip-dark.webp" data-size="1080 2400"><img class="shot-light" loading="lazy" decoding="async" src="../../img/e/skip-light.webp" width="1080" height="2400" alt="Privacy settings with the visibility preview and search switch"><img class="shot-dark" loading="lazy" decoding="async" src="../../img/e/skip-dark.webp" width="1080" height="2400" alt="Privacy settings with the visibility preview and search switch"></a><figcaption>The example shows what changes when you hide sensitive text.</figcaption></figure>
+<p>A lock beside an entry marks sensitive text. The widget and notifications never show it. Klipino skips pictures marked sensitive. Under <strong>Privacy → Sensitive text</strong>, choose what to do with marked text.</p>
+<ul>
+  <li><strong>Hide sensitive text</strong> hides it in history and Quick copy. Tap <strong>View</strong> to read it. Tapping the row still copies it. Turn on <strong>Exclude sensitive text from search</strong> separately to keep it out of results.</li>
+  <li><strong>Auto-delete sensitive text</strong> is off by default. It starts at five minutes and applies to existing entries too, even in folders. Restarting the phone expires timed entries. A longer duration under <strong>Delete sensitive text after</strong> won’t extend a timer already running.</li>
+  <li><strong>Skip passwords and other sensitive text</strong> stops Klipino saving marked text. Confirming <strong>Skip and delete</strong> also removes all marked text from history, including entries in folders. There’s no Undo.</li>
+</ul>
+<p>Deleting a saved entry leaves Android’s clipboard, other apps’ copies and <a href="../backup-and-restore/">older backups</a> alone.</p>
+</section>
+<section class="chapter">
+<h2 id="app-lock">Lock history when you hand over your phone</h2>
+<figure class="side square"><a class="zoom square" href="../../img/e/lock-light.webp" data-dark="../../img/e/lock-dark.webp" data-size="1080 620"><img class="shot-light" loading="lazy" decoding="async" src="../../img/e/lock-light.webp" width="1080" height="620" alt="App lock and Hide history in Recents controls"><img class="shot-dark" loading="lazy" decoding="async" src="../../img/e/lock-dark.webp" width="1080" height="620" alt="App lock and Hide history in Recents controls"></a><figcaption>App lock asks you to unlock before opening history.</figcaption></figure>
+<p>Klipino encrypts saved text and pictures with AES-256-GCM and protects the key with Android Keystore. Anyone who can open Klipino on your unlocked phone can still read your history unless you turn on App lock.</p>
+<ol>
+  <li>Set a screen lock on your phone. Under <strong>Privacy → Screen &amp; access</strong>, turn on <strong>App lock</strong> and unlock when Android asks.</li>
+  <li>Tap <strong>Lock again → When I leave the app</strong>, then <strong>Done</strong>. Open another app and return to check for the unlock prompt. Recording continues while history is locked.</li>
+  <li>Turn on <strong>Block screenshots</strong> to block screen captures. On Android 13 and newer, check <strong>Hide history in Recents</strong> too.</li>
+</ol>
+</section>
+  </div>
+</div>
+</article>
+<section class="further" id="related">
+  <h2>Related guides</h2>
+  <ul class="entries">
+      <li><a href="../backup-and-restore/"><span>How to move clipboard history to a new phone</span></a></li>
+      <li><a href="../android-restrictions/"><span>Why Android restricts clipboard access</span></a></li>
+      <li><a href="../troubleshooting/"><span>Why has Klipino stopped recording?</span></a></li>
+  </ul>
+</section>
+</main>
+<footer class="wrap reading guide-footer">
+  <a class="button" href="https://github.com/saroo98/klipino/releases/latest">Download Klipino</a>
+  <a href="../">All guides</a>
+  <a href="../../#privacy">Privacy</a>
+  <a href="https://github.com/saroo98/klipino">Source</a>
+  <a href="#top">Back to top ↑</a>
+</footer>
+</body>
+</html>

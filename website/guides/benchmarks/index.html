@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klipino battery usage and performance tests</title>
+<meta name="description" content="Check the recording results and phone timings for Klipino 2.0.1. Download the measurements and repeat the tests.">
+<link rel="canonical" href="https://saroo98.github.io/klipino/guides/benchmarks/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="author" content="Saro Xizirnijad">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#151B17">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Klipino">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://saroo98.github.io/klipino/guides/benchmarks/">
+<meta property="og:title" content="Klipino battery usage and performance tests">
+<meta property="og:description" content="Check the recording results and phone timings for Klipino 2.0.1. Download the measurements and repeat the tests.">
+<meta property="og:image" content="https://saroo98.github.io/klipino/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "name": "Klipino battery usage and performance tests",
+      "url": "https://saroo98.github.io/klipino/guides/benchmarks/",
+      "description": "Check the recording results and phone timings for Klipino 2.0.1. Download the measurements and repeat the tests.",
+      "inLanguage": "en-GB",
+      "image": "https://saroo98.github.io/klipino/img/guides/benchmark-90.png",
+      "dateModified": "2026-12-23",
+      "author": {
+        "@type": "Person",
+        "name": "Saro Xizirnijad",
+        "url": "https://github.com/saroo98"
+      },
+      "headline": "Klipino battery usage and performance tests",
+      "datePublished": "2026-12-23",
+      "mainEntityOfPage": "https://saroo98.github.io/klipino/guides/benchmarks/",
+      "articleSection": "Tests and code",
+      "about": {
+        "@id": "https://saroo98.github.io/klipino/guides/benchmarks/#measurements"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Klipino",
+          "item": "https://saroo98.github.io/klipino/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://saroo98.github.io/klipino/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Klipino battery usage and performance tests",
+          "item": "https://saroo98.github.io/klipino/guides/benchmarks/"
+        }
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://saroo98.github.io/klipino/guides/benchmarks/#measurements",
+      "name": "Klipino 2.0.1 Android clipboard recording and hot reopen measurements",
+      "url": "https://saroo98.github.io/klipino/guides/benchmarks/",
+      "version": "2.0.1",
+      "datePublished": "2026-12-23",
+      "creator": {
+        "@type": "Person",
+        "name": "Saro Xizirnijad",
+        "url": "https://github.com/saroo98"
+      },
+      "description": "72 Android hot reopens on three phones, an app account power estimate on one unplugged phone and 90 synthetic clipboard writes on one Android 14 emulator. Includes trial data, source and verification instructions.",
+      "license": "https://github.com/saroo98/klipino/blob/v2.0.1/LICENSE",
+      "measurementTechnique": "Android am start -W, BatteryStats, process CPU counters, and comparison of clipboard inputs with exported history.",
+      "variableMeasured": [
+        "Android TotalTime (ms)",
+        "App account charge estimate (mAh)",
+        "Text copies saved in order",
+        "Recorder CPU time (ms)"
+      ],
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "name": "Phone timings and battery estimates",
+          "encodingFormat": "application/zip",
+          "contentUrl": "https://saroo98.github.io/klipino/guides/benchmarks/klipino-2.0.1-phones.zip"
+        },
+        {
+          "@type": "DataDownload",
+          "name": "Emulator recording test",
+          "encodingFormat": "application/zip",
+          "contentUrl": "https://saroo98.github.io/klipino/guides/benchmarks/klipino-2.0.1-recording.zip"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script>
+  document.documentElement.classList.add('js');
+  try { if (localStorage.getItem('klipino-site-theme') === 'light') { var d = document.documentElement, m = document.querySelector('meta[name="theme-color"]'), c = document.querySelector('meta[name="color-scheme"]'); d.setAttribute('data-theme', 'light'); if (m) m.setAttribute('content', '#F7F8F4'); if (c) c.setAttribute('content', 'light'); } } catch (e) {}
+</script>
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/site.css">
+<link rel="stylesheet" href="../../css/guides.css">
+<script defer src="../../js/site.js"></script>
+<script defer src="../../js/guides.js"></script>
+<script defer src="../../js/zoom.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../../" aria-label="Klipino home">
+      <svg class="logo-stack" width="30" height="30" viewBox="18 18 72 72" aria-hidden="true">
+        <circle cx="54" cy="54" r="36" fill="#365F4B"/>
+        <g fill="#F7F8F4">
+          <path d="M34.5 42A7.5 7.5 0 0 1 42 34.5H51A7.5 7.5 0 0 1 57.873 39H49.5A10.5 10.5 0 0 0 39 49.5V57.873A7.5 7.5 0 0 1 34.5 51Z"/>
+          <path d="M42 49.5A7.5 7.5 0 0 1 49.5 42H58.5A7.5 7.5 0 0 1 65.373 46.5H57A10.5 10.5 0 0 0 46.5 57V65.373A7.5 7.5 0 0 1 42 58.5Z"/>
+          <path d="M49.5 57A7.5 7.5 0 0 1 57 49.5H66A7.5 7.5 0 0 1 73.5 57V66A7.5 7.5 0 0 1 66 73.5H57A7.5 7.5 0 0 1 49.5 66Z"/>
+        </g>
+      </svg>
+      Klipino
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a class="guides-link" href="../">Guides</a>
+      <a href="../../#features">Features</a>
+      <a href="../../#privacy">Privacy</a>
+      <a href="https://github.com/saroo98/klipino/releases/latest">Get Klipino</a>
+    </nav>
+    <button class="theme" id="theme" type="button" aria-label="Theme: Dark. Switch to light">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor"/></svg>
+      <span class="theme-label">Dark</span>
+    </button>
+  </div>
+</header>
+<main id="main" class="wrap reading">
+<article>
+<header class="guide-intro">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../../">Klipino</a><span aria-hidden="true">/</span><a href="../">Guides</a><span aria-hidden="true">/</span>Tests and code
+  </nav>
+  <h1>Klipino battery usage and performance tests</h1>
+  <p>Klipino saved all 90 test copies in order on an Android 14 emulator. On three phones, median reopen times ranged from 59 to 126 ms. Only the Redmi Note 8 ran on battery. Its estimate covers the main app and leaves out the separate clipboard recorder.</p>
+  <p class="byline"><span>Klipino 2.0.1</span> <time datetime="2026-12-23">23 December 2026</time></p>
+</header>
+<div class="spread">
+  <nav class="on-page" aria-label="On this page">
+    <details>
+      <summary>On this page</summary>
+      <a href="#open">How quickly does Klipino reopen?</a>
+      <a href="#battery">How much battery did the app use?</a>
+      <a href="#recording">Did each copy reach history?</a>
+      <a href="#repeat">Repeat the tests</a>
+      <a href="#evidence">What has someone else checked?</a>
+    <a href="#related">Related guides</a>
+    </details>
+  </nav>
+  <div class="chapters">
+<section class="chapter">
+<h2 id="open">How quickly does Klipino reopen?</h2>
+<p>We opened the signed <a href="https://github.com/saroo98/klipino/releases/tag/v2.0.1">2.0.1 release</a> from the home screen 24 times per phone after two practice runs. Android classed all 72 measured starts as hot. The app was already in memory.</p>
+<table>
+<thead><tr><th scope="col">Phone (Android)</th><th scope="col">Median</th><th scope="col"><abbr title="95th percentile">P95</abbr></th><th scope="col">Range</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="galaxy-a15.json">Galaxy A15</a> (17)</th><td>59 ms</td><td>66 ms</td><td>52–71 ms</td></tr>
+<tr><th scope="row"><a href="redmi-13c.json">Redmi 13C</a> (15)</th><td>126 ms</td><td>147 ms</td><td>106–192 ms</td></tr>
+<tr><th scope="row"><a href="redmi-note-8.json">Redmi Note 8</a> (11)</th><td>82.5 ms</td><td>95 ms</td><td>74–149 ms</td></tr>
+</tbody></table>
+<p>Each phone name links to the raw timings. We used <a href="https://developer.android.com/topic/performance/issues/launch-time">Android’s launch timing</a> from <code>am start -W</code> (TotalTime). The median sits halfway between the 12th and 13th sorted readings. The 95th percentile (P95) is the 23rd. A first launch after restarting the phone can take longer.</p>
+<p>Each phone kept its own history and settings. All three ran Shizuku-Next 14.0.43-next. These times describe opening the main screen on each phone. They don’t measure how quickly a new copy reaches storage.</p>
+</section>
+<section class="chapter">
+<h2 id="battery">How much battery did the app use?</h2>
+<p>On the Redmi Note 8, Android attributed <strong>0.036 mAh</strong> to Klipino’s main app account across four one-minute blocks of repeated openings. The estimate stayed flat at Home to the nearest 0.001 mAh. The screen stayed on and we made no new copies in either condition.</p>
+<table>
+<thead><tr><th scope="col">Pair</th><th scope="col">First condition</th><th scope="col">At Home</th><th scope="col">Six reopens</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td>Home</td><td>0.000</td><td>0.011</td></tr>
+<tr><th scope="row">2</th><td>Open</td><td>0.000</td><td>0.008</td></tr>
+<tr><th scope="row">3</th><td>Open</td><td>0.000</td><td>0.009</td></tr>
+<tr><th scope="row">4</th><td>Home</td><td>0.000</td><td>0.008</td></tr>
+</tbody></table>
+<p>Each number is the change in Android’s <a href="https://developer.android.com/tools/dumpsys">BatteryStats</a> estimate in mAh. Each block ran for 60 seconds plus about a second to sample the counters. The other two phones had external power, so we left out their battery estimates.</p>
+<p><a href="https://source.android.com/docs/core/power">Android models power use</a> and can update counters late. The recorder shares Android’s shell account with other tools, so its battery use can’t be isolated here. A flat reading can hide small changes. These short runs can’t predict overnight drain or a daily percentage.</p>
+</section>
+<section class="chapter">
+<h2 id="recording">Did each copy reach history?</h2>
+<figure class="side"><a class="zoom" href="../../img/guides/benchmark-90.png" data-size="1080 2400"><img loading="lazy" decoding="async" src="../../img/guides/benchmark-90.png" width="1080" height="2400" alt="Klipino with 90 saved and the last sample at the top"></a><figcaption>The final count shows 90. The export lets you check every row.</figcaption></figure>
+<p>On one Android 14 emulator, <strong>90 of 90 distinct texts</strong> matched the complete history export, in order. We used the same signed Klipino APK with the original Shizuku 13.6.0 in shell mode. A separate foreground app wrote each sample and checked that Android returned the same text.</p>
+<p>Each batch began with a control window. The same app opened without copying anything. Then we reopened it to copy 30 unique strings about one second apart. The median gap was 1,006 ms, with a range of 1,003 to 1,012 ms. Each window lasted about 34 seconds.</p>
+<table>
+<thead><tr><th scope="col">Batch</th><th scope="col">History before and after</th><th scope="col">Recorder CPU, idle</th><th scope="col">Recorder CPU, 30 copies</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td>0 → 30</td><td>0 ms</td><td>40 ms</td></tr>
+<tr><th scope="row">2</th><td>30 → 60</td><td>0 ms</td><td>60 ms</td></tr>
+<tr><th scope="row">3</th><td>60 → 90</td><td>0 ms</td><td>40 ms</td></tr>
+</tbody></table>
+<p>The recorder’s CPU counter advances in 10 ms steps. Zero means we saw no change at that resolution. The times cover a whole batch. They don’t measure the delay between copying and saving a single item.</p>
+<p>This checks short text at a steady pace in one session. Faster bursts, pictures and recovery after a reboot need separate tests. The <a href="../compatibility/#tested-phones">physical phone checks</a> cover a different question, whether history survived an update and new copies still arrived.</p>
+</section>
+<section class="chapter">
+<h2 id="repeat">Repeat the tests</h2>
+<p id="measurements">Klipino 2.0.1 measurements from 23 December 2026. Each archive includes the project licence and notice.</p>
+<p>Both downloads contain the measurements, source and instructions. Start by checking the published files offline with Python 3.11 or newer. Extract each ZIP to a separate folder. Run its command in that folder.</p>
+<h3>Phone timings and battery estimates</h3>
+<p><a href="klipino-2.0.1-phones.zip" download>Download the phone tests</a>. The summary reads the three JSON files. It doesn’t connect to a device.</p>
+<pre><code>python summarize.py galaxy-a15.json redmi-13c.json redmi-note-8.json</code></pre>
+<p>For a fresh run, follow METHODS.md. Use a private test phone with harmless entries. History will be visible during the test. Start at Home, keep the phone awake and unplug it for battery readings. The script checks the APK hash and stops if a process restarts.</p>
+<h3>Clipboard recording</h3>
+<p><a href="klipino-2.0.1-recording.zip" download>Download the recording test</a>. Compare the writer logs with the full export and check the recorder’s CPU counters.</p>
+<pre><code>python verify.py results</code></pre>
+<p>To generate a new set, follow README.md on a disposable Android 14 emulator with clipboard sharing off. The test replaces the clipboard, resets emulator battery statistics and exports the entire test history. Keep personal data off that emulator.</p>
+</section>
+<section class="chapter">
+<h2 id="evidence">What has someone else checked?</h2>
+<p>These benchmarks are Klipino’s own measurements. Two contributors also described their tests during the F-Droid review.</p>
+<ul>
+<li><a href="https://gitlab.com/fdroid/fdroiddata/-/merge_requests/63481#note_4550778495">Redmi 14C and two emulators</a>. The tester reported recording and reusing text and pictures. The report doesn’t name the exact Klipino version.</li>
+<li><a href="https://gitlab.com/fdroid/fdroiddata/-/merge_requests/63481#note_4550413203">Android 17 emulator, version 2.0.0</a>. The tester checked pause, resume, Quick copy and backup restore, and reported a misleading status after a forced stop. The <a href="https://gitlab.com/fdroid/fdroiddata/-/merge_requests/63481#note_4559409082">project retested that case in 2.0.1</a>.</li>
+</ul>
+<p>Neither tester measured battery life. To check the build separately, see the <a href="https://gitlab.com/fdroid/fdroiddata/-/blob/51f7f91459ff57c0f7a9842448114a2650e639f7/metadata/app.klipino.yml">merged F-Droid recipe</a> and the <a href="https://gitlab.com/xizirsaro/fdroiddata/-/jobs/19257706538">APK comparison on the submitter’s fork</a>.</p>
+</section>
+  </div>
+</div>
+</article>
+<section class="further" id="related">
+  <h2>Related guides</h2>
+  <ul class="entries">
+      <li><a href="../compatibility/"><span>Which phones and Android versions support Klipino?</span></a></li>
+      <li><a href="../android-restrictions/"><span>Why Android restricts clipboard access</span></a></li>
+      <li><a href="../troubleshooting/"><span>Why has Klipino stopped recording?</span></a></li>
+  </ul>
+</section>
+</main>
+<footer class="wrap reading guide-footer">
+  <a class="button" href="https://github.com/saroo98/klipino/releases/latest">Download Klipino</a>
+  <a href="../">All guides</a>
+  <a href="../../#privacy">Privacy</a>
+  <a href="https://github.com/saroo98/klipino">Source</a>
+  <a href="#top">Back to top ↑</a>
+</footer>
+</body>
+</html>

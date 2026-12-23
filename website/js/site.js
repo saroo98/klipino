@@ -4,6 +4,42 @@
   var root = document.documentElement;
   var still = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+  /* Dark or Light; dark unless Light was chosen. The choice is kept in this browser only. The browser's bar and its own
+     controls follow the page. */
+  var button = document.getElementById('theme');
+  var label = button && button.querySelector('.theme-label');
+  var names = { light: 'Light', dark: 'Dark' };
+  var bar = document.querySelector('meta[name="theme-color"]');
+  var scheme = document.querySelector('meta[name="color-scheme"]');
+  var barColour = { light: '#F7F8F4', dark: '#151B17' };
+  function current() { return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; }
+  function apply(mode, keep) {
+    root.setAttribute('data-theme', mode);
+    if (bar) bar.setAttribute('content', barColour[mode]);
+    if (scheme) scheme.setAttribute('content', mode);
+    if (keep) { try { localStorage.setItem(KEY, mode); } catch (e) { /* not kept */ } }
+    var other = mode === 'dark' ? 'light' : 'dark';
+    if (label) label.textContent = names[mode];
+    if (button) button.setAttribute('aria-label', 'Theme: ' + names[mode] + '. Switch to ' + other);
+    document.dispatchEvent(new Event('k-site-theme'));
+  }
+  if (button) {
+    apply(current(), false);
+    button.addEventListener('click', function () {
+      function swap() { apply(current() === 'dark' ? 'light' : 'dark', true); }
+      if (still.matches || !document.startViewTransition) { swap(); return; }
+      var box = button.getBoundingClientRect();
+      var x = box.left + box.width / 2, y = box.top + box.height / 2;
+      var radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      root.style.setProperty('--theme-origin', x + 'px ' + y + 'px');
+      root.style.setProperty('--theme-radius', Math.ceil(radius) + 'px');
+      document.startViewTransition(swap);
+    });
+  }
+
+  var logo = document.getElementById('heroLogo');
+  if (!logo) return;
+
   /* Play the hero mark once, even when the demo hides and restores its title bar. */
   var mark = document.querySelector('.hero .k-brand .k-appicon');
   if (mark && !K.app.reducedMotion()) {
@@ -13,7 +49,6 @@
     mark.addEventListener('animationcancel', finishMark, { once: true });
   }
 
-  var logo = document.getElementById('heroLogo');
   var shine = document.getElementById('hero-shine');
   var sheets = logo.querySelectorAll('rect');
   var headerSheets = document.querySelectorAll('.brand path');
@@ -142,39 +177,6 @@
     var url = K.URLS[a.getAttribute('data-url')];
     if (url) a.href = url;
   });
-
-  /* Dark or Light; dark unless Light was chosen. The choice is kept in this browser only. The browser's bar and its own
-     controls follow the page. */
-  var button = document.getElementById('theme');
-  var label = button && button.querySelector('.theme-label');
-  var names = { light: 'Light', dark: 'Dark' };
-  var bar = document.querySelector('meta[name="theme-color"]');
-  var scheme = document.querySelector('meta[name="color-scheme"]');
-  var barColour = { light: '#F7F8F4', dark: '#151B17' };
-  function current() { return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; }
-  function apply(mode, keep) {
-    root.setAttribute('data-theme', mode);
-    if (bar) bar.setAttribute('content', barColour[mode]);
-    if (scheme) scheme.setAttribute('content', mode);
-    if (keep) { try { localStorage.setItem(KEY, mode); } catch (e) { /* not kept */ } }
-    var other = mode === 'dark' ? 'light' : 'dark';
-    if (label) label.textContent = names[mode];
-    if (button) button.setAttribute('aria-label', 'Theme: ' + names[mode] + '. Switch to ' + other);
-    document.dispatchEvent(new Event('k-site-theme'));
-  }
-  if (button) {
-    apply(current(), false);
-    button.addEventListener('click', function () {
-      function swap() { apply(current() === 'dark' ? 'light' : 'dark', true); }
-      if (still.matches || !document.startViewTransition) { swap(); return; }
-      var box = button.getBoundingClientRect();
-      var x = box.left + box.width / 2, y = box.top + box.height / 2;
-      var radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-      root.style.setProperty('--theme-origin', x + 'px ' + y + 'px');
-      root.style.setProperty('--theme-radius', Math.ceil(radius) + 'px');
-      document.startViewTransition(swap);
-    });
-  }
 
   /* On a narrow screen the next item peeks into view. Tab can focus that sliver without scrolling the row. */
   Array.prototype.forEach.call(document.querySelectorAll('.shots, .feats'), function (row) {

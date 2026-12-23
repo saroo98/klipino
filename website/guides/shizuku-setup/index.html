@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to set up Shizuku for Klipino</title>
+<meta name="description" content="Pair over Wi-Fi, grant access and check your first copy on a Galaxy, Pixel, Redmi or other Android phone.">
+<link rel="canonical" href="https://saroo98.github.io/klipino/guides/shizuku-setup/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="author" content="Saro Xizirnijad">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#151B17">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Klipino">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://saroo98.github.io/klipino/guides/shizuku-setup/">
+<meta property="og:title" content="How to set up Shizuku for Klipino">
+<meta property="og:description" content="Pair over Wi-Fi, grant access and check your first copy on a Galaxy, Pixel, Redmi or other Android phone.">
+<meta property="og:image" content="https://saroo98.github.io/klipino/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "name": "How to set up Shizuku for Klipino",
+      "url": "https://saroo98.github.io/klipino/guides/shizuku-setup/",
+      "description": "Pair over Wi-Fi, grant access and check your first copy on a Galaxy, Pixel, Redmi or other Android phone.",
+      "inLanguage": "en-GB",
+      "image": "https://saroo98.github.io/klipino/img/guides/welcome.png",
+      "dateModified": "2026-12-23",
+      "author": {
+        "@type": "Person",
+        "name": "Saro Xizirnijad",
+        "url": "https://github.com/saroo98"
+      },
+      "headline": "How to set up Shizuku for Klipino",
+      "datePublished": "2026-12-23",
+      "mainEntityOfPage": "https://saroo98.github.io/klipino/guides/shizuku-setup/",
+      "articleSection": "Get started"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Klipino",
+          "item": "https://saroo98.github.io/klipino/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://saroo98.github.io/klipino/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How to set up Shizuku for Klipino",
+          "item": "https://saroo98.github.io/klipino/guides/shizuku-setup/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script>
+  document.documentElement.classList.add('js');
+  try { if (localStorage.getItem('klipino-site-theme') === 'light') { var d = document.documentElement, m = document.querySelector('meta[name="theme-color"]'), c = document.querySelector('meta[name="color-scheme"]'); d.setAttribute('data-theme', 'light'); if (m) m.setAttribute('content', '#F7F8F4'); if (c) c.setAttribute('content', 'light'); } } catch (e) {}
+</script>
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/site.css">
+<link rel="stylesheet" href="../../css/guides.css">
+<script defer src="../../js/site.js"></script>
+<script defer src="../../js/guides.js"></script>
+<script defer src="../../js/zoom.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../../" aria-label="Klipino home">
+      <svg class="logo-stack" width="30" height="30" viewBox="18 18 72 72" aria-hidden="true">
+        <circle cx="54" cy="54" r="36" fill="#365F4B"/>
+        <g fill="#F7F8F4">
+          <path d="M34.5 42A7.5 7.5 0 0 1 42 34.5H51A7.5 7.5 0 0 1 57.873 39H49.5A10.5 10.5 0 0 0 39 49.5V57.873A7.5 7.5 0 0 1 34.5 51Z"/>
+          <path d="M42 49.5A7.5 7.5 0 0 1 49.5 42H58.5A7.5 7.5 0 0 1 65.373 46.5H57A10.5 10.5 0 0 0 46.5 57V65.373A7.5 7.5 0 0 1 42 58.5Z"/>
+          <path d="M49.5 57A7.5 7.5 0 0 1 57 49.5H66A7.5 7.5 0 0 1 73.5 57V66A7.5 7.5 0 0 1 66 73.5H57A7.5 7.5 0 0 1 49.5 66Z"/>
+        </g>
+      </svg>
+      Klipino
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a class="guides-link" href="../">Guides</a>
+      <a href="../../#features">Features</a>
+      <a href="../../#privacy">Privacy</a>
+      <a href="https://github.com/saroo98/klipino/releases/latest">Get Klipino</a>
+    </nav>
+    <button class="theme" id="theme" type="button" aria-label="Theme: Dark. Switch to light">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor"/></svg>
+      <span class="theme-label">Dark</span>
+    </button>
+  </div>
+</header>
+<main id="main" class="wrap reading">
+<article>
+<header class="guide-intro">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../../">Klipino</a><span aria-hidden="true">/</span><a href="../">Guides</a><span aria-hidden="true">/</span>Get started
+  </nav>
+  <h1>How to set up Shizuku for Klipino</h1>
+  <p>On Android 11 or newer, start Shizuku-Next with wireless debugging, then tap <strong>Allow access</strong> in Klipino. You can do it all on your phone, without root or a computer. If Shizuku is already running in Shell mode, <a href="#allow-access">skip to step 4</a>.</p>
+  <p class="byline"><span>Klipino 2.0.1</span> <time datetime="2026-12-23">23 December 2026</time></p>
+</header>
+<div class="spread">
+  <nav class="on-page" aria-label="On this page">
+    <details>
+      <summary>On this page</summary>
+      <a href="#install">1. Install Klipino and Shizuku-Next</a>
+      <a href="#wireless-debugging">2. Turn on wireless debugging</a>
+      <a href="#pair">3. Pair and start Shizuku-Next</a>
+      <a href="#allow-access">4. Allow Klipino access</a>
+      <a href="#test-recording">5. Check that a copy reaches history</a>
+      <a href="#background">6. If recording stops in the background</a>
+      <a href="#restart">7. Check after a restart</a>
+    <a href="#related">Related guides</a>
+    </details>
+  </nav>
+  <div class="chapters">
+<section class="chapter">
+<h2 id="install">1. Install Klipino and Shizuku-Next</h2>
+<p>Use your phone’s main profile and connect to Wi-Fi you trust. Open <a href="https://github.com/saroo98/klipino/releases/latest">Klipino.apk from the latest release</a>, install it and tap <strong>Setup guide</strong> in Klipino. You can reopen the guide from the three-dot menu under <strong>Help &amp; privacy</strong>.</p>
+<p>Tap <strong>Download Shizuku-Next</strong> and install the helper. If Android asks, allow installs from your browser for these two files, then turn that permission off again.</p>
+<p>Already have <a href="https://shizuku.rikka.app/guide/setup/">Shizuku</a>? Keep it and follow its pairing instructions. <a href="https://github.com/rushiranpise/Shizuku-Next#about">The two helpers share a package name</a> and can’t install side by side.</p>
+<figure class="pair"><div><a class="zoom" href="../../img/guides/welcome.png" data-size="1080 2400"><img loading="lazy" decoding="async" src="../../img/guides/welcome.png" width="1080" height="2400" alt="Setup guide under Shizuku-Next is not installed"></a><a class="zoom" href="../../img/guides/setup-guide.png" data-size="1080 2400"><img loading="lazy" decoding="async" src="../../img/guides/setup-guide.png" width="1080" height="2400" alt="Help and privacy with Download Shizuku-Next, About phone and Developer options"></a></div><figcaption>From an empty history, open Setup guide to find the helper download.</figcaption></figure>
+</section>
+<section class="chapter">
+<h2 id="wireless-debugging">2. Turn on wireless debugging</h2>
+<figure class="side"><a class="zoom" href="../../img/guides/manager-present.png" data-size="1080 2400"><img loading="lazy" decoding="async" src="../../img/guides/manager-present.png" width="1080" height="2400" alt="About phone and Developer options under Turn on wireless debugging"></a><figcaption>The guide has shortcuts to both Android settings screens.</figcaption></figure>
+<p>In Klipino’s guide, tap <strong>About phone</strong>. Follow the steps for your phone. Confirm your screen lock if Android asks.</p>
+<p>Once you enable this menu, you can open it directly from Klipino’s setup guide.</p>
+<h3>Pixel and stock Android</h3>
+<ol>
+  <li>Tap <strong>Build number</strong> seven times.</li>
+  <li>Open Settings → System → <a href="https://developer.android.com/studio/debug/dev-options">Developer options</a>.</li>
+</ol>
+<h3>Samsung Galaxy</h3>
+<ol>
+  <li>Open <strong>Software information</strong> and tap <strong>Build number</strong> seven times.</li>
+  <li>Go back to the main Settings screen. Look for <a href="https://www.samsung.com/ca/support/mobile-devices/galaxy-phone-developer-options/">Developer options</a> at the bottom.</li>
+</ol>
+<img class="menu-row" loading="lazy" src="../../img/guides/wireless-galaxy-a15.png" width="1080" height="288" alt="Galaxy A15 on Android 17 with a switch beside Wireless debugging">
+<h3>Xiaomi, Redmi and POCO</h3>
+<ol>
+  <li>Tap <strong>OS version</strong> seven times. On older phones, tap <strong>MIUI version</strong>.</li>
+  <li>Open Settings → Additional settings → <a href="https://www.mi.com/uk/support/faq/details/KA-497657/">Developer options</a>.</li>
+</ol>
+<div class="device-pair"><img class="menu-row" loading="lazy" src="../../img/guides/wireless-redmi-13c.png" width="720" height="195" alt="Redmi 13C on Android 15 with an arrow to open Wireless debugging"><img class="menu-row" loading="lazy" src="../../img/guides/wireless-redmi-note-8.png" width="1080" height="301" alt="Redmi Note 8 on Android 11 with both a switch and an arrow"></div>
+<p>Look under <strong>Debugging</strong>. Tap the <strong>Wireless debugging</strong> row and switch it on. Check the network name before approving it. If you see the switch in the list, tap the words beside it to reach pairing. Leave the other debugging options alone.</p>
+</section>
+<section class="chapter">
+<h2 id="pair">3. Pair and start Shizuku-Next</h2>
+<ol>
+  <li>Open Shizuku-Next, allow notifications and tap <strong>Start</strong>. Choose <strong>Manual</strong> if asked.</li>
+  <li>Go back to Wireless debugging and tap <strong>Pair device with pairing code</strong>.</li>
+  <li>Leave the six-digit code on screen. Swipe down from the top and enter it in the Shizuku-Next notification. Keep the code private.</li>
+  <li>Return to Shizuku-Next. Tap <strong>Start</strong> if needed and wait for <strong>Running</strong>.</li>
+</ol>
+<p>If Shizuku-Next asks for a code and port in the app, open it alongside Settings in split screen. Use both numbers from the pairing dialog and leave it open until pairing finishes.</p>
+<figure class="pair"><div><a class="zoom" href="../../img/guides/shizuku-stopped.png" data-size="1080 2400"><img loading="lazy" decoding="async" src="../../img/guides/shizuku-stopped.png" width="1080" height="2400" alt="Original Shizuku with Pairing and Start under Start via Wireless debugging"></a><a class="zoom" href="../../img/guides/shizuku-running.png" data-size="1080 2400"><img loading="lazy" decoding="async" src="../../img/guides/shizuku-running.png" width="1080" height="2400" alt="Shizuku is running with adb displayed under the status"></a></div><figcaption>If you already have the original Shizuku, use Pairing and then Start. Look for the tick beside the running service.</figcaption></figure>
+</section>
+<section class="chapter">
+<h2 id="allow-access">4. Allow Klipino access</h2>
+<p>Shizuku grants <a href="https://github.com/saroo98/klipino/blob/main/SECURITY.md#scope-of-trust">Android shell privileges</a>, which reach beyond the clipboard. Approve only apps you trust.</p>
+<p>In Klipino, tap <strong>Allow access</strong>. Check that the prompt names Klipino. Choose <strong>Always allow</strong> in Shizuku-Next or <strong>Allow all the time</strong> in Shizuku. You can revoke access in the helper’s app list.</p>
+<figure class="pair"><div><a class="zoom" href="../../img/guides/allow-access.png" data-size="1080 2400"><img loading="lazy" decoding="async" src="../../img/guides/allow-access.png" width="1080" height="2400" alt="Allow access on Klipino’s first screen"></a><a class="zoom" href="../../img/guides/access-prompt.png" data-size="1080 2400"><img loading="lazy" decoding="async" src="../../img/guides/access-prompt.png" width="1080" height="2400" alt="Allow Klipino to access Shizuku prompt with Allow all the time and Deny"></a></div><figcaption>The original Shizuku prompt says Allow all the time. Shizuku-Next uses Always allow.</figcaption></figure>
+</section>
+<section class="chapter">
+<h2 id="test-recording">5. Check that a copy reaches history</h2>
+<ol>
+  <li>Paste anything you still need into a safe place. <strong>Run connection test</strong> replaces your clipboard. Its test text stays out of history.</li>
+  <li>Run the test, then copy “Meet at the west gate” in a notes app.</li>
+  <li>Open Klipino. Look for <strong>Recording</strong> and your sentence at the top of the list. If it’s missing, <a href="../troubleshooting/">check Diagnostics</a>.</li>
+</ol>
+<figure class="pair"><div><a class="zoom" href="../../img/guides/recorder-passed.png" data-size="1080 2400"><img loading="lazy" decoding="async" src="../../img/guides/recorder-passed.png" width="1080" height="2400" alt="Connection test passed in the Recorder sheet"></a><a class="zoom" href="../../img/guides/recording-empty.png" data-size="1080 2400"><img loading="lazy" decoding="async" src="../../img/guides/recording-empty.png" width="1080" height="2400" alt="Recording above an empty history with Your next copy starts here"></a></div><figcaption>A passing test leaves history empty. Copy your own test sentence next.</figcaption></figure>
+</section>
+<section class="chapter">
+<h2 id="background">6. If recording stops in the background</h2>
+<figure class="side"><a class="zoom" href="../../img/guides/inspect-control.png" data-size="1080 2400"><img loading="lazy" decoding="async" src="../../img/guides/inspect-control.png" width="1080" height="2400" alt="Background reliability showing the battery settings shortcut"></a><figcaption>Open app battery settings takes you to Android’s controls.</figcaption></figure>
+<p>In <strong>Background reliability</strong>, open the battery settings for Klipino and for the helper. On Samsung and Pixel, tap <strong>Allow background usage</strong> if shown, leave it on and choose <strong>Unrestricted</strong>. On Xiaomi, Redmi and POCO, choose <strong>No restrictions</strong> for both apps.</p>
+</section>
+<section class="chapter">
+<h2 id="restart">7. Check after a restart</h2>
+<figure class="side"><a class="zoom" href="../../img/guides/recovery.png" data-size="1080 2400"><img loading="lazy" decoding="async" src="../../img/guides/recovery.png" width="1080" height="2400" alt="Automatic recovery, Resume after reboot and recorder alert switches"></a><figcaption>Resume after reboot reconnects once the helper starts.</figcaption></figure>
+<p>In Klipino’s Settings → Recovery, turn on <strong>Automatic recovery</strong> and <strong>Resume after reboot</strong>. In Shizuku-Next, open Settings → Startup and turn on <strong>Start on boot</strong> if available. On Xiaomi, Redmi and POCO, allow <strong>Autostart</strong> for both apps under Settings → Apps → Permissions.</p>
+<p>After your next restart, unlock the phone and check for <strong>Recording</strong>. If needed, tap <strong>Start</strong> in the helper, then <strong>Start recorder</strong> in Klipino. Copy a fresh sentence to confirm.</p>
+</section>
+  </div>
+</div>
+</article>
+<section class="further" id="related">
+  <h2>Related guides</h2>
+  <ul class="entries">
+      <li><a href="../troubleshooting/"><span>Why has Klipino stopped recording?</span></a></li>
+      <li><a href="../compatibility/"><span>Which phones and Android versions support Klipino?</span></a></li>
+      <li><a href="../android-restrictions/"><span>Why Android restricts clipboard access</span></a></li>
+  </ul>
+</section>
+</main>
+<footer class="wrap reading guide-footer">
+  <a class="button" href="https://github.com/saroo98/klipino/releases/latest">Download Klipino</a>
+  <a href="../">All guides</a>
+  <a href="../../#privacy">Privacy</a>
+  <a href="https://github.com/saroo98/klipino">Source</a>
+  <a href="#top">Back to top ↑</a>
+</footer>
+</body>
+</html>

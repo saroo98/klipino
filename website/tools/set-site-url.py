@@ -32,13 +32,13 @@ def main(argv):
         sys.exit('index.html has no <link rel="canonical" href="..."> to read the current address from.')
     old = found.group(1)
 
-    for name in FILES:
+    for name in FILES + sorted(SITE.glob('guides/**/index.html')):
         path = SITE / name
         text = path.read_bytes().decode('utf-8')
         count = text.count(old)
         if count and old != new:
             path.write_bytes(text.replace(old, new).encode('utf-8'))
-        print('%-17s %d' % (name, count))
+        print('%-17s %d' % (path.relative_to(SITE), count))
     print('Already ' + new if old == new else old + ' -> ' + new)
 
 

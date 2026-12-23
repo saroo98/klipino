@@ -1,0 +1,398 @@
+{
+  "model": "Redmi Note 8",
+  "android": "11",
+  "api": 30,
+  "security_patch": "2022-02-01",
+  "date_utc": "2026-12-23",
+  "apk_sha256": "a972d491293efab1efe3b892e4b4c75c4840df37b80966d36bf0476b8ab65c3c",
+  "helper_manager": "14.0.43-next",
+  "ticks_per_second": 100,
+  "page_bytes": 4096,
+  "warmup": [
+    {
+      "at_s": 0.213,
+      "state": "HOT",
+      "total_ms": 215,
+      "wait_ms": 222
+    },
+    {
+      "at_s": 6.306,
+      "state": "HOT",
+      "total_ms": 100,
+      "wait_ms": 106
+    }
+  ],
+  "samples": [
+    {
+      "from_s": 17.25,
+      "to_s": 17.865,
+      "app": {
+        "user_ticks": 509,
+        "system_ticks": 192,
+        "rss_pages": 29688
+      },
+      "helper": {
+        "user_ticks": 113,
+        "system_ticks": 67,
+        "rss_pages": 20912
+      },
+      "power": [],
+      "status": 3,
+      "percent": 45,
+      "battery_tenths_c": 277,
+      "voltage_mv": 3774,
+      "charge_uah": 1716000,
+      "uid_mah": "0.169"
+    },
+    {
+      "from_s": 78.217,
+      "to_s": 78.837,
+      "app": {
+        "user_ticks": 510,
+        "system_ticks": 193,
+        "rss_pages": 29680
+      },
+      "helper": {
+        "user_ticks": 113,
+        "system_ticks": 67,
+        "rss_pages": 20909
+      },
+      "power": [],
+      "status": 3,
+      "percent": 44,
+      "battery_tenths_c": 280,
+      "voltage_mv": 3794,
+      "charge_uah": 1716000,
+      "uid_mah": "0.169"
+    },
+    {
+      "from_s": 139.001,
+      "to_s": 139.628,
+      "app": {
+        "user_ticks": 560,
+        "system_ticks": 208,
+        "rss_pages": 30275
+      },
+      "helper": {
+        "user_ticks": 114,
+        "system_ticks": 67,
+        "rss_pages": 20899
+      },
+      "power": [],
+      "status": 3,
+      "percent": 44,
+      "battery_tenths_c": 280,
+      "voltage_mv": 3794,
+      "charge_uah": 1716000,
+      "uid_mah": "0.180"
+    },
+    {
+      "from_s": 199.917,
+      "to_s": 200.542,
+      "app": {
+        "user_ticks": 593,
+        "system_ticks": 225,
+        "rss_pages": 30377
+      },
+      "helper": {
+        "user_ticks": 114,
+        "system_ticks": 67,
+        "rss_pages": 20898
+      },
+      "power": [],
+      "status": 3,
+      "percent": 44,
+      "battery_tenths_c": 280,
+      "voltage_mv": 3794,
+      "charge_uah": 1716000,
+      "uid_mah": "0.188"
+    },
+    {
+      "from_s": 260.773,
+      "to_s": 261.366,
+      "app": {
+        "user_ticks": 593,
+        "system_ticks": 225,
+        "rss_pages": 30377
+      },
+      "helper": {
+        "user_ticks": 114,
+        "system_ticks": 67,
+        "rss_pages": 20898
+      },
+      "power": [],
+      "status": 3,
+      "percent": 44,
+      "battery_tenths_c": 280,
+      "voltage_mv": 3794,
+      "charge_uah": 1716000,
+      "uid_mah": "0.188"
+    },
+    {
+      "from_s": 321.676,
+      "to_s": 322.343,
+      "app": {
+        "user_ticks": 633,
+        "system_ticks": 239,
+        "rss_pages": 30939
+      },
+      "helper": {
+        "user_ticks": 114,
+        "system_ticks": 67,
+        "rss_pages": 20898
+      },
+      "power": [],
+      "status": 3,
+      "percent": 44,
+      "battery_tenths_c": 280,
+      "voltage_mv": 3794,
+      "charge_uah": 1716000,
+      "uid_mah": "0.197"
+    },
+    {
+      "from_s": 382.617,
+      "to_s": 383.264,
+      "app": {
+        "user_ticks": 633,
+        "system_ticks": 239,
+        "rss_pages": 30939
+      },
+      "helper": {
+        "user_ticks": 114,
+        "system_ticks": 67,
+        "rss_pages": 20898
+      },
+      "power": [],
+      "status": 3,
+      "percent": 44,
+      "battery_tenths_c": 280,
+      "voltage_mv": 3794,
+      "charge_uah": 1716000,
+      "uid_mah": "0.197"
+    },
+    {
+      "from_s": 443.729,
+      "to_s": 444.397,
+      "app": {
+        "user_ticks": 633,
+        "system_ticks": 239,
+        "rss_pages": 30939
+      },
+      "helper": {
+        "user_ticks": 114,
+        "system_ticks": 67,
+        "rss_pages": 20898
+      },
+      "power": [],
+      "status": 3,
+      "percent": 43,
+      "battery_tenths_c": 286,
+      "voltage_mv": 3773,
+      "charge_uah": 1683000,
+      "uid_mah": "0.197"
+    },
+    {
+      "from_s": 504.652,
+      "to_s": 505.36,
+      "app": {
+        "user_ticks": 667,
+        "system_ticks": 254,
+        "rss_pages": 31053
+      },
+      "helper": {
+        "user_ticks": 115,
+        "system_ticks": 67,
+        "rss_pages": 20929
+      },
+      "power": [],
+      "status": 3,
+      "percent": 43,
+      "battery_tenths_c": 286,
+      "voltage_mv": 3773,
+      "charge_uah": 1683000,
+      "uid_mah": "0.205"
+    }
+  ],
+  "blocks": [
+    {
+      "arm": "idle",
+      "launches": []
+    },
+    {
+      "arm": "open",
+      "launches": [
+        {
+          "at_s": 79.137,
+          "state": "HOT",
+          "total_ms": 84,
+          "wait_ms": 90
+        },
+        {
+          "at_s": 89.158,
+          "state": "HOT",
+          "total_ms": 149,
+          "wait_ms": 158
+        },
+        {
+          "at_s": 99.07,
+          "state": "HOT",
+          "total_ms": 89,
+          "wait_ms": 96
+        },
+        {
+          "at_s": 109.203,
+          "state": "HOT",
+          "total_ms": 83,
+          "wait_ms": 90
+        },
+        {
+          "at_s": 119.033,
+          "state": "HOT",
+          "total_ms": 85,
+          "wait_ms": 94
+        },
+        {
+          "at_s": 129.135,
+          "state": "HOT",
+          "total_ms": 77,
+          "wait_ms": 88
+        }
+      ]
+    },
+    {
+      "arm": "open",
+      "launches": [
+        {
+          "at_s": 140.17,
+          "state": "HOT",
+          "total_ms": 86,
+          "wait_ms": 93
+        },
+        {
+          "at_s": 149.855,
+          "state": "HOT",
+          "total_ms": 74,
+          "wait_ms": 79
+        },
+        {
+          "at_s": 159.884,
+          "state": "HOT",
+          "total_ms": 82,
+          "wait_ms": 93
+        },
+        {
+          "at_s": 169.908,
+          "state": "HOT",
+          "total_ms": 93,
+          "wait_ms": 103
+        },
+        {
+          "at_s": 179.928,
+          "state": "HOT",
+          "total_ms": 85,
+          "wait_ms": 92
+        },
+        {
+          "at_s": 189.908,
+          "state": "HOT",
+          "total_ms": 82,
+          "wait_ms": 97
+        }
+      ]
+    },
+    {
+      "arm": "idle",
+      "launches": []
+    },
+    {
+      "arm": "open",
+      "launches": [
+        {
+          "at_s": 261.565,
+          "state": "HOT",
+          "total_ms": 80,
+          "wait_ms": 88
+        },
+        {
+          "at_s": 271.552,
+          "state": "HOT",
+          "total_ms": 95,
+          "wait_ms": 105
+        },
+        {
+          "at_s": 281.668,
+          "state": "HOT",
+          "total_ms": 88,
+          "wait_ms": 94
+        },
+        {
+          "at_s": 291.679,
+          "state": "HOT",
+          "total_ms": 78,
+          "wait_ms": 86
+        },
+        {
+          "at_s": 301.983,
+          "state": "HOT",
+          "total_ms": 79,
+          "wait_ms": 89
+        },
+        {
+          "at_s": 311.541,
+          "state": "HOT",
+          "total_ms": 82,
+          "wait_ms": 93
+        }
+      ]
+    },
+    {
+      "arm": "idle",
+      "launches": []
+    },
+    {
+      "arm": "idle",
+      "launches": []
+    },
+    {
+      "arm": "open",
+      "launches": [
+        {
+          "at_s": 444.651,
+          "state": "HOT",
+          "total_ms": 81,
+          "wait_ms": 87
+        },
+        {
+          "at_s": 454.687,
+          "state": "HOT",
+          "total_ms": 91,
+          "wait_ms": 97
+        },
+        {
+          "at_s": 464.636,
+          "state": "HOT",
+          "total_ms": 81,
+          "wait_ms": 91
+        },
+        {
+          "at_s": 474.714,
+          "state": "HOT",
+          "total_ms": 90,
+          "wait_ms": 97
+        },
+        {
+          "at_s": 484.702,
+          "state": "HOT",
+          "total_ms": 76,
+          "wait_ms": 84
+        },
+        {
+          "at_s": 494.624,
+          "state": "HOT",
+          "total_ms": 81,
+          "wait_ms": 89
+        }
+      ]
+    }
+  ]
+}

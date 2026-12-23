@@ -1,0 +1,416 @@
+{
+  "model": "SM-A155F",
+  "android": "17",
+  "api": 37,
+  "security_patch": "2026-11-05",
+  "date_utc": "2026-12-23",
+  "apk_sha256": "a972d491293efab1efe3b892e4b4c75c4840df37b80966d36bf0476b8ab65c3c",
+  "helper_manager": "14.0.43-next",
+  "ticks_per_second": 100,
+  "page_bytes": 4096,
+  "warmup": [
+    {
+      "at_s": 0.169,
+      "state": "HOT",
+      "total_ms": 104,
+      "wait_ms": 109
+    },
+    {
+      "at_s": 6.142,
+      "state": "HOT",
+      "total_ms": 63,
+      "wait_ms": 67
+    }
+  ],
+  "samples": [
+    {
+      "from_s": 16.995,
+      "to_s": 17.976,
+      "app": {
+        "user_ticks": 421,
+        "system_ticks": 284,
+        "rss_pages": 32506
+      },
+      "helper": {
+        "user_ticks": 49,
+        "system_ticks": 31,
+        "rss_pages": 21219
+      },
+      "power": [
+        "ac"
+      ],
+      "status": 2,
+      "percent": 49,
+      "battery_tenths_c": 287,
+      "voltage_mv": 3824,
+      "charge_uah": 2000000,
+      "uid_mah": "0.304"
+    },
+    {
+      "from_s": 78.233,
+      "to_s": 79.269,
+      "app": {
+        "user_ticks": 421,
+        "system_ticks": 284,
+        "rss_pages": 32506
+      },
+      "helper": {
+        "user_ticks": 49,
+        "system_ticks": 31,
+        "rss_pages": 21219
+      },
+      "power": [
+        "ac"
+      ],
+      "status": 2,
+      "percent": 49,
+      "battery_tenths_c": 288,
+      "voltage_mv": 3825,
+      "charge_uah": 1996000,
+      "uid_mah": "0.304"
+    },
+    {
+      "from_s": 139.567,
+      "to_s": 140.551,
+      "app": {
+        "user_ticks": 448,
+        "system_ticks": 303,
+        "rss_pages": 33297
+      },
+      "helper": {
+        "user_ticks": 52,
+        "system_ticks": 32,
+        "rss_pages": 21407
+      },
+      "power": [
+        "ac"
+      ],
+      "status": 2,
+      "percent": 49,
+      "battery_tenths_c": 288,
+      "voltage_mv": 3825,
+      "charge_uah": 1996000,
+      "uid_mah": "0.316"
+    },
+    {
+      "from_s": 200.789,
+      "to_s": 201.796,
+      "app": {
+        "user_ticks": 471,
+        "system_ticks": 318,
+        "rss_pages": 33957
+      },
+      "helper": {
+        "user_ticks": 52,
+        "system_ticks": 32,
+        "rss_pages": 21407
+      },
+      "power": [
+        "ac"
+      ],
+      "status": 2,
+      "percent": 49,
+      "battery_tenths_c": 288,
+      "voltage_mv": 3822,
+      "charge_uah": 1992000,
+      "uid_mah": "0.327"
+    },
+    {
+      "from_s": 262.048,
+      "to_s": 262.924,
+      "app": {
+        "user_ticks": 471,
+        "system_ticks": 318,
+        "rss_pages": 33957
+      },
+      "helper": {
+        "user_ticks": 52,
+        "system_ticks": 32,
+        "rss_pages": 21407
+      },
+      "power": [
+        "ac"
+      ],
+      "status": 2,
+      "percent": 49,
+      "battery_tenths_c": 288,
+      "voltage_mv": 3824,
+      "charge_uah": 1988000,
+      "uid_mah": "0.327"
+    },
+    {
+      "from_s": 323.159,
+      "to_s": 324.105,
+      "app": {
+        "user_ticks": 493,
+        "system_ticks": 334,
+        "rss_pages": 34768
+      },
+      "helper": {
+        "user_ticks": 53,
+        "system_ticks": 32,
+        "rss_pages": 21439
+      },
+      "power": [
+        "ac"
+      ],
+      "status": 2,
+      "percent": 49,
+      "battery_tenths_c": 289,
+      "voltage_mv": 3824,
+      "charge_uah": 1988000,
+      "uid_mah": "0.337"
+    },
+    {
+      "from_s": 384.409,
+      "to_s": 385.319,
+      "app": {
+        "user_ticks": 493,
+        "system_ticks": 334,
+        "rss_pages": 34768
+      },
+      "helper": {
+        "user_ticks": 53,
+        "system_ticks": 32,
+        "rss_pages": 21439
+      },
+      "power": [
+        "ac"
+      ],
+      "status": 2,
+      "percent": 49,
+      "battery_tenths_c": 289,
+      "voltage_mv": 3823,
+      "charge_uah": 1984000,
+      "uid_mah": "0.337"
+    },
+    {
+      "from_s": 445.536,
+      "to_s": 446.46,
+      "app": {
+        "user_ticks": 493,
+        "system_ticks": 334,
+        "rss_pages": 34679
+      },
+      "helper": {
+        "user_ticks": 53,
+        "system_ticks": 32,
+        "rss_pages": 21439
+      },
+      "power": [
+        "ac"
+      ],
+      "status": 2,
+      "percent": 49,
+      "battery_tenths_c": 290,
+      "voltage_mv": 3824,
+      "charge_uah": 1984000,
+      "uid_mah": "0.337"
+    },
+    {
+      "from_s": 506.674,
+      "to_s": 507.589,
+      "app": {
+        "user_ticks": 519,
+        "system_ticks": 349,
+        "rss_pages": 33637
+      },
+      "helper": {
+        "user_ticks": 54,
+        "system_ticks": 32,
+        "rss_pages": 21453
+      },
+      "power": [
+        "ac"
+      ],
+      "status": 2,
+      "percent": 49,
+      "battery_tenths_c": 290,
+      "voltage_mv": 3823,
+      "charge_uah": 1980000,
+      "uid_mah": "0.348"
+    }
+  ],
+  "blocks": [
+    {
+      "arm": "idle",
+      "launches": []
+    },
+    {
+      "arm": "open",
+      "launches": [
+        {
+          "at_s": 79.475,
+          "state": "HOT",
+          "total_ms": 58,
+          "wait_ms": 60
+        },
+        {
+          "at_s": 89.487,
+          "state": "HOT",
+          "total_ms": 57,
+          "wait_ms": 59
+        },
+        {
+          "at_s": 99.537,
+          "state": "HOT",
+          "total_ms": 63,
+          "wait_ms": 68
+        },
+        {
+          "at_s": 109.54,
+          "state": "HOT",
+          "total_ms": 60,
+          "wait_ms": 69
+        },
+        {
+          "at_s": 119.513,
+          "state": "HOT",
+          "total_ms": 63,
+          "wait_ms": 69
+        },
+        {
+          "at_s": 129.523,
+          "state": "HOT",
+          "total_ms": 57,
+          "wait_ms": 60
+        }
+      ]
+    },
+    {
+      "arm": "open",
+      "launches": [
+        {
+          "at_s": 140.711,
+          "state": "HOT",
+          "total_ms": 56,
+          "wait_ms": 66
+        },
+        {
+          "at_s": 150.828,
+          "state": "HOT",
+          "total_ms": 54,
+          "wait_ms": 60
+        },
+        {
+          "at_s": 160.863,
+          "state": "HOT",
+          "total_ms": 59,
+          "wait_ms": 62
+        },
+        {
+          "at_s": 170.778,
+          "state": "HOT",
+          "total_ms": 59,
+          "wait_ms": 61
+        },
+        {
+          "at_s": 180.824,
+          "state": "HOT",
+          "total_ms": 63,
+          "wait_ms": 66
+        },
+        {
+          "at_s": 190.762,
+          "state": "HOT",
+          "total_ms": 56,
+          "wait_ms": 65
+        }
+      ]
+    },
+    {
+      "arm": "idle",
+      "launches": []
+    },
+    {
+      "arm": "open",
+      "launches": [
+        {
+          "at_s": 263.096,
+          "state": "HOT",
+          "total_ms": 71,
+          "wait_ms": 74
+        },
+        {
+          "at_s": 273.188,
+          "state": "HOT",
+          "total_ms": 57,
+          "wait_ms": 60
+        },
+        {
+          "at_s": 283.232,
+          "state": "HOT",
+          "total_ms": 52,
+          "wait_ms": 57
+        },
+        {
+          "at_s": 293.167,
+          "state": "HOT",
+          "total_ms": 64,
+          "wait_ms": 72
+        },
+        {
+          "at_s": 303.166,
+          "state": "HOT",
+          "total_ms": 60,
+          "wait_ms": 64
+        },
+        {
+          "at_s": 313.218,
+          "state": "HOT",
+          "total_ms": 66,
+          "wait_ms": 70
+        }
+      ]
+    },
+    {
+      "arm": "idle",
+      "launches": []
+    },
+    {
+      "arm": "idle",
+      "launches": []
+    },
+    {
+      "arm": "open",
+      "launches": [
+        {
+          "at_s": 446.671,
+          "state": "HOT",
+          "total_ms": 60,
+          "wait_ms": 63
+        },
+        {
+          "at_s": 456.698,
+          "state": "HOT",
+          "total_ms": 55,
+          "wait_ms": 65
+        },
+        {
+          "at_s": 466.718,
+          "state": "HOT",
+          "total_ms": 55,
+          "wait_ms": 60
+        },
+        {
+          "at_s": 476.752,
+          "state": "HOT",
+          "total_ms": 58,
+          "wait_ms": 60
+        },
+        {
+          "at_s": 486.678,
+          "state": "HOT",
+          "total_ms": 66,
+          "wait_ms": 70
+        },
+        {
+          "at_s": 496.684,
+          "state": "HOT",
+          "total_ms": 59,
+          "wait_ms": 62
+        }
+      ]
+    }
+  ]
+}

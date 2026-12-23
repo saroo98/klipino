@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Android restricts clipboard access | Klipino</title>
+<meta name="description" content="See why Paste only gives you the last copy and what Android’s clipboard notices mean.">
+<link rel="canonical" href="https://saroo98.github.io/klipino/guides/android-restrictions/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="author" content="Saro Xizirnijad">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#151B17">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Klipino">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://saroo98.github.io/klipino/guides/android-restrictions/">
+<meta property="og:title" content="Why Android restricts clipboard access | Klipino">
+<meta property="og:description" content="See why Paste only gives you the last copy and what Android’s clipboard notices mean.">
+<meta property="og:image" content="https://saroo98.github.io/klipino/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "name": "Why Android restricts clipboard access",
+      "url": "https://saroo98.github.io/klipino/guides/android-restrictions/",
+      "description": "See why Paste only gives you the last copy and what Android’s clipboard notices mean.",
+      "inLanguage": "en-GB",
+      "image": "https://saroo98.github.io/klipino/img/guides/benchmark-90.png",
+      "dateModified": "2026-12-23",
+      "author": {
+        "@type": "Person",
+        "name": "Saro Xizirnijad",
+        "url": "https://github.com/saroo98"
+      },
+      "headline": "Why Android restricts clipboard access",
+      "datePublished": "2026-12-23",
+      "mainEntityOfPage": "https://saroo98.github.io/klipino/guides/android-restrictions/",
+      "articleSection": "Privacy and backups"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Klipino",
+          "item": "https://saroo98.github.io/klipino/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://saroo98.github.io/klipino/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Why Android restricts clipboard access",
+          "item": "https://saroo98.github.io/klipino/guides/android-restrictions/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script>
+  document.documentElement.classList.add('js');
+  try { if (localStorage.getItem('klipino-site-theme') === 'light') { var d = document.documentElement, m = document.querySelector('meta[name="theme-color"]'), c = document.querySelector('meta[name="color-scheme"]'); d.setAttribute('data-theme', 'light'); if (m) m.setAttribute('content', '#F7F8F4'); if (c) c.setAttribute('content', 'light'); } } catch (e) {}
+</script>
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/site.css">
+<link rel="stylesheet" href="../../css/guides.css">
+<script defer src="../../js/site.js"></script>
+<script defer src="../../js/guides.js"></script>
+<script defer src="../../js/zoom.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../../" aria-label="Klipino home">
+      <svg class="logo-stack" width="30" height="30" viewBox="18 18 72 72" aria-hidden="true">
+        <circle cx="54" cy="54" r="36" fill="#365F4B"/>
+        <g fill="#F7F8F4">
+          <path d="M34.5 42A7.5 7.5 0 0 1 42 34.5H51A7.5 7.5 0 0 1 57.873 39H49.5A10.5 10.5 0 0 0 39 49.5V57.873A7.5 7.5 0 0 1 34.5 51Z"/>
+          <path d="M42 49.5A7.5 7.5 0 0 1 49.5 42H58.5A7.5 7.5 0 0 1 65.373 46.5H57A10.5 10.5 0 0 0 46.5 57V65.373A7.5 7.5 0 0 1 42 58.5Z"/>
+          <path d="M49.5 57A7.5 7.5 0 0 1 57 49.5H66A7.5 7.5 0 0 1 73.5 57V66A7.5 7.5 0 0 1 66 73.5H57A7.5 7.5 0 0 1 49.5 66Z"/>
+        </g>
+      </svg>
+      Klipino
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a class="guides-link" href="../">Guides</a>
+      <a href="../../#features">Features</a>
+      <a href="../../#privacy">Privacy</a>
+      <a href="https://github.com/saroo98/klipino/releases/latest">Get Klipino</a>
+    </nav>
+    <button class="theme" id="theme" type="button" aria-label="Theme: Dark. Switch to light">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor"/></svg>
+      <span class="theme-label">Dark</span>
+    </button>
+  </div>
+</header>
+<main id="main" class="wrap reading">
+<article>
+<header class="guide-intro">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../../">Klipino</a><span aria-hidden="true">/</span><a href="../">Guides</a><span aria-hidden="true">/</span>Privacy and backups
+  </nav>
+  <h1>Why Android restricts clipboard access</h1>
+  <p>Android restricts clipboard access so a background app can’t quietly read a password or sign-in code you copied in another app. Since Android 10, ordinary apps can read the clipboard only when they have focus or serve as your default keyboard.</p>
+  <p class="byline"><span>Klipino 2.0.1</span> <time datetime="2026-12-23">23 December 2026</time></p>
+</header>
+<div class="spread">
+  <nav class="on-page" aria-label="On this page">
+    <details>
+      <summary>On this page</summary>
+      <a href="#paste-and-history">Why Paste only gives you the last copy</a>
+      <a href="#android-versions">What changed in Android 10, 12 and 13?</a>
+      <a href="#record-with-shizuku">How Klipino records while you use another app</a>
+      <a href="#notices">Why does Android say “Shell pasted from your clipboard”?</a>
+      <a href="#private-copies">Before copying a password</a>
+    <a href="#related">Related guides</a>
+    </details>
+  </nav>
+  <div class="chapters">
+<section class="chapter">
+<h2 id="paste-and-history">Why Paste only gives you the last copy</h2>
+<p>Android’s <a href="https://developer.android.com/develop/ui/views/touch-and-input/copy-paste">system clipboard</a> holds one clip at a time. Copy a train number, then a seat number, and <strong>Paste</strong> gives you the seat number. A keyboard or clipboard manager can keep its own copy of the train number.</p>
+<p>If you need the train number now, open <strong>Clipboard</strong> on your keyboard and check its recent items. If nothing saved it, go back to the ticket. Installing a clipboard manager afterwards won’t recover it.</p>
+</section>
+<section class="chapter">
+<h2 id="android-versions">What changed in Android 10, 12 and 13?</h2>
+<ul>
+  <li><a href="https://developer.android.com/about/versions/10/privacy/changes">Android 10</a> limited background reads. Your default keyboard can still read a copy while you’re typing in another app.</li>
+  <li><a href="https://developer.android.com/about/versions/12/behavior-changes-all">Android 12</a> added clipboard access notices. A message saying an app “pasted from your clipboard” can appear when it first reads a clip from another app, even if no text appears in a field.</li>
+  <li><a href="https://developer.android.com/privacy-and-security/risks/secure-clipboard-handling">Android 13</a> began clearing the system clipboard automatically after a delay. That doesn’t erase a separate history an app has already saved.</li>
+</ul>
+</section>
+<section class="chapter">
+<h2 id="record-with-shizuku">How Klipino records while you use another app</h2>
+<p>With your approval, Shizuku starts Klipino’s recorder with Android’s <a href="https://github.com/RikkaApps/Shizuku-API#differences-of-the-privilege-between-adb-and-root">debugging shell privileges</a>. Android tells the recorder when you copy something. This works with your existing keyboard and doesn’t require root. Shell access extends beyond the clipboard, so grant it only to apps you trust.</p>
+<ol>
+  <li>On Android 11 or newer, <a href="../shizuku-setup/">set up Shizuku</a> and wait for Klipino to say <strong>Recording</strong>.</li>
+  <li>In a note, copy “Train 42” and then “Seat 8” separately. Paste into an empty line. You should see “Seat 8”.</li>
+  <li>Open Klipino, find “Train 42” and tap it. Paste again to get the train number.</li>
+</ol>
+</section>
+<section class="chapter">
+<h2 id="notices">Why does Android say “Shell pasted from your clipboard”?</h2>
+<figure class="side"><a class="zoom" href="../../img/guides/benchmark-90.png" data-size="1080 2400"><img loading="lazy" decoding="async" src="../../img/guides/benchmark-90.png" width="1080" height="2400" alt="Shell pasted from your clipboard below harmless sample texts"></a><figcaption>Android’s Shell notice appears at the bottom of this test screen.</figcaption></figure>
+<p>When Klipino records through Shizuku, Android can label that read as <strong>Shell</strong>. You may see this notice just after copying, even if you haven’t pasted anything.</p>
+<p>Check <strong>Settings → Privacy → Clipboard access notices</strong> in Klipino. Android controls these notices for all apps, so hiding them also hides warnings about other clipboard readers.</p>
+</section>
+<section class="chapter">
+<h2 id="private-copies">Before copying a password</h2>
+<figure class="side square"><a class="zoom square" href="../../img/e/notif-light.webp" data-dark="../../img/e/notif-dark.webp" data-size="1020 340"><img class="shot-light" loading="lazy" decoding="async" src="../../img/e/notif-light.webp" width="1020" height="340" alt="Klipino’s recording notification with its three controls"><img class="shot-dark" loading="lazy" decoding="async" src="../../img/e/notif-dark.webp" width="1020" height="340" alt="Klipino’s recording notification with its three controls"></a><figcaption>Expand the notification to find Pause.</figcaption></figure>
+<p>Klipino’s encrypted history includes sensitive text by default. Some apps leave passwords unmarked. Tap <strong>Pause</strong> in Klipino’s notification and wait for <strong>Recording paused</strong> before copying. Tap <strong>Resume</strong> afterwards. Your keyboard may still save the password.</p>
+<p>If you don’t see the notification, <a href="../privacy/#pause">pause recording in the app</a>. You can also <a href="../privacy/#exclude-apps">exclude a password manager</a> from recording.</p>
+</section>
+  </div>
+</div>
+</article>
+<section class="further" id="related">
+  <h2>Related guides</h2>
+  <ul class="entries">
+      <li><a href="../privacy/"><span>How Klipino protects your data</span></a></li>
+      <li><a href="../keep-your-keyboard/"><span>How to save clipboard history without changing your keyboard</span></a></li>
+      <li><a href="../android-clipboard-kotlin/"><span>How to mark Android clipboard text as sensitive in Kotlin</span></a></li>
+  </ul>
+</section>
+</main>
+<footer class="wrap reading guide-footer">
+  <a class="button" href="https://github.com/saroo98/klipino/releases/latest">Download Klipino</a>
+  <a href="../">All guides</a>
+  <a href="../../#privacy">Privacy</a>
+  <a href="https://github.com/saroo98/klipino">Source</a>
+  <a href="#top">Back to top ↑</a>
+</footer>
+</body>
+</html>

@@ -42,4 +42,20 @@
     <image:image><image:loc>https://saroo98.github.io/klipino/img/e/notif-light.webp</image:loc></image:image>
     <image:image><image:loc>https://saroo98.github.io/klipino/og.png</image:loc></image:image>
   </url>
+  <url><loc>https://saroo98.github.io/klipino/guides/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://saroo98.github.io/klipino/guides/android-clipboard-history/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://saroo98.github.io/klipino/guides/keep-your-keyboard/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://saroo98.github.io/klipino/guides/shizuku-setup/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://saroo98.github.io/klipino/guides/image-history/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://saroo98.github.io/klipino/guides/pin-and-organise/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://saroo98.github.io/klipino/guides/customise/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://saroo98.github.io/klipino/guides/android-restrictions/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://saroo98.github.io/klipino/guides/privacy/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://saroo98.github.io/klipino/guides/backup-and-restore/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://saroo98.github.io/klipino/guides/troubleshooting/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://saroo98.github.io/klipino/guides/compatibility/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://saroo98.github.io/klipino/guides/gboard-comparison/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://saroo98.github.io/klipino/guides/samsung-comparison/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://saroo98.github.io/klipino/guides/benchmarks/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://saroo98.github.io/klipino/guides/android-clipboard-kotlin/</loc><lastmod>2026-12-23</lastmod></url>
 </urlset>

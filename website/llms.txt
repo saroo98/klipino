@@ -17,6 +17,25 @@ You can search saved texts, give them titles, pin them and file them in folders.
 - [Get Klipino](https://saroo98.github.io/klipino/#get): the download, requirements and the phones it was tested on
 - [Questions](https://saroo98.github.io/klipino/#faq)
 
+## Android clipboard guides
+
+- [All guides](https://saroo98.github.io/klipino/guides/)
+- [How to keep clipboard history on Android](https://saroo98.github.io/klipino/guides/android-clipboard-history/)
+- [How to save clipboard history without changing your keyboard](https://saroo98.github.io/klipino/guides/keep-your-keyboard/)
+- [How to set up Shizuku for Klipino](https://saroo98.github.io/klipino/guides/shizuku-setup/)
+- [How to save copied images on Android](https://saroo98.github.io/klipino/guides/image-history/)
+- [How to pin clipboard items on Android](https://saroo98.github.io/klipino/guides/pin-and-organise/)
+- [How to customise your clipboard history](https://saroo98.github.io/klipino/guides/customise/)
+- [Why Android restricts clipboard access](https://saroo98.github.io/klipino/guides/android-restrictions/)
+- [How Klipino protects your data](https://saroo98.github.io/klipino/guides/privacy/)
+- [How to move clipboard history to a new phone](https://saroo98.github.io/klipino/guides/backup-and-restore/)
+- [Why has Klipino stopped recording?](https://saroo98.github.io/klipino/guides/troubleshooting/)
+- [Which phones and Android versions support Klipino?](https://saroo98.github.io/klipino/guides/compatibility/)
+- [Gboard Clipboard vs Klipino](https://saroo98.github.io/klipino/guides/gboard-comparison/)
+- [Samsung Clipboard vs Klipino](https://saroo98.github.io/klipino/guides/samsung-comparison/)
+- [Klipino battery usage and performance tests](https://saroo98.github.io/klipino/guides/benchmarks/)
+- [How to mark Android clipboard text as sensitive in Kotlin](https://saroo98.github.io/klipino/guides/android-clipboard-kotlin/)
+
 ## Source
 
 - [Source code on GitHub](https://github.com/saroo98/klipino)

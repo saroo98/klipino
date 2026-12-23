@@ -480,8 +480,12 @@ html { scrollbar-gutter: stable; }
   .paste-widgets .zoom { flex-basis: 200px; }
   .dl, .two, .get { gap: 0; }
   .two > div + div, .get > div + div { margin-top: 32px; }
-  .nav { display: none; }
-  .theme { margin-left: auto; }
+  .nav a:not(.guides-link) { display: none; }
+  .top-in { gap: 8px; }
+}
+@media (max-width: 399px) {
+  .theme { min-width: 44px; padding: 0; }
+  .theme-label { display: none; }
 }
 /* On a tablet or phone the working app comes straight after the promise and the buttons; the longer introduction follows it. */
 @media (max-width: 900px) {

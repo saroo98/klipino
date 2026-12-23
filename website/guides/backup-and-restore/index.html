@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to move clipboard history to a new phone | Klipino</title>
+<meta name="description" content="Make an encrypted backup, check what fits before restoring and export individual notes.">
+<link rel="canonical" href="https://saroo98.github.io/klipino/guides/backup-and-restore/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="author" content="Saro Xizirnijad">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#151B17">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Klipino">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://saroo98.github.io/klipino/guides/backup-and-restore/">
+<meta property="og:title" content="How to move clipboard history to a new phone | Klipino">
+<meta property="og:description" content="Make an encrypted backup, check what fits before restoring and export individual notes.">
+<meta property="og:image" content="https://saroo98.github.io/klipino/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "name": "How to move clipboard history to a new phone",
+      "url": "https://saroo98.github.io/klipino/guides/backup-and-restore/",
+      "description": "Make an encrypted backup, check what fits before restoring and export individual notes.",
+      "inLanguage": "en-GB",
+      "image": "https://saroo98.github.io/klipino/img/guides/backup.png",
+      "dateModified": "2026-12-23",
+      "author": {
+        "@type": "Person",
+        "name": "Saro Xizirnijad",
+        "url": "https://github.com/saroo98"
+      },
+      "headline": "How to move clipboard history to a new phone",
+      "datePublished": "2026-12-23",
+      "mainEntityOfPage": "https://saroo98.github.io/klipino/guides/backup-and-restore/",
+      "articleSection": "Privacy and backups"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Klipino",
+          "item": "https://saroo98.github.io/klipino/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://saroo98.github.io/klipino/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How to move clipboard history to a new phone",
+          "item": "https://saroo98.github.io/klipino/guides/backup-and-restore/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script>
+  document.documentElement.classList.add('js');
+  try { if (localStorage.getItem('klipino-site-theme') === 'light') { var d = document.documentElement, m = document.querySelector('meta[name="theme-color"]'), c = document.querySelector('meta[name="color-scheme"]'); d.setAttribute('data-theme', 'light'); if (m) m.setAttribute('content', '#F7F8F4'); if (c) c.setAttribute('content', 'light'); } } catch (e) {}
+</script>
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/site.css">
+<link rel="stylesheet" href="../../css/guides.css">
+<script defer src="../../js/site.js"></script>
+<script defer src="../../js/guides.js"></script>
+<script defer src="../../js/zoom.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../../" aria-label="Klipino home">
+      <svg class="logo-stack" width="30" height="30" viewBox="18 18 72 72" aria-hidden="true">
+        <circle cx="54" cy="54" r="36" fill="#365F4B"/>
+        <g fill="#F7F8F4">
+          <path d="M34.5 42A7.5 7.5 0 0 1 42 34.5H51A7.5 7.5 0 0 1 57.873 39H49.5A10.5 10.5 0 0 0 39 49.5V57.873A7.5 7.5 0 0 1 34.5 51Z"/>
+          <path d="M42 49.5A7.5 7.5 0 0 1 49.5 42H58.5A7.5 7.5 0 0 1 65.373 46.5H57A10.5 10.5 0 0 0 46.5 57V65.373A7.5 7.5 0 0 1 42 58.5Z"/>
+          <path d="M49.5 57A7.5 7.5 0 0 1 57 49.5H66A7.5 7.5 0 0 1 73.5 57V66A7.5 7.5 0 0 1 66 73.5H57A7.5 7.5 0 0 1 49.5 66Z"/>
+        </g>
+      </svg>
+      Klipino
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a class="guides-link" href="../">Guides</a>
+      <a href="../../#features">Features</a>
+      <a href="../../#privacy">Privacy</a>
+      <a href="https://github.com/saroo98/klipino/releases/latest">Get Klipino</a>
+    </nav>
+    <button class="theme" id="theme" type="button" aria-label="Theme: Dark. Switch to light">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor"/></svg>
+      <span class="theme-label">Dark</span>
+    </button>
+  </div>
+</header>
+<main id="main" class="wrap reading">
+<article>
+<header class="guide-intro">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../../">Klipino</a><span aria-hidden="true">/</span><a href="../">Guides</a><span aria-hidden="true">/</span>Privacy and backups
+  </nav>
+  <h1>How to move clipboard history to a new phone</h1>
+  <p>To move clipboard history to a new phone, open <strong>⋮ → Backup &amp; export → Create backup</strong> in Klipino. Transfer the encrypted file, then choose <strong>Restore or import</strong> on the new phone. Keep the old phone intact until you’ve checked the result.</p>
+  <p class="byline"><span>Klipino 2.0.1</span> <time datetime="2026-12-23">23 December 2026</time></p>
+</header>
+<div class="spread">
+  <nav class="on-page" aria-label="On this page">
+    <details>
+      <summary>On this page</summary>
+      <a href="#create-backup">Save a full backup</a>
+      <a href="#restore">Check the preview before restoring</a>
+      <a href="#phone-settings">Set up the new phone</a>
+      <a href="#export">Export or import a few texts</a>
+    <a href="#related">Related guides</a>
+    </details>
+  </nav>
+  <div class="chapters">
+<section class="chapter">
+<h2 id="create-backup">Save a full backup</h2>
+<figure class="side"><a class="zoom" href="../../img/guides/backup.png" data-size="360 800"><img loading="lazy" decoding="async" src="../../img/guides/backup.png" width="360" height="800" alt="Backup and export with pictures and sensitive text selected"></a><figcaption>Check the contents before choosing Create backup.</figcaption></figure>
+<ol>
+  <li>On the old phone, open <strong>Backup &amp; export</strong>. Check <strong>Include images</strong> and <strong>Include sensitive text</strong> before creating the file. Both start on for new installs. The image switch appears when image saving is on.</li>
+  <li>Tap <strong>Create backup</strong>. Enter the same password in both fields and tap <strong>Continue</strong>. Use at least eight characters. Keep the password somewhere you can reach without this phone. Klipino can’t recover it.</li>
+  <li>Choose where to save the <strong>.chbackup</strong> file. Wait for Klipino to show the number of items saved. Copy the file to the new phone, for example with a USB drive.</li>
+</ol>
+<p>A full backup includes your texts, pins, folders, colours and transferable settings. Hiding sensitive text in history doesn’t exclude it from backups.</p>
+</section>
+<section class="chapter">
+<h2 id="restore">Check the preview before restoring</h2>
+<ol>
+  <li>Install the latest Klipino on the new phone and <a href="../shizuku-setup/">connect the recorder</a>. If this phone already has history you need, back it up separately first.</li>
+  <li>Open <strong>⋮ → Backup &amp; export → Restore or import</strong>. Choose the file, check its name and date, enter the backup password and tap <strong>Continue</strong>.</li>
+  <li>Read the preview. Klipino counts sensitive entries without showing their contents. Check for skipped older texts and the number of pictures that fit.</li>
+  <li>Tap <strong>Restore</strong>. Read the report, then look up a familiar pin, open a folder and check an older picture.</li>
+</ol>
+<p>Suppose you have 10 pictures and the file holds 15 more. If the preview says only the newest 20 will fit, you could lose older pictures already on this phone. Tap <strong>Cancel</strong>, choose <strong>Settings → Save images → Last 50</strong> and reopen the file. With image saving off, Klipino skips pictures.</p>
+</section>
+<section class="chapter">
+<h2 id="phone-settings">Set up the new phone</h2>
+<p>Shizuku access, Android permissions and battery settings don’t transfer. The new phone keeps its <a href="../privacy/">privacy protections</a>. Klipino skips expired sensitive text and leaves out all marked entries if <strong>Skip passwords and other sensitive text</strong> is on.</p>
+<p>To restart daily backups, switch on <strong>Back up automatically</strong>, choose a folder and set a password. Klipino backs up changes once a day and keeps the last seven files. Deleting a clip leaves older backups unchanged.</p>
+</section>
+<section class="chapter">
+<h2 id="export">Export or import a few texts</h2>
+<figure class="side square"><a class="zoom square" href="../../img/e/export-light.webp" data-dark="../../img/e/export-dark.webp" data-size="1080 780"><img class="shot-light" loading="lazy" decoding="async" src="../../img/e/export-light.webp" width="1080" height="780" alt="Export choices for TXT, CSV and JSON files"><img class="shot-dark" loading="lazy" decoding="async" src="../../img/e/export-dark.webp" width="1080" height="780" alt="Export choices for TXT, CSV and JSON files"></a><figcaption>These three options create readable text files.</figcaption></figure>
+<p>Hold one entry, tap the others and choose <strong>More → Export</strong>. Tap <strong>Create backup</strong> for an encrypted selection, without pictures or app settings.</p>
+<p>For a readable file, choose TXT, CSV or JSON. JSON keeps titles, pins and folders. All three formats are unencrypted and omit pictures. <strong>Include sensitive text</strong> starts off for each export. Anyone who opens the file can read everything you include.</p>
+<p>TXT and CSV lose the sensitive label and expiry time. If you include a password, importing the file can bring it back as ordinary text. Use an encrypted backup to keep those protections.</p>
+<p>For an export from another clipboard app, try <strong>Restore or import</strong>. Check that the preview separates the entries correctly before tapping <strong>Restore</strong>.</p>
+</section>
+  </div>
+</div>
+</article>
+<section class="further" id="related">
+  <h2>Related guides</h2>
+  <ul class="entries">
+      <li><a href="../privacy/"><span>How Klipino protects your data</span></a></li>
+      <li><a href="../compatibility/"><span>Which phones and Android versions support Klipino?</span></a></li>
+      <li><a href="../image-history/"><span>How to save copied images on Android</span></a></li>
+  </ul>
+</section>
+</main>
+<footer class="wrap reading guide-footer">
+  <a class="button" href="https://github.com/saroo98/klipino/releases/latest">Download Klipino</a>
+  <a href="../">All guides</a>
+  <a href="../../#privacy">Privacy</a>
+  <a href="https://github.com/saroo98/klipino">Source</a>
+  <a href="#top">Back to top ↑</a>
+</footer>
+</body>
+</html>
