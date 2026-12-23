@@ -298,11 +298,11 @@ class FeatureChecks(private val test:Instrumentation,private val arguments:Bundl
         val specs=ComponentName(context,ClipboardTileService::class.java).let { listOf(it.flattenToString(),it.flattenToShortString()) }.map { "spec=custom($it)" }
         fun tileSpec(line:String)=specs.any(line::contains)
         val tileTitle=context.packageManager.getServiceInfo(ComponentName(context,ClipboardTileService::class.java),0).loadLabel(context.packageManager).toString()
-        // The tile is described "Clipboard, Quick copy, ...". Android's own clipboard overlay, shown after a copy, has a node described
-        // just "Clipboard", the debug build's tile title, so the tile is looked for by its title and the comma after it.
+        check(tileTitle==context.applicationInfo.loadLabel(context.packageManager).toString() &&
+            context.getString(R.string.tile_name)==context.getString(R.string.app_name)) { "Quick Settings must use the app name" }
+        // The comma distinguishes the tile's description from the app name alone.
         val tileLabel="$tileTitle,"
-        // The floating panel's heading, looked for only in our own windows: a Clipboard tile in Quick Settings
-        // (another Klipino build's, or ours while the shade collapses) is described "Clipboard, Quick copy, ...".
+        // Only our own windows count. A tile in the shade can also say "Quick copy".
         fun panelHeading()=node("Quick copy",context.packageName)
         fun shadeCollapsed():Boolean {
             val dump=shell("dumpsys activity service com.android.systemui/.SystemUIService")

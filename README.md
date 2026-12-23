@@ -88,7 +88,7 @@ Hold the app icon and choose **New note** to write something down. To send a sho
 
 ### Quick copy without leaving your app
 
-Pull down Quick Settings and tap **Clipboard**. Pick a pinned reply, a recent copy or a picture. With the recorder connected, Klipino can paste into compatible fields. Turn off **Paste after picking** if you only want to copy.
+Pull down Quick Settings and tap **Klipino**. Pick a pinned reply, a recent copy or a picture. With the recorder connected, Klipino can paste into compatible fields. Turn off **Paste after picking** if you only want to copy.
 
 | Where you are | What to do |
 | --- | --- |
@@ -100,7 +100,7 @@ Pull down Quick Settings and tap **Clipboard**. Pick a pinned reply, a recent co
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/readme/access-dark.png">
-    <img src="docs/readme/access-light.png" width="560" alt="Left: Quick Settings with the Clipboard tile, and Klipino's notification with Pause, Quick copy and Stop recorder. Right: the widget on a home screen with recent pictures and three pinned entries, once with a solid background and once with a clear one">
+    <img src="docs/readme/access-light.png" width="560" alt="Left: Quick Settings with Klipino's tile and notification with Pause, Quick copy and Stop recorder. Right: the widget on a home screen with recent pictures and three pinned entries, once with a solid background and once with a clear one">
   </picture>
 </p>
 
@@ -185,7 +185,7 @@ The full security model, including what encryption does not protect against, is 
 1. **Install Shizuku-Next.** [Download it](https://github.com/rushiranpise/Shizuku-Next/releases/latest/download/shizuku-next.apk) and open the file to install it. This free helper lets Klipino record your copies in the background. Return to Klipino after installing it.
 2. **Turn on wireless debugging.** Connect to Wi-Fi. Open **Settings › About phone** and tap **Build number** 7 times (on Samsung it is under **Software information**; on Xiaomi, Redmi and POCO phones, tap **OS version** or **MIUI version**). Return to Klipino's guide and tap **Developer options**. Under Debugging, turn on **Wireless debugging**, choose **Always allow on this network**, then tap the words beside the switch to open its settings.
 3. **Start Shizuku-Next.** Open it, allow notifications and tap **Start**; if asked, choose **Manual**. The first time, pair it: in Wireless debugging, tap **Pair device with pairing code**, keep the six-digit code visible, pull down notifications and enter it in Shizuku-Next's notification. When Shizuku-Next says Running, return to Klipino.
-4. **Allow Klipino access.** Shizuku-Next gives Klipino access through Android's debugging shell so it can record your copies; you can revoke this in Shizuku-Next at any time. Tap **Allow access** and choose **Always allow**. On Android 13 and newer, allow Klipino notifications if you want recorder alerts and **Quick copy** in the notification.
+4. **Allow Klipino access.** Shizuku-Next gives Klipino access through Android's debugging shell so it can record your copies; you can revoke this in Shizuku-Next at any time. Tap **Allow access**, then **Always allow** in Shizuku-Next or **Allow all the time** in Shizuku. On Android 13 and newer, allow Klipino notifications if you want recorder alerts and **Quick copy** in the notification.
 5. **Check recording.** **Run connection test** replaces your clipboard with a short test text and checks that Klipino sees it; the test text doesn't appear in history. Then copy something in another app: it appears in Klipino.
 6. **Background reliability.** Let Klipino and Shizuku-Next use the battery without restrictions. On Xiaomi, Redmi and POCO phones, choose **No restrictions** for both. On Samsung and on Android 14 or newer, if you see **Allow background usage**, tap the words beside the switch, leave it on and choose **Unrestricted**.
 7. **After a restart.** In Shizuku-Next, open **Settings › Startup** and turn on **Start on boot**. On Xiaomi, Redmi and POCO phones, also turn on **Autostart** for Klipino and Shizuku-Next (**Settings › Apps › Permissions › Autostart**). Some phones still need you to open Shizuku-Next and tap **Start** after a restart.
@@ -196,7 +196,7 @@ You can reopen the guide under **Help & privacy**. It has instructions for Samsu
 
 **Already use Shizuku** or another compatible app? That works too. To switch to Shizuku-Next, uninstall Shizuku first: the two cannot be installed side by side.
 
-**The tile.** Add the Clipboard tile from **Quick Settings › Edit**. On Android 13 and newer, you can also add it from Klipino's **Settings › Quick access**.
+**The tile.** Add the Klipino tile (called **Clipboard** in 2.0.0) from **Quick Settings › Edit**. On Android 13 and newer, you can also add it from Klipino's **Settings › Quick access**.
 
 On Android 12 and newer you may see **“Shell pasted from your clipboard”** when you copy. Klipino's recorder runs as the shell, so Android names the shell. Go to **Settings › Privacy › Clipboard access notices** in Klipino for a shortcut to Android's privacy settings. Turning off the notice there affects all apps.
 

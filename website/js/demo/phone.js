@@ -344,9 +344,9 @@ K.phone = (function () {
     }
     var panel = el.shade = h('div', { class: 'ph-shade', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Quick Settings' },
       h('p', { class: 'ph-shade-time', text: time() }), tiles,
-      a.tileEnabled ? null : h('p', { class: 'ph-shade-note', text: 'The Clipboard tile is off in Klipino’s settings.' }),
+      a.tileEnabled ? null : h('p', { class: 'ph-shade-note', text: 'The Klipino tile is off in Settings.' }),
       notification(),
-      simNote('Simulated Quick Settings. Only the Clipboard tile and Klipino’s notification work.'));
+      simNote('Simulated Quick Settings. Only Klipino’s tile and notification work.'));
     el.shadeScrim = h('div', { class: 'q-scrim' });
     el.shadeScrim.addEventListener('click', closeShade);
     panel.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); closeShade(); return; } ui.cycle(panel, e); });

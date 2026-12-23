@@ -5,7 +5,7 @@ Klipino is a private clipboard history manager for Android. Save text and images
 It is an app, not a keyboard. Keep the keyboard you use.
 
 <b>Copy and paste</b>
-• Tap the Clipboard tile in Quick Settings to open Quick copy over your app. Choose from pinned and recent copies, search your history or filter by folder. Tap an entry to copy it and, in supported apps, paste it. You can turn pasting off.
+• Tap the Klipino tile in Quick Settings to open Quick copy over your app. Choose from pinned and recent copies, search your history or filter by folder. Tap an entry to copy it and, in supported apps, paste it. You can turn pasting off.
 • Quick copy also opens from the notification and the app icon shortcut. The notification can also pause recording. The home screen widget copies an entry with one tap, and the text-selection menu replaces the selected text with a saved one.
 • Keep up to 10, 20, 50, 100 or 200 images, or none. Images are limited to 64 MB each and 1 GB in total.
 

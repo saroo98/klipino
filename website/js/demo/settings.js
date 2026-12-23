@@ -218,7 +218,7 @@ K.settings = (function () {
   function requestTile() {
     if (!S().app.tileEnabled) { ui.notice(K.s('tile_disabled_notice')); return; }
     ui.sheet(null, function (box, close) {
-      box.appendChild(h('div', { class: 'k-system-tile' }, h('span', { class: 'k-system-tile-icon' }, K.icon('klipino', 24)), h('span', {}, h('strong', { text: K.s('tile_name') }), h('span', { text: K.s('app_name') }))));
+      box.appendChild(h('div', { class: 'k-system-tile' }, h('span', { class: 'k-system-tile-icon' }, K.icon('klipino', 24)), h('strong', { text: K.s('tile_name') })));
       box.appendChild(ui.paragraph('Add this tile to Quick Settings?'));
       box.appendChild(h('div', { class: 'k-actions-end' },
         ui.button("Don’t add tile", { onClick: close }),
@@ -304,7 +304,8 @@ K.settings = (function () {
     'hide history in recents': 'recent apps overview privacy',
     'appearance': 'theme dark light night mode colour color',
     'motion': 'animation reduce',
-    'clipboard tile in quick settings': 'tile shade',
+    'klipino tile in quick settings': 'clipboard shade',
+    'add the klipino tile': 'clipboard',
     'position': 'top middle bottom',
     'search field': 'search find',
     'quick copy': 'picker panel paste',

@@ -55,7 +55,7 @@ class DaemonClient(private val context: Context) {
     private fun button(state:Situation)=app.klipino.ui.RecorderWords.action(context,state).orEmpty()
     private var connectionIssue=""
     private var connecting=false
-    private var permissionDenied=false
+    private var manualApproval=false
     private var connectionEpoch=0
     val preferences=RecorderPreferences(context)
     @Volatile private var options=RecoveryOptions()
@@ -170,9 +170,11 @@ class DaemonClient(private val context: Context) {
         Shizuku.addBinderDeadListener { main.post { disconnected("Service stopped. Start it again, then reconnect.") } }
         Shizuku.addRequestPermissionResultListener { requestCode, grant ->
             if(requestCode==71)main.post {
-                permissionDenied=grant!=PackageManager.PERMISSION_GRANTED
-                if(!permissionDenied && !pendingStop && activatedThisSession && !options.explicitlyStopped)connectAllowed()
-                else { connecting=false;message=if(serviceIsSui())context.getString(R.string.sui_shell_body) else "Permission denied. Allow Klipino in Shizuku's authorised apps.";changed() }
+                val granted=grant==PackageManager.PERMISSION_GRANTED
+                // Shizuku and Shizuku-Next also return a one-time refusal when the phone limits ADB.
+                manualApproval=!granted && (serviceIsSui() || managerPackage()!=SHIZUKU_MANAGER)
+                if(granted && !pendingStop && activatedThisSession && !options.explicitlyStopped)connectAllowed()
+                else { connecting=false;message=app.klipino.ui.RecorderWords.meaning(context,situation());changed() }
             }
         }
         io.execute {
@@ -351,8 +353,9 @@ class DaemonClient(private val context: Context) {
         /** Added to the 30 seconds a connection may take while the recorder is loading the history. */
         const val LARGE_HISTORY_EXTRA_MS=75_000L
         private const val IMPORT_BATCH_BYTES=256*1024
+        private const val SHIZUKU_MANAGER="moe.shizuku.privileged.api"
         /** Must match the manifest's package queries. */
-        val MANAGERS=listOf("moe.shizuku.privileged.api","com.churan.shizako",
+        val MANAGERS=listOf(SHIZUKU_MANAGER,"com.churan.shizako",
             "eu.darken.porter","com.hamondev.shevery","af.shizuku.plus.api")
     }
     /** A shortcut is safe only when the installed manager is unambiguous. */
@@ -402,7 +405,7 @@ class DaemonClient(private val context: Context) {
                 ConnectionStage.MISSING else ConnectionStage.STOPPED
             Shizuku.getVersion()<MIN_SERVICE_API -> ConnectionStage.OUTDATED
             Shizuku.checkSelfPermission()!=PackageManager.PERMISSION_GRANTED ->
-                if(permissionDenied || Shizuku.shouldShowRequestPermissionRationale()) ConnectionStage.DENIED else ConnectionStage.PERMISSION
+                if(manualApproval || Shizuku.shouldShowRequestPermissionRationale()) ConnectionStage.DENIED else ConnectionStage.PERMISSION
             else -> serviceStage(Shizuku.getVersion(),Shizuku.getUid()) ?: ConnectionStage.FAILED
         }
     } catch (_:Exception) { ConnectionStage.STOPPED }

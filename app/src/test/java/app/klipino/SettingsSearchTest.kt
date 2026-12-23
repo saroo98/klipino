@@ -87,6 +87,8 @@ class SettingsSearchTest {
         has("Restore",s("restore"))
         has("Export",s("export_text"),s("export_csv"),s("export_json"))
         has("Widget",s("custom_text_size"),s("custom_background"),s("custom_shows"))
+        has("Klipino tile",s("tile_enabled"),s("add_tile_menu"))
+        has("Clipboard tile",s("tile_enabled"),s("add_tile_menu"))
         has("Search",s("custom_search"),s("exclude_sensitive_search"))
         has("Limit",s("history_limit"),s("storage_limit"),s("save_images"))
         has("Duplicate",s("duplicate_handling"))

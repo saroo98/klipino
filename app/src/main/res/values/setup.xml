@@ -5,7 +5,8 @@
     <string name="setup_debugging_xiaomi">Connect to Wi-Fi. Tap About phone below and tap OS version (MIUI version on older phones) seven times. Then return to Klipino and tap Developer options.</string>
     <string name="setup_pair">In Developer options, find Wireless debugging under Debugging. Turn it on and choose Always allow on this network, then tap the words beside the switch to open its settings.</string>
     <string name="setup_start">Open %1$s and allow notifications. Tap Start. If asked, choose Manual.</string>
-    <string name="setup_authorise">Tap Allow access and choose Always allow.</string>
+    <string name="setup_authorise">Tap Allow access, then choose Always allow or Allow all the time. If no prompt appears, open the helper’s app list and turn on Klipino.</string>
+    <string name="guide_adb_xiaomi">If %1$s says ADB access is limited, check USB debugging (Security settings) in Developer options. It’s separate from USB debugging. Restart %1$s and try again.</string>
     <string name="download_shizuku">Download Shizuku-Next</string>
     <string name="setup_status_done">Done</string>
     <string name="setup_status_next">Do this next</string>

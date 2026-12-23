@@ -48,19 +48,20 @@ def main():
     def tree():
         adb('shell','uiautomator','dump',xml)
         return ET.fromstring(adb('shell','cat',xml))
-    def find(root,label):
-        return next((n for n in root.iter('node') if n.get('text')==label or n.get('content-desc')==label or
-                     n.get('content-desc','').startswith(label+', ')),None)
+    def find(root,*labels):
+        prefixes=tuple(label+', ' for label in labels)
+        return next((n for n in root.iter('node') if n.get('text') in labels or n.get('content-desc') in labels or
+                     n.get('content-desc','').startswith(prefixes)),None)
     def bounds(node):
         values=list(map(int,re.findall(r'\d+',node.get('bounds',''))))
         if len(values)!=4:raise RuntimeError('No observed UI bounds')
         return values
     def tap(node):
         x1,y1,x2,y2=bounds(node);adb('shell','input','tap',str((x1+x2)//2),str((y1+y2)//2))
-    def await_tree(label):
+    def await_tree(label,*aliases):
         end=time.monotonic()+15
         while time.monotonic()<end:
-            root=tree();n=find(root,label)
+            root=tree();n=find(root,label,*aliases)
             if n is not None:return root,n
         raise RuntimeError('Missing UI control: '+label)
     def capture_setting(value):
@@ -94,6 +95,8 @@ def main():
     producer=package+'.test/app.klipino.SyntheticClipboardActivity'
     adb('shell','am','start','-W','-n',producer)
     intervals=[0,0] if args.smoke else [60]*10+[120]*2
+    # Earlier builds used Clipboard. A bare app label could match a notification.
+    tile_labels=('Klipino validation, Quick copy','Clipboard validation, Quick copy')
     trials=[];started=time.monotonic()
     try:
         for number,wait in enumerate(intervals,1):
@@ -101,13 +104,13 @@ def main():
             end=time.monotonic()+wait
             while time.monotonic()<end:time.sleep(min(1,end-time.monotonic()))
             adb('shell','cmd','statusbar','expand-settings')
-            root=tree();tile=find(root,'Clipboard validation')
+            root=tree();tile=find(root,*tile_labels)
             if tile is None:
                 pager=next((n for n in root.iter('node') if n.get('resource-id')=='com.android.systemui:id/qs_pager'),None)
                 if pager is None:raise RuntimeError('Observed QS pager unavailable')
                 x1,y1,x2,y2=bounds(pager)
                 adb('shell','input','swipe',str(x2-80),str((y1+y2)//2),str(x1+80),str((y1+y2)//2),'500')
-                root,tile=await_tree('Clipboard validation')
+                root,tile=await_tree(*tile_labels)
             if 'Quick copy' not in tile.get('content-desc',''):raise RuntimeError('Validation tile is not configured for quick copy')
             if adb('shell','pidof','screenrecord'):raise RuntimeError('Another screen recording is active')
             adb('shell','dumpsys','gfxinfo',package,'reset')

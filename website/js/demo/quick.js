@@ -1,4 +1,4 @@
-/* The Quick copy panel the Clipboard tile opens over any app (ui/QuickCopyDialog.kt): search, All / Pinned / folders,
+/* The Quick copy panel the Klipino tile opens over any app (ui/QuickCopyDialog.kt): search, All / Pinned / folders,
    the recorder's line, images and up to 12 saved texts. A pick copies, closes and, if set, pastes. The notification, the
    app icon and the text selection menu open the same list in a floating window (ui/PickerActivity.kt). */
 window.K = window.K || {};

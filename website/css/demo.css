@@ -861,8 +861,6 @@ textarea.k-field { resize: none; min-height: 9.5em; }
 .k-help-setup { margin: 0 0 8px; }
 .k-preview-line { margin: 0 0 6px; padding: 10px 14px; border-radius: 12px; background: var(--surface-2); font-size: calc(14px * var(--fs, 1)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .k-system-tile { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; padding: 12px 16px; border-radius: 20px; background: var(--surface-2); }
-.k-system-tile strong { display: block; }
-.k-system-tile span span { font-size: calc(13px * var(--fs, 1)); color: var(--muted); }
 .k-system-tile-icon { display: inline-flex; padding: 8px; border-radius: 50%; background: var(--accent); color: var(--on-accent); }
 .k-sim-btn { margin-top: 8px; }
 

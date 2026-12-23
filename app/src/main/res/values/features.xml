@@ -31,8 +31,8 @@
     <string name="recovery_notification">Recovery notification</string>
     <string name="background_suggestion">Suggest background setup once</string>
     <string name="quick_access">Quick access</string>
-    <string name="tile_enabled">Clipboard tile in Quick Settings</string>
-    <string name="tile_disabled_notice">Turn on the Clipboard tile in Settings first.</string>
+    <string name="tile_enabled">Klipino tile in Quick Settings</string>
+    <string name="tile_disabled_notice">Turn on the Klipino tile in Settings first.</string>
     <string name="quick_copy">Quick copy</string>
     <string name="open_full_history">Open full history</string>
     <string name="privacy">Privacy</string>

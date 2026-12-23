@@ -40,7 +40,7 @@ android {
                 applicationIdSuffix = ".validation"
                 versionNameSuffix = "-validation"
                 manifestPlaceholders["appLabel"] = "Klipino validation"
-                manifestPlaceholders["tileLabel"] = "Clipboard validation"
+                manifestPlaceholders["tileLabel"] = "Klipino validation"
             }
         }
         getByName("release") {

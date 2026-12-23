@@ -52,7 +52,7 @@ class PhoneObservationChecks(private val test:Instrumentation,private val argume
             return "PRODUCTION_PAUSE ${JSONObject().put("before",original).put("after",desired)}\nPASS Production pause acknowledged without reading or deleting history.\n"
         }
         val controls=JSONObject()
-        val labels=setOf("Pause recording","Automatic recovery","Resume after reboot","Suggest background setup once","Return after copying","Clipboard tile in Quick Settings","Block screenshots","Hide history in Recents","Skip passwords and other sensitive text","Auto-delete sensitive text")
+        val labels=setOf("Pause recording","Automatic recovery","Resume after reboot","Suggest background setup once","Return after copying","Clipboard tile in Quick Settings",test.targetContext.getString(R.string.tile_enabled),"Block screenshots","Hide history in Recents","Skip passwords and other sensitive text","Auto-delete sensitive text")
         for(index in 0..7) {
             val settings=current()
             settings.filter { it.className?.toString()=="android.widget.Switch" && it.text?.toString() in labels }

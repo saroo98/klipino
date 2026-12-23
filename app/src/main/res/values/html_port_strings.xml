@@ -6,7 +6,7 @@
     <string name="html_port_notification_summary">Android notification settings</string>
     <string name="html_port_suggestion_body">Show battery tips once after setup.</string>
     <string name="html_port_tile_add_summary">To your Quick Settings</string>
-    <string name="html_port_tile_disabled_summary">Turn on the Clipboard tile first</string>
+    <string name="html_port_tile_disabled_summary">Turn on the Klipino tile first</string>
     <string name="html_port_tile_opens">Tile opens</string>
     <string name="html_port_recents_body">Hide the preview in Recents.</string>
     <string name="html_port_motion_preference">Motion</string>

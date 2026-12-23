@@ -58,7 +58,7 @@
     <string name="pause_recording">Pause recording</string>
     <string name="resume_recording">Resume recording</string>
     <string name="history_limit">History limit</string>
-    <string name="add_tile_menu">Add the Clipboard tile</string>
+    <string name="add_tile_menu">Add the Klipino tile</string>
     <string name="connection_test">Connection test</string>
     <string name="diagnostics">Diagnostics</string>
     <string name="appearance">Appearance</string>
@@ -131,12 +131,12 @@
     <string name="help_setup">Setup guide</string>
     <string name="version_license">Klipino %1$s · by Saro Xizirnijad · GPL-3.0 license</string>
     <string name="open_faster">Open history faster</string>
-    <string name="tile_body">Add the Clipboard tile to pick from your newest copies in Quick Settings. It asks you to unlock first.</string>
+    <string name="tile_body">Add the Klipino tile to pick from your newest copies in Quick Settings. It asks you to unlock first.</string>
     <string name="add_tile">Add tile</string>
     <string name="not_now">Not now</string>
     <string name="tile_manual">You can also add it from Quick Settings → Edit.</string>
-    <string name="tile_manual_legacy">Open Quick Settings, tap Edit (the pencil), and drag Clipboard into your tiles.</string>
-    <string name="tile_available">Clipboard tile is available</string>
+    <string name="tile_manual_legacy">Open Quick Settings, tap Edit (the pencil), and drag Klipino into your tiles.</string>
+    <string name="tile_available">Klipino tile is available</string>
     <string name="tile_subtitle">Open history</string>
     <string name="appearance_body">Choose how Klipino looks.</string>
     <string name="system">System</string>

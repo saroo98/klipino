@@ -18,9 +18,9 @@ Open the generated APK on your phone and use Android's installation prompts. Sta
 
 Open **⋮ → Diagnostics → Run connection test**. It temporarily replaces the current Android clipboard with harmless test text. It does not insert that test into your saved history. Read the result in Diagnostics.
 
-Use **Settings → Quick access → Add the Clipboard tile** to add **Clipboard**. Keep your existing keyboard selected. Copy normal text in other apps; open Klipino from the icon or tile to retrieve it. Tap a saved item to copy it and return, then paste normally.
+Go to **Settings → Quick access → Add the Klipino tile**. In 2.0.0, look for **Clipboard**. Keep your existing keyboard selected. Copy normal text in other apps; open Klipino from the icon or tile to retrieve it. Tap a saved item to copy it and return, then paste normally.
 
-On Android 11–12, the app explains how to drag Clipboard into Quick Settings using Edit. On these versions, blocking screenshots also hides Recents previews; the separate Recents control requires Android 13+.
+On Android 11–12, the app explains how to drag **Klipino** into Quick Settings using Edit. On these versions, blocking screenshots also hides Recents previews; the separate Recents control requires Android 13+.
 
 Tap **View** on an entry to read it whole; holding an entry selects it. Use **Settings → Appearance** for System, Light, or Dark. Turn off **Settings → Return after copying** to stay in the app after copying.
 

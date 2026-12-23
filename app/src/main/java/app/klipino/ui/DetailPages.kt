@@ -214,7 +214,8 @@ class DetailPages(private val ui:Ui) {
         }
         // What the access is and how to take it back, before the button that asks for it. The button is named as the main page
         // names the same way out.
-        step(4,R.string.html_port_setup_connect,listOf(R.string.guide_access_why,R.string.setup_authorise)) {
+        step(4,R.string.html_port_setup_connect,listOfNotNull(R.string.guide_access_why,R.string.setup_authorise,
+            R.string.guide_adb_xiaomi.takeIf { BackgroundSettings.xiaomi })) {
             action(it,RecorderWords.actionId(WayOut.ALLOW)!!,click=connect)
         }
         // What the test does to the clipboard is said before the tap. After a pass, a real copy is what is left to try.
