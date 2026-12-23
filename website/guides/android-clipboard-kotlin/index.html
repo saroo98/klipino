@@ -130,7 +130,7 @@
 <section class="chapter">
 <h2 id="copy-sensitive-text">Mark a new text clip as sensitive</h2>
 <p>Add this extension to a Kotlin file in the same package as your Activity. Set <code>compileSdk</code> to 33 or higher. You can keep <code>minSdk</code> at 30 (Android 11). Copying text from your own app doesn’t require Shizuku. See the <a href="https://github.com/saroo98/klipino/blob/v2.0.1/LICENSE">project licence</a> and <a href="https://github.com/saroo98/klipino/blob/v2.0.1/NOTICE">notice</a> before reusing code.</p>
-<pre><code>import android.content.ClipData
+<pre tabindex="0" role="region" aria-label="Kotlin clipboard extension"><code>import android.content.ClipData
 import android.content.ClipDescription
 import android.content.ClipboardManager
 import android.os.PersistableBundle
@@ -147,7 +147,7 @@ fun ClipboardManager.copySensitiveText(value: String) {
 <section class="chapter">
 <h2 id="copy-button">Connect a Copy button</h2>
 <p>In your Activity’s <code>onCreate()</code>, add these lines after you initialise <code>copyButton</code>. Import <code>android.content.ClipboardManager</code> if the Activity is in another file.</p>
-<pre><code>val clipboard = getSystemService(ClipboardManager::class.java)
+<pre tabindex="0" role="region" aria-label="Kotlin Copy button"><code>val clipboard = getSystemService(ClipboardManager::class.java)
 copyButton.isEnabled = clipboard != null
 if (clipboard != null) {
     copyButton.setOnClickListener {

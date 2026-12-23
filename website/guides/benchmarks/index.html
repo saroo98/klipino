@@ -216,11 +216,11 @@
 <p>Both downloads contain the measurements, source and instructions. Start by checking the published files offline with Python 3.11 or newer. Extract each ZIP to a separate folder. Run its command in that folder.</p>
 <h3>Phone timings and battery estimates</h3>
 <p><a href="klipino-2.0.1-phones.zip" download>Download the phone tests</a>. The summary reads the three JSON files. It doesn’t connect to a device.</p>
-<pre><code>python summarize.py galaxy-a15.json redmi-13c.json redmi-note-8.json</code></pre>
+<pre tabindex="0" role="region" aria-label="Phone test verification command"><code>python summarize.py galaxy-a15.json redmi-13c.json redmi-note-8.json</code></pre>
 <p>For a fresh run, follow METHODS.md. Use a private test phone with harmless entries. History will be visible during the test. Start at Home, keep the phone awake and unplug it for battery readings. The script checks the APK hash and stops if a process restarts.</p>
 <h3>Clipboard recording</h3>
 <p><a href="klipino-2.0.1-recording.zip" download>Download the recording test</a>. Compare the writer logs with the full export and check the recorder’s CPU counters.</p>
-<pre><code>python verify.py results</code></pre>
+<pre tabindex="0" role="region" aria-label="Recording test verification command"><code>python verify.py results</code></pre>
 <p>To generate a new set, follow README.md on a disposable Android 14 emulator with clipboard sharing off. The test replaces the clipboard, resets emulator battery statistics and exports the entire test history. Keep personal data off that emulator.</p>
 </section>
 <section class="chapter">
