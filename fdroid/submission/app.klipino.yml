@@ -14,9 +14,9 @@ Repo: https://github.com/saroo98/klipino.git
 Binaries: https://github.com/saroo98/klipino/releases/download/v%v/Klipino.apk
 
 Builds:
-  - versionName: 2.0.0
-    versionCode: 21
-    commit: v2.0.0
+  - versionName: 2.0.1
+    versionCode: 22
+    commit: v2.0.1
     subdir: app
     gradle:
       - yes
@@ -30,5 +30,5 @@ MaintainerNotes: |-
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-CurrentVersion: 2.0.0
-CurrentVersionCode: 21
+CurrentVersion: 2.0.1
+CurrentVersionCode: 22

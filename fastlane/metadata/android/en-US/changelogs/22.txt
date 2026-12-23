@@ -1,0 +1,5 @@
+If Shizuku or Shizuku-Next refuses access once, tap “Allow access” to try again. The setup guide explains what to check on Xiaomi, Redmi and POCO phones if ADB access is limited.
+
+If Android force-stops Klipino before the first connection, you can still see how to install or start the helper.
+
+The Quick Settings tile is now called Klipino. Searching Settings for “Clipboard tile” still finds it.

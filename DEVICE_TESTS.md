@@ -1,6 +1,6 @@
 # Pixel 8 Pro / Android 17 acceptance checks
 
-The [Klipino 2.0 release record](docs/release-2.0.0/RELEASE.md) covers the signed update on Android 16. No physical phone or Pixel result below is a 2.0.0 test.
+The [2.0.1 release record](docs/release-2.0.1/RELEASE.md) covers signed upgrades on three phones and two emulators. The [2.0.0 release record](docs/release-2.0.0/RELEASE.md) covers the earlier signed update on Android 16. The historical Pixel tests below used earlier versions.
 
 **Current evidence: see `VERIFICATION.md`.** This is the broader acceptance checklist, including tests beyond this release's device coverage. Do not infer every item passed from a successful build or connection test.
 

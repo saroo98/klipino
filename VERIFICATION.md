@@ -1,16 +1,16 @@
 Klipino was named ClipHistory (app id app.cliphistory) until version 1.4.9.
 
-# Verify Klipino 2.0.0
+# Verify Klipino 2.0.1
 
-The signed APK for `app.klipino` has version code 21 and requires Android 11 or newer. Match it to tag `v2.0.0` using the checks below. [Download the signed APK](https://github.com/saroo98/klipino/releases/download/v2.0.0/Klipino.apk). The [release record](docs/release-2.0.0/RELEASE.md) separates local checks from earlier [device tests](DEVICE_TESTS.md).
+The signed APK for `app.klipino` has version code 22 and requires Android 11 or newer. Match it to tag `v2.0.1` using the checks below. [Download the signed APK](https://github.com/saroo98/klipino/releases/download/v2.0.1/Klipino.apk). The [release record](docs/release-2.0.1/RELEASE.md) separates local checks from earlier [device tests](DEVICE_TESTS.md).
 
 | What | Expected SHA-256 |
 |---|---|
-| `Klipino.apk` | `29e304996cef9c7d6c4b1cf569fb09e8b13b61e9cc845d8f50c7452de4a54666` |
+| `Klipino.apk` | `a972d491293efab1efe3b892e4b4c75c4840df37b80966d36bf0476b8ab65c3c` |
 | Signing certificate (APK Signature Scheme v3) | `daa1229f6dc205668ccb0ffe53966110b8bef5ea69dcca1e8d8cdfc8cdbb366f` |
-| Unsigned build of `v2.0.0` | `209c39ed2e6bef58c2f3854db59bc237da736291b87e33d40cbbafa1c3993a7c` |
+| Unsigned build of `v2.0.1` | `114f565854bca95e8512264f2ec22afc01e8c4880d23d413e2ad73b4ea02fbc6` |
 
-Klipino 2.0.0 uses the same signing key as Klipino 1.5.0. ClipHistory 1.4.9 and older used another key and the application ID `app.cliphistory`, so 2.0.0 installs as a new app next to ClipHistory and does not update it.
+Klipino 2.0.1 uses the same signing key as Klipino 2.0.0 and 1.5.0. ClipHistory 1.4.9 and older used another key and the application ID `app.cliphistory`, so 2.0.1 installs as a new app next to ClipHistory and does not update it.
 
 ## Check the APK
 
@@ -31,14 +31,14 @@ It should print `Verified using v3 scheme (APK Signature Scheme v3): true` and `
 
 ## Build the same APK
 
-The Windows and Linux builds from the same tag produce identical unsigned bytes. Applying the release signature to that unsigned APK reproduces the file above byte for byte. The local F-Droid build used a clone of the tagged source and the signed reference served on loopback. The [F-Droid pipeline](https://gitlab.com/xizirsaro/fdroiddata/-/pipelines/3230607311) also passed with the public source and signed APK.
+Compare the unsigned build with the hash above. Applying the published signature to the exact unsigned bytes should reproduce the signed APK byte for byte. See the [F-Droid review](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/63481) for the current status.
 
 1. Clone the repository and check out the tag. The APK records no Git revision, so a later documentation commit or a source archive of the release builds the same APK.
 
    ```sh
    git clone https://github.com/saroo98/klipino.git
    cd klipino
-   git checkout v2.0.0
+   git checkout v2.0.1
    ```
 
 2. Build it unsigned with the toolchain pinned in [BUILDING.md](BUILDING.md) (JDK 17, platform android-37.0, Build Tools 36.0.0):

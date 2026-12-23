@@ -2,7 +2,7 @@
 
 ## Verification boundary
 
-The current release, 2.0.0, its expected hashes and how to rebuild it are in `VERIFICATION.md`; see the [2.0 release record](docs/release-2.0.0/RELEASE.md) for the checks performed. Windows, Linux and device results are recorded separately for each version. Earlier Linux or physical-device results do not qualify this candidate. Device coverage does not guarantee compatibility across all Android manufacturers or future OS updates. The [F-Droid guide](docs/F_DROID_ANDROID_GUIDE.md) lists the remaining independent-build and publication gates.
+The current release, 2.0.1, its expected hashes and how to rebuild it are in `VERIFICATION.md`; see the [2.0.1 release record](docs/release-2.0.1/RELEASE.md) for the checks performed. Windows, Linux and device results are recorded separately for each version. Earlier Linux or physical-device results do not qualify this candidate. Device coverage does not guarantee compatibility across all Android manufacturers or future OS updates. The [F-Droid guide](docs/F_DROID_ANDROID_GUIDE.md) lists the remaining independent-build and publication gates.
 
 ## Pinned app toolchain
 
@@ -68,7 +68,7 @@ Actual installation and device acceptance tests are separate from compilation. F
 
 The output is `app/build/outputs/apk/release/app-release-unsigned.apk`. This option explicitly ignores local personal signing files. Clean public checkouts are unsigned by default. F-Droid builds from `fdroid/metadata/app.klipino.yml`; no keystore or password is required. The release uses upstream signature verification through `Binaries`, to preserve the installed signing identity when F-Droid can reproduce the APK.
 
-For an exact reproducible binary, build the release's tag, such as `v2.0.0`; `VERIFICATION.md` has the steps and the expected hashes (historical 1.3.0 evidence remains in `docs/release-1.3/RELEASE.md`). The APK records no Git revision, so the release tag, a later documentation commit and a source archive of the same app source all build the same APK. A working tree with changes to the app does not.
+For an exact reproducible binary, build the release's tag, such as `v2.0.1`; `VERIFICATION.md` has the steps and the expected hashes (historical 1.3.0 evidence remains in `docs/release-1.3/RELEASE.md`). The APK records no Git revision, so the release tag, a later documentation commit and a source archive of the same app source all build the same APK. A working tree with changes to the app does not.
 
 Sign the unsigned output separately using the private Klipino key (`.signing/klipino.jks`, alias `klipino`) and Build Tools 36.0.0 `apksigner sign --alignment-preserved true`. Supply passwords through environment variable names, never literal command arguments. The alignment option avoids a [known signature-copying incompatibility](https://github.com/obfusk/apksigcopier#what-about-signatures-made-by-apksigner-from-build-tools--3500-rc1). Version 1.2.0 was reproduced from Windows and Linux clones, then checked with apksigcopier 1.1.1 and signature verification. See `docs/release-1.2/RELEASE.md` for digests.
 

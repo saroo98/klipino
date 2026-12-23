@@ -1,6 +1,6 @@
 # Start here
 
-**Klipino 2.0.0, code 21, Android 11+.** Klipino was named ClipHistory (app id app.cliphistory) until version 1.4.9. Klipino 2.0.0 installs as a new app with the id `app.klipino`, separate from ClipHistory.
+**Klipino 2.0.1, code 22, Android 11+.** Klipino was named ClipHistory (app id app.cliphistory) until version 1.4.9. Klipino 2.0.1 updates 2.0.0 in place. Klipino uses `app.klipino` and installs separately from ClipHistory.
 
 Use the signed release from https://github.com/saroo98/klipino/releases. See `VERIFICATION.md` for current build and device evidence. The source archive includes no private signing key.
 

@@ -21,6 +21,13 @@ Builds:
     gradle:
       - yes
 
+  - versionName: 2.0.1
+    versionCode: 22
+    commit: v2.0.1
+    subdir: app
+    gradle:
+      - yes
+
 AllowedAPKSigningKeys: daa1229f6dc205668ccb0ffe53966110b8bef5ea69dcca1e8d8cdfc8cdbb366f
 
 MaintainerNotes: |-
@@ -30,5 +37,5 @@ MaintainerNotes: |-
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-CurrentVersion: 2.0.0
-CurrentVersionCode: 21
+CurrentVersion: 2.0.1
+CurrentVersionCode: 22

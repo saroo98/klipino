@@ -2,7 +2,7 @@
    their href holds the same address for readers without JavaScript, so change it in index.html too. */
 window.K = window.K || {};
 
-K.VERSION = '2.0.0';
+K.VERSION = '2.0.1';
 K.URLS = {
   source: 'https://github.com/saroo98/klipino',
   releases: 'https://github.com/saroo98/klipino/releases',

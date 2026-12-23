@@ -172,7 +172,9 @@ The full security model, including what encryption does not protect against, is 
 - **Release alerts** On the [repository](https://github.com/saroo98/klipino), choose **Watch → Custom → Releases** and apply your selection. Your GitHub notification preferences control delivery.
 - **On your phone** Klipino only opens the release page when you ask. It never checks for updates in the background. Open it once after updating and check that it says **Recording**.
 
-**Compatibility** [21 emulator runs](https://github.com/saroo98/klipino/actions/runs/50916967661) passed on Android 11 through 17. The signed upgrade from 1.5.0 to 2.0.0 kept the test history and recorder access on Android 16. See the [release checks](docs/release-2.0.0/RELEASE.md) and [phone tests](DEVICE_TESTS.md) for details.
+**Compatibility** See the [2.0.1 release checks](docs/release-2.0.1/RELEASE.md) and [phone tests](DEVICE_TESTS.md).
+
+For [2.0.0](docs/release-2.0.0/RELEASE.md), [21 emulator runs](https://github.com/saroo98/klipino/actions/runs/50916967661) passed on Android 11 through 17. The signed upgrade from 1.5.0 to 2.0.0 kept the test history and recorder access on Android 16.
 
 ## Set up
 

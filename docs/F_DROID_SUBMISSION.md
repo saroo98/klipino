@@ -4,9 +4,11 @@ Klipino was named ClipHistory (app id app.cliphistory) until version 1.4.9.
 
 The [Klipino submission](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/63481) uses a separate package. The [original request](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/50917) was merged as `app.cliphistory`. ClipHistory ended at 1.4.9 with a different application ID, licence and certificate. Keep its signed builds separate. The [archive request](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/63482) should wait until Klipino is available in the index. The old app has no export feature. See [Moving from ClipHistory](../README.md#formerly-cliphistory).
 
-## Klipino 2.0.0
+## Klipino 2.0.1
 
-Both recipes build `app.klipino` from tag `v2.0.0` (code 21, minimum API 30). Start with [the submission template](../fdroid/submission/app.klipino.yml). For GitLab, replace the build’s `commit: v2.0.0` with the full output of `git rev-parse 'v2.0.0^{commit}'` before submitting `metadata/app.klipino.yml`. The copy under `fdroid/metadata/` is identical.
+Use the [submission template](../fdroid/submission/app.klipino.yml) for `app.klipino` 2.0.1 (code 22, minimum API 30). For GitLab, replace the build’s `commit: v2.0.1` with the full commit from the public release tag. The [version history](../fdroid/metadata/app.klipino.yml) also retains 2.0.0. The [verification guide](../VERIFICATION.md) lists the 2.0.1 checksums and signer.
+
+## Klipino 2.0.0
 
 | Check | SHA-256 |
 | --- | --- |
@@ -14,9 +16,9 @@ Both recipes build `app.klipino` from tag `v2.0.0` (code 21, minimum API 30). St
 | APK Signature Scheme v3 certificate in `AllowedAPKSigningKeys` | `daa1229f6dc205668ccb0ffe53966110b8bef5ea69dcca1e8d8cdfc8cdbb366f` |
 | Unsigned build | `209c39ed2e6bef58c2f3854db59bc237da736291b87e33d40cbbafa1c3993a7c` |
 
-The [local verification](../VERIFICATION.md) uses the same tag, version code and signer as the submission. The source and reference addresses are redirected to a local clone and a loopback server for `checkupdates` and `build`. The checked-in recipe retains the public addresses. The source scanner flags `app/src/test/resources/compat/slot-v2.bin`, a format compatibility test fixture outside the APK. No scan exclusion is needed.
+The [2.0.0 verification](https://github.com/saroo98/klipino/blob/v2.0.0/VERIFICATION.md) uses the same tag, version code and signer as the original submission. The source and reference addresses are redirected to a local clone and a loopback server for `checkupdates` and `build`. The checked-in recipe retains the public addresses. The source scanner flags `app/src/test/resources/compat/slot-v2.bin`, a format compatibility test fixture outside the APK. No scan exclusion is needed.
 
-## Submission record
+## Submission record for 2.0.0
 
 The [published release](https://github.com/saroo98/klipino/releases/tag/v2.0.0) matches the checksums above. The recipe submitted to F-Droid pins [the release commit](https://github.com/saroo98/klipino/commit/bb74cf824f030f5e3842cd52a597a963af0b014b). The [build and APK checks](https://gitlab.com/xizirsaro/fdroiddata/-/pipelines/3230607311) passed. F-Droid maintainers decide when an app enters the index.
 
