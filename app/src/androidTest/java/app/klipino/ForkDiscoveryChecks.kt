@@ -1,24 +1,26 @@
 package app.klipino
 
-import android.app.Instrumentation
 import android.content.pm.PackageManager
 import android.os.Bundle
 import android.os.SystemClock
-import app.klipino.client.DaemonClient
+import app.klipino.client.PrivateHistory
 import app.klipino.core.ConnectionStage
 import rikka.shizuku.Shizuku
 
 /** Run only on a disposable emulator with a shell-mode fork and no granted client access. */
-class ForkDiscoveryChecks(private val test:Instrumentation) {
+class ForkDiscoveryChecks(private val test:UiSmokeInstrumentation) {
     fun run(suite:String,arguments:Bundle):String {
         requireDisposableEmulator(test)
         val context=test.targetContext
         check(context.packageName=="app.klipino.validation")
+        // Finishing instrumentation kills the app, even during the first encrypted history write.
+        val app=context.applicationContext as ClipApplication
+        test.until("History initialization did not finish") { app.daemon.initialized }
         if(suite=="fork-ambiguous") {
             check(context.packageManager.getLaunchIntentForPackage("com.churan.shizako")!=null)
             check(context.packageManager.getLaunchIntentForPackage("eu.darken.porter")!=null)
             var manager:String?="unchecked"
-            test.runOnMainSync { manager=DaemonClient(context).managerPackage() }
+            test.runOnMainSync { manager=app.daemon.managerPackage() }
             check(manager==null) { "Multiple managers must not select the wrong app: $manager" }
             return "PASS Multiple installed managers require the user to open their chosen app.\n"
         }
@@ -26,9 +28,10 @@ class ForkDiscoveryChecks(private val test:Instrumentation) {
             check(!Shizuku.pingBinder()) { "The fixture service must be stopped" }
             var stage:ConnectionStage?=null
             var manager:String?=null
-            test.runOnMainSync { DaemonClient(context).also { stage=it.connectionStage();manager=it.managerPackage() } }
+            test.runOnMainSync { app.daemon.also { stage=it.connectionStage();manager=it.managerPackage() } }
             check(stage==ConnectionStage.STOPPED) { "An installed stopped fork should be recognized, got $stage" }
             check(manager==arguments.getString("expected_manager")) { "Wrong service shortcut: $manager" }
+            PrivateHistory.readOffline(context)
             return "PASS An installed stopped compatible service is recognized.\n"
         }
         val until=SystemClock.elapsedRealtime()+15_000
@@ -43,7 +46,7 @@ class ForkDiscoveryChecks(private val test:Instrumentation) {
             "The fixture must not expose an official Shizuku launcher"
         }
         var stage:ConnectionStage?=null
-        test.runOnMainSync { stage=DaemonClient(context).connectionStage() }
+        test.runOnMainSync { stage=app.daemon.connectionStage() }
         check(stage==ConnectionStage.PERMISSION) { "A running compatible fork should request permission, got $stage" }
         return "PASS A running compatible shell service is recognized without the official Shizuku launcher.\n"
     }

@@ -60,8 +60,12 @@ class ReleaseChecks(private val test:Instrumentation) {
         // its page. A choice written here is told at once, as a fresh start does, so the page this check holds is not rebuilt later.
         AppSettings(context).apply { appearance="light";returnAfterCopy=false;welcome="never";backgroundSuggestion=false;allowScreenshots=false;tellNightMode() }
     }
-    private fun launch(expected:Int=40) {
+    private fun startHistory() {
+        // A permission prompt left by setup can otherwise resume instead of creating MainActivity.
         activity=test.startActivitySync(Intent(context,MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)) as MainActivity
+    }
+    private fun launch(expected:Int=40) {
+        startHistory()
         until("Initial $expected entries loaded") { home().adapter.count==expected }
     }
     private fun capture(name:String) {
@@ -222,7 +226,7 @@ class ReleaseChecks(private val test:Instrumentation) {
     }
     private fun live() {
         requireDisposableEmulator(test)
-        activity=test.startActivitySync(Intent(context,MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) as MainActivity
+        startHistory()
         val client=(activity.application as ClipApplication).daemon
         main { client.connect(true) }
         until("Actual Shizuku connection") { client.connected() }
@@ -446,7 +450,7 @@ class ReleaseChecks(private val test:Instrumentation) {
     }
     private fun recoveryFailures() {
         requireDisposableEmulator(test)
-        activity=test.startActivitySync(Intent(context,MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) as MainActivity
+        startHistory()
         val client=(activity.application as ClipApplication).daemon
         main { client.connect(true) }
         until("Actual Shizuku connection for recovery failures") { client.connected() }
@@ -456,7 +460,7 @@ class ReleaseChecks(private val test:Instrumentation) {
     }
     private fun recoveryPendingStop() {
         requireDisposableEmulator(test)
-        activity=test.startActivitySync(Intent(context,MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) as MainActivity
+        startHistory()
         val client=(activity.application as ClipApplication).daemon
         main { client.connect(true) }
         until("Actual Shizuku connection for pending Stop") { client.connected() }
@@ -548,6 +552,16 @@ class ReleaseChecks(private val test:Instrumentation) {
                 reader.lineSequence().none { it.trim()==context.packageName+":clipboard" }
             }
         }
+        // Enabling recovery requests the service. Android may still be posting its first notification.
+        val notifications=context.getSystemService(NotificationManager::class.java)
+        var stop:PendingIntent?=null
+        until("Recorder notification offers Stop") {
+            stop=notifications.activeNotifications.firstOrNull {
+                it.notification.channelId==RecordingRecoveryService.CHANNEL &&
+                    it.notification.extras.getCharSequence(Notification.EXTRA_TITLE)?.toString()==context.getString(R.string.recording)
+            }?.notification?.actions?.firstOrNull { it.title.toString()==context.getString(R.string.stop_recorder) }?.actionIntent
+            stop!=null
+        }
         // The notification Stop action must retain supervision and report a failed
         // durable write, even if Android cannot supply a boot identity.
         val bootField=DaemonClient::class.java.getDeclaredField("boot").apply { isAccessible=true }
@@ -559,9 +573,9 @@ class ReleaseChecks(private val test:Instrumentation) {
         }
         try {
             writable(false)
-            main { context.startService(Intent(context,RecordingRecoveryService::class.java).setAction(RecordingRecoveryService.STOP)) }
+            checkNotNull(stop).send()
             until("Notification reports failed durable Stop") {
-                context.getSystemService(NotificationManager::class.java).activeNotifications.any {
+                notifications.activeNotifications.any {
                     it.notification.extras.getCharSequence(Notification.EXTRA_TITLE)?.toString()==context.getString(R.string.recovery_stop_failed)
                 }
             }

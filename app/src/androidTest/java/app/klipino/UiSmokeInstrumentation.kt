@@ -27,7 +27,7 @@ class UiSmokeInstrumentation:Instrumentation() {
     }
     private fun checkThat(condition:Boolean,message:String) { check(condition){message};assertions++ }
     private fun idle() { waitForIdleSync();SystemClock.sleep(180);waitForIdleSync() }
-    private fun until(message:String,condition:()->Boolean) {
+    internal fun until(message:String,condition:()->Boolean) {
         val end=SystemClock.uptimeMillis()+8000
         while(SystemClock.uptimeMillis()<end) {
             var okay=false;runOnMainSync { okay=condition() };if(okay){assertions++;return};SystemClock.sleep(60)
