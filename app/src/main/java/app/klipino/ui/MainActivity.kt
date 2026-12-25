@@ -1795,6 +1795,7 @@ class MainActivity:Activity() {
                 SettingsPage.Action.SUPPORT->support()
                 SettingsPage.Action.GUIDE->settingsHelp()
                 SettingsPage.Action.NOTIFICATIONS->requestRecoveryNotifications()
+                SettingsPage.Action.NOTIFICATION_DATE_FORMAT->notificationDateFormat()
                 SettingsPage.Action.CLIPBOARD_ACCESS_NOTICES->clipboardAccessNotices()
                 SettingsPage.Action.UPDATES->openWebsite("https://github.com/saroo98/klipino/releases/latest")
                 SettingsPage.Action.SOURCE->openWebsite("https://github.com/saroo98/klipino")
@@ -1844,6 +1845,32 @@ class MainActivity:Activity() {
             box.addView(radios)
             ui.actionRow(box,s(R.string.sensitive_custom)){dialog.dismiss();customSensitiveDuration()}
             box.addView(ui.foot(ui.button(s(R.string.done)){dialog.dismiss()}))
+        }
+    }
+    private fun notificationDateFormat() {
+        sheet(R.string.notification_date_format) { box,dialog ->
+            val field=EditText(this).apply {
+                isSingleLine=true;textSize=17f;setTextColor(ui.ink);setHintTextColor(ui.muted)
+                setText(settings.notificationDatePattern);selectAll()
+                inputType=InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+                filters=arrayOf(InputFilter.LengthFilter(NotificationDateFormat.MAX_PATTERN_LENGTH))
+                background=ui.field();setPadding(ui.dp(16),ui.dp(12),ui.dp(16),ui.dp(12))
+            }
+            box.addView(field,LinearLayout.LayoutParams(-1,-2))
+            val note=ui.fieldNote(field,s(R.string.notification_date_format_body));box.addView(note);box.addView(ui.space(12))
+            val actions=LinearLayout(this).apply { gravity=Gravity.END }
+            actions.addView(ui.button(s(R.string.cancel)){dialog.dismiss()})
+            actions.addView(ui.button(s(R.string.save),primary=true) {
+                val pattern=field.text.toString()
+                if(!NotificationDateFormat.isValid(pattern)) {
+                    ui.fault(note,field,s(R.string.notification_date_format_invalid))
+                    return@button
+                }
+                settings.notificationDatePattern=pattern
+                settingsPage?.update?.invoke(latest)
+                dialog.dismiss()
+            })
+            box.addView(ui.gaps(actions))
         }
     }
     private fun saveSensitiveDuration(minutes:Int) {

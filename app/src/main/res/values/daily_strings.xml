@@ -2,6 +2,7 @@
 <resources>
     <!-- The recorder notification -->
     <string name="notice_pause">Pause</string>
+    <string name="copy_date">Copy date</string>
     <string name="notice_pause_failed">Couldn’t pause. Try again or open the app.</string>
     <string name="notice_resume_failed">Couldn’t resume. Try again or open the app.</string>
     <!-- The main list, at a large font size -->

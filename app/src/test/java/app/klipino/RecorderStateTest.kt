@@ -69,6 +69,15 @@ class RecorderStateTest {
             assertFalse(state.name, NoticeButton.PAUSE in buttons && state.way == WayOut.RESUME)
         }
     }
+    @Test fun notificationActionsCanBeChangedButNeverExceedThree() {
+        val selected=updateNoticeActions(DEFAULT_NOTICE_ACTIONS,NoticeButton.COPY_DATE,true)
+        assertNull(selected)
+        val withoutStop=updateNoticeActions(DEFAULT_NOTICE_ACTIONS,NoticeButton.STOP,false)!!
+        val withDate=updateNoticeActions(withoutStop,NoticeButton.COPY_DATE,true)!!
+        assertEquals(3,withDate.size)
+        assertEquals(listOf(NoticeButton.PAUSE,NoticeButton.QUICK_COPY,NoticeButton.COPY_DATE),noticeButtons(Situation.RECORDING,withDate))
+        assertNull(updateNoticeActions(withDate,NoticeButton.WAY_OUT,true))
+    }
     @Test fun completedSetupStepsFoldOnlyForSomeoneWhoSetUpBefore() {
         // A first setup and an unknown progress show every step as the guide always did.
         assertEquals(0, foldedSetupSteps(RESTART_STEP, setUpBefore = false, verifyNote = false))
