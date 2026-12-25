@@ -39,6 +39,7 @@ You can search saved texts, give them titles, pin them and file them in folders.
 - [How Klipino protects your data](https://saroo98.github.io/klipino/guides/privacy/)
 - [How to move clipboard history to a new phone](https://saroo98.github.io/klipino/guides/backup-and-restore/)
 - [Why has Klipino stopped recording?](https://saroo98.github.io/klipino/guides/troubleshooting/)
+- [Android clipboard history not updating? How to fix Klipino and Shizuku-Next](https://saroo98.github.io/klipino/guides/android-clipboard-not-updating/)
 - [Which phones and Android versions support Klipino?](https://saroo98.github.io/klipino/guides/compatibility/)
 - [Which clipboard should I use on Android?](https://saroo98.github.io/klipino/guides/choose-android-clipboard/)
 - [Gboard Clipboard vs Klipino](https://saroo98.github.io/klipino/guides/gboard-comparison/)

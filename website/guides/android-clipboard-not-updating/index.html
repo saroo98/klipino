@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Android clipboard history not updating? How to fix Klipino and Shizuku-Next</title>
+<meta name="description" content="If Klipino stops saving copies on Android, check Shizuku-Next access, wireless debugging and battery settings. Follow the steps with screenshots from Xiaomi phones.">
+<link rel="canonical" href="https://saroo98.github.io/klipino/guides/android-clipboard-not-updating/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="author" content="Saro Xizirnijad">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#151B17">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Klipino">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://saroo98.github.io/klipino/guides/android-clipboard-not-updating/">
+<meta property="og:title" content="Android clipboard history not updating? How to fix Klipino and Shizuku-Next">
+<meta property="og:description" content="If Klipino stops saving copies on Android, check Shizuku-Next access, wireless debugging and battery settings. Follow the steps with screenshots from Xiaomi phones.">
+<meta property="og:image" content="https://saroo98.github.io/klipino/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "name": "Android clipboard history not updating? How to fix Klipino and Shizuku-Next",
+      "url": "https://saroo98.github.io/klipino/guides/android-clipboard-not-updating/",
+      "description": "If Klipino stops saving copies on Android, check Shizuku-Next access, wireless debugging and battery settings. Follow the steps with screenshots from Xiaomi phones.",
+      "inLanguage": "en-GB",
+      "image": "https://saroo98.github.io/klipino/guides/android-clipboard-not-updating/screens/home.png",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@type": "Person",
+        "name": "Saro Xizirnijad",
+        "url": "https://github.com/saroo98"
+      },
+      "headline": "Android clipboard history not updating? How to fix Klipino and Shizuku-Next",
+      "datePublished": "2026-12-25",
+      "mainEntityOfPage": "https://saroo98.github.io/klipino/guides/android-clipboard-not-updating/",
+      "articleSection": "Android troubleshooting"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Klipino",
+          "item": "https://saroo98.github.io/klipino/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://saroo98.github.io/klipino/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Android clipboard history not updating? How to fix Klipino and Shizuku-Next",
+          "item": "https://saroo98.github.io/klipino/guides/android-clipboard-not-updating/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script>
+  document.documentElement.classList.add('js');
+  try { if (localStorage.getItem('klipino-site-theme') === 'light') { var d = document.documentElement, m = document.querySelector('meta[name="theme-color"]'), c = document.querySelector('meta[name="color-scheme"]'); d.setAttribute('data-theme', 'light'); if (m) m.setAttribute('content', '#F7F8F4'); if (c) c.setAttribute('content', 'light'); } } catch (e) {}
+</script>
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/site.css">
+<link rel="stylesheet" href="../../css/guides.css">
+<script defer src="../../js/site.js"></script>
+<script defer src="../../js/guides.js"></script>
+<script defer src="../../js/zoom.js"></script>
+<style>
+.guide-intro {margin-bottom:28px}
+.walkthrough {display:grid;grid-template-columns:1.65fr 1fr;align-items:center;gap:6%;padding:14px 0 32px}
+.reading .walkthrough h1 {text-wrap:balance;font-size:clamp(40px,4.4vw,60px);line-height:1.06}
+.reading .walkthrough h1 span {display:block;margin-top:15px;color:var(--accent);font-size:clamp(21px,2.1vw,29px);letter-spacing:-.02em;line-height:1.2}
+.walkthrough p {font-size:clamp(18px,1.51vw,21px);line-height:1.55;max-width:50ch;color:var(--muted)}
+.walkthrough .byline {font-size:14px;gap:3px 12px;max-width:none}
+.walkthrough aside {padding:26px 32px;border-radius:30px;background:linear-gradient(150deg,var(--selected),var(--surface));display:grid;gap:14px;align-content:center}
+.walkthrough aside img {border-radius:13px;width:100%;height:auto;display:block;box-shadow:0 3px 14px #101c1610}
+.walkthrough aside img + img {width:91%;justify-self:end}
+.routes {display:flex;align-items:center;gap:10px 24px;flex-wrap:wrap;margin-top:22px;font-size:16px}
+.routes a:not(.button){padding:9px 0}
+.reading .guide-intro .crumbs{padding-bottom:20px}
+.reading .byline a{color:inherit}
+.reading .chapter h2{font-size:clamp(26px,2.4vw,32px);text-wrap:balance}
+.reading .chapter h3{font-size:21px;text-wrap:pretty;letter-spacing:-.015em}
+.reading .chapter .group {display:block;letter-spacing:.09em;font-size:12.5px;font-weight:650;text-transform:uppercase;margin:0 0 9px;color:var(--accent)}
+.reading .step {display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:5.8%;align-items:start;margin:32px 0 0}
+.step+.step{border-top:1px solid var(--divider);padding-top:32px}
+.reading .step h3{margin:0}
+.reading .step p,.reading .step ol,.reading .step ul {margin-top:.72em}
+.reading .step p:first-child {margin-top:0}
+.reading .step .picture {margin:0 auto;width:100%;max-width:380px;text-align:left}
+.reading .picture .zoom{border-radius:12px;margin:0 auto}
+.reading .picture .zoom + .zoom{margin-top:12px}
+.reading .picture .zoom::before,.reading .picture .zoom::after{display:none}
+.picture .zoom:hover{outline:2px solid var(--accent);outline-offset:2px}
+.reading .picture figcaption{margin-top:10px;font-size:14px;text-wrap:pretty;line-height:1.5}
+.reading .notice{margin:24px 0 0;border-radius:0 14px 14px 0;padding:15px 20px;background:var(--surface);border-inline-start:3px solid var(--accent);font-size:16px;max-width:none}
+.notice b,.notice strong{color:var(--accent)}
+.reading .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin:18px 0 0}
+.choices a {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;border-top:1px solid var(--divider);padding:14px 0;line-height:1.38;align-items:center;color:var(--ink);text-decoration:none;font-size:16px}
+.choices a::after{content:"→";color:var(--accent);font-size:21px}
+.choices a:hover span{text-decoration:underline;text-underline-offset:4px}
+.choices a small {font-size:14px;display:block;margin-top:4px;color:var(--muted)}
+.reading .on-page a{padding:6px 0}
+.reading .chapter pre {white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-width:100%}
+.reading .chapter code{overflow-wrap:anywhere;white-space:pre-wrap}
+.reading .chapter .report{border:1px solid var(--divider);border-radius:16px;background:var(--surface);padding:6px 22px 24px;margin-top:24px}
+.reading .report h3{margin-top:17px}
+.reading .report a{margin-top:2px}
+.reading .links{font-size:15px}
+.reading .sources summary{padding:14px 0;cursor:pointer;color:var(--accent)}
+.reading .sources{border-top:1px solid var(--divider);margin-top:30px}
+.reading .sources ul {margin-top:0}
+.reading .step .shotside {min-width:0}
+.reading .walkthrough aside img:nth-of-type(2){max-width:285px}
+@media(max-width:940px){.walkthrough{gap:24px}.walkthrough aside{padding:20px}.reading .step{gap:4%}}
+@media(max-width:695px){
+.walkthrough{display:block;padding:8px 0 0}.walkthrough aside{display:none}
+.reading .walkthrough h1{font-size:clamp(37px,9vw,51px)}
+.reading .step{display:block;margin-top:26px}.step+.step{padding-top:26px}
+.reading .step .picture{margin:18px auto 0}
+.reading .choices{display:block}
+.reading .chapter .report{padding-inline:16px}
+.reading .chapter h3{font-size:20px}
+.reading .guide-intro .crumbs{font-size:13px;padding:17px 0 16px}
+}
+@media print{
+.top,.on-page,.routes,.copy-block,.guide-footer,.guide-intro aside{display:none!important}
+.spread,.walkthrough{display:block!important}.reading .chapter .step,.reading .chapter figure,.notice,.report,pre{break-inside:avoid}
+.reading .step .picture{max-width:230px}.reading .chapter h2,.reading .chapter h3{break-after:avoid}
+.reading *{color:#16231a!important;background:white!important} .reading .chapters{font-size:11pt}
+}
+
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../../" aria-label="Klipino home">
+      <svg class="logo-stack" width="30" height="30" viewBox="18 18 72 72" aria-hidden="true">
+        <circle cx="54" cy="54" r="36" fill="#365F4B"/>
+        <g fill="#F7F8F4">
+          <path d="M34.5 42A7.5 7.5 0 0 1 42 34.5H51A7.5 7.5 0 0 1 57.873 39H49.5A10.5 10.5 0 0 0 39 49.5V57.873A7.5 7.5 0 0 1 34.5 51Z"/>
+          <path d="M42 49.5A7.5 7.5 0 0 1 49.5 42H58.5A7.5 7.5 0 0 1 65.373 46.5H57A10.5 10.5 0 0 0 46.5 57V65.373A7.5 7.5 0 0 1 42 58.5Z"/>
+          <path d="M49.5 57A7.5 7.5 0 0 1 57 49.5H66A7.5 7.5 0 0 1 73.5 57V66A7.5 7.5 0 0 1 66 73.5H57A7.5 7.5 0 0 1 49.5 66Z"/>
+        </g>
+      </svg>
+      Klipino
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a class="guides-link" href="../">Guides</a>
+      <a href="../../#features">Features</a>
+      <a href="../../#privacy">Privacy</a>
+      <a href="https://github.com/saroo98/klipino/releases/latest">Get Klipino</a>
+    </nav>
+    <button class="theme" id="theme" type="button" aria-label="Theme: Dark. Switch to light">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor"/></svg>
+      <span class="theme-label">Dark</span>
+    </button>
+  </div>
+</header>
+<main id="main" class="wrap reading">
+<article>
+<header class="guide-intro">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Klipino</a><span aria-hidden="true">/</span><a href="../">Guides</a><span aria-hidden="true">/</span>Android troubleshooting</nav>
+<div class="walkthrough"><div><h1>Android clipboard history not updating? <span>How to fix Klipino and Shizuku-Next</span></h1>
+<p>These checks work on most phones running Android 11 or later. The screenshots show Xiaomi’s HyperOS. Your phone may use different names for the same settings.</p>
+<nav class="routes" aria-label="Start here"><a href="#updates" class="button">Start with updates ↓</a><a href="#diagnose">Find my problem</a></nav>
+<p class="byline"><a rel="author" href="https://github.com/saroo98">Saro Xizirnijad</a> <span>Android 11+</span> <time datetime="2026-12-25">25 December 2026</time></p></div>
+<aside aria-hidden="true"><img src="screens/home.png" width="720" height="545" alt=""><img src="screens/copies.png" width="720" height="312" alt=""></aside></div></header>
+<div class="spread"><nav class="on-page" aria-label="On this page"><details><summary>On this page</summary>
+<a href="#updates">01 · Update both apps</a>
+<a href="#diagnose">02 · Find the problem</a>
+<a href="#pairing">03 · Pair and start</a>
+<a href="#access">04 · Allow Klipino</a>
+<a href="#check">05 · Verify two copies</a>
+<a href="#background">06 · Background &amp; restart</a>
+<a href="#permissions">07 · Permissions</a>
+<a href="#offline">08 · Wi-Fi, VPN &amp; TCP</a>
+<a href="#secure">09 · Secure settings</a>
+<a href="#pc">10 · Windows &amp; ADB</a>
+<a href="#processes">11 · Process killer</a>
+<a href="#limits">12 · Missing copies</a>
+<a href="#retest">13 · Confirm the fix</a>
+<a href="#report">14 · Report a problem</a>
+</details></nav><div class="chapters">
+<section class="chapter"><p class="group">01 / Before you start</p>
+<h2 id="updates">Check both versions first</h2>
+<p>Use the phone’s main profile. Keep your current installation and update it in place. If Android asks you to uninstall Klipino, stop and <a href="../backup-and-restore/">back up your history</a> before doing anything else.</p>
+<div class="step"><div class="shotside"><h3>Check Shizuku-Next</h3>
+<ol><li>Open <a href="https://github.com/rushiranpise/Shizuku-Next/releases/latest">Shizuku-Next</a>. Tap the gear at the bottom right.</li>
+<li>Scroll down to <strong>Check for updates</strong>.</li>
+<li>Select <strong>Stable</strong>, then tap <strong>Check now</strong>. Install any stable update offered and reopen the app.</li></ol>
+</div>
+<figure class="picture"><a class="zoom" href="screens/tabs.png" data-size="555 148"><img alt="Shizuku-Next bottom bar with Apps second from left and Settings at far right" width="555" height="148" loading="lazy" decoding="async" src="screens/tabs.png"></a>
+<a class="zoom" href="screens/updates.png" data-size="720 452"><img alt="The installed version and Check for updates in Shizuku-Next Settings" width="720" height="452" loading="lazy" decoding="async" src="screens/updates.png"></a>
+<a class="zoom" href="screens/stable.png" data-size="720 656"><img alt="Stable selected above Check now" width="720" height="656" loading="lazy" decoding="async" src="screens/stable.png"></a>
+<a class="zoom" href="screens/latest.png" data-size="562 97"><img alt="The update check confirms the latest version is installed" width="562" height="97" loading="lazy" decoding="async" src="screens/latest.png"></a><figcaption>The gear opens Settings. The shield opens Apps. The 13C reported version <strong>14.0.47-next</strong> was current.</figcaption></figure></div>
+<div class="step"><div class="shotside"><h3>Check Klipino</h3>
+<ol><li>Open the phone’s <strong>Settings → Apps</strong>. Tap <strong>Search apps</strong>.</li>
+<li>Type <strong>Klipino</strong> and open its result. Look for the version below its name.</li>
+<li>Check the <a href="https://github.com/saroo98/klipino/releases/latest">latest Klipino release</a>. Use the same source you installed from. If you use GitHub, open <strong>Assets</strong>, download <strong>Klipino.apk</strong> and choose <strong>Update</strong> when Android asks.</li></ol>
+</div>
+<figure class="picture"><a class="zoom" href="screens/apps-menu.png" data-size="720 219"><img alt="Apps in Xiaomi Settings" width="720" height="219" loading="lazy" decoding="async" src="screens/apps-menu.png"></a>
+<a class="zoom" href="screens/find.png" data-size="720 403"><img alt="Search apps above the app list" width="720" height="403" loading="lazy" decoding="async" src="screens/find.png"></a>
+<a class="zoom" href="screens/find-k.png" data-size="720 335"><img alt="Klipino search result" width="720" height="335" loading="lazy" decoding="async" src="screens/find-k.png"></a>
+<a class="zoom" href="screens/version.png" data-size="720 354"><img alt="App info for Klipino showing version 2.0.1" width="720" height="354" loading="lazy" decoding="async" src="screens/version.png"></a><figcaption>The test phone had <strong>2.0.1</strong>. A newer stable version is fine. Check the version again after updating.</figcaption></figure></div>
+<p class="notice">The screenshots show one Redmi 13C on Android 15, HyperOS 2.0.214.0. The dark phone screens and PowerShell examples come from an 11T Pro running Android 14. <strong>Follow the instructions beside each picture.</strong> Some optional switches were already on. Tap any picture in the steps to enlarge it.</p>
+</section>
+<section class="chapter"><p class="group">02 / Diagnosis</p>
+<h2 id="diagnose">Which part stopped working?</h2>
+<p>Shizuku-Next gives the recorder access to Android’s clipboard. Klipino saves new copies. Check both before changing anything. If this is your first setup, <a href="#pairing">start with pairing</a>.</p>
+<div class="step"><div class="shotside"><h3>Read the two status lines</h3>
+<ol><li>Open <strong>Shizuku-Next → Home</strong>. Look for <strong>Running</strong> and <strong>UID 2000 (shell)</strong>. Scroll down to <strong>Diagnostics</strong> for more detail.</li>
+<li>In Klipino, open the <strong>three dots → Diagnostics</strong>. The recorder should say <strong>Recording</strong>. Note the exact wording under <strong>Issue</strong> if it doesn’t.</li></ol>
+</div>
+<figure class="picture"><a class="zoom" href="screens/home.png" data-size="720 545"><img alt="Running with the shell user ID 2000 on Shizuku-Next Home" width="720" height="545" loading="lazy" decoding="async" src="screens/home.png"></a>
+<a class="zoom" href="screens/menu.png" data-size="720 234"><img alt="Three-dot menu in the top right of Klipino" width="720" height="234" loading="lazy" decoding="async" src="screens/menu.png"></a>
+<a class="zoom" href="screens/diagnostics.png" data-size="528 415"><img alt="Diagnostics in the Klipino menu" width="528" height="415" loading="lazy" decoding="async" src="screens/diagnostics.png"></a><figcaption>The 13C used the shell connection. A saved pairing by itself doesn’t mean the service is running.</figcaption></figure></div>
+<nav class="choices" aria-label="Choose the symptom">
+<a href="#pairing"><span>Stopped, unpaired or no pairing code<small>Start Shizuku-Next</small></span></a>
+<a href="#access"><span>Running, but Klipino can’t connect<small>Check access and the recorder</small></span></a>
+<a href="#check"><span>Recording, but nothing new appears<small>Test the connection and two copies</small></span></a>
+<a href="#background"><span>Stops overnight or after a restart<small>Check recovery and battery settings</small></span></a>
+<a href="#offline"><span>Stops when Wi-Fi disconnects<small>Check the start method and VPN</small></span></a>
+<a href="#secure"><span>Write secure settings is missing<small>Try the phone-only fix first</small></span></a>
+<a href="#pc"><span>ADB permissions are limited<small>Check the Xiaomi restriction</small></span></a>
+<a href="#limits"><span>Only some copies are missing<small>Check filters and available space</small></span></a>
+<a href="#processes"><span>Starts, then dies within seconds<small>Read the process settings</small></span></a>
+<a href="#report"><span>It still happens<small>Collect a useful report</small></span></a>
+</nav>
+</section>
+<section class="chapter"><p class="group">03 / Phone setup</p>
+<h2 id="pairing">Start Shizuku-Next on Wi-Fi</h2>
+<p>Already seeing <strong>Running</strong> and <strong>2000 (shell)</strong>? <a href="#access">Check Klipino access</a>. Otherwise, connect to trusted Wi-Fi. A second phone’s private hotspot can work too. With no network available, <a href="#pc">start from a computer</a>.</p>
+<div class="step"><div class="shotside"><h3>1. Find Developer options</h3>
+<p>On most Android phones, open <strong>Settings → About phone</strong> and tap <strong>Build number</strong> seven times. On Samsung, look under <strong>Software information</strong>. Search Settings for <strong>Developer options</strong>. <a href="../shizuku-setup/#wireless-debugging">See the paths for each phone</a>.</p>
+<ol><li>On Xiaomi, open <strong>Settings → About phone</strong>. Tap <strong>OS version</strong> seven times until the phone confirms developer mode. On older MIUI builds look for <strong>MIUI version</strong>.</li>
+<li>Return to <strong>Settings</strong>. Scroll down to <strong>Additional settings</strong>, then <strong>Developer options</strong>. Make sure the main switch is on.</li></ol>
+</div>
+<figure class="picture"><a class="zoom" href="screens/android.png" data-size="720 444"><img alt="About phone in Settings" width="720" height="444" loading="lazy" decoding="async" src="screens/android.png"></a>
+<a class="zoom" href="screens/os.png" data-size="720 259"><img alt="OS version on the Redmi 13C" width="720" height="259" loading="lazy" decoding="async" src="screens/os.png"></a>
+<a class="zoom" href="screens/additional.png" data-size="720 232"><img alt="Additional settings in the Settings list" width="720" height="232" loading="lazy" decoding="async" src="screens/additional.png"></a>
+<a class="zoom" href="screens/developer.png" data-size="720 246"><img alt="Developer options near the bottom of Additional settings" width="720" height="246" loading="lazy" decoding="async" src="screens/developer.png"></a>
+<a class="zoom" href="screens/dev-on.png" data-size="720 232"><img alt="Main Developer options switch on" width="720" height="232" loading="lazy" decoding="async" src="screens/dev-on.png"></a><figcaption>If Developer options is already visible, go straight there.</figcaption></figure></div>
+<div class="step"><div class="shotside"><h3>2. Open the wireless debugging page</h3>
+<ol><li>Scroll to <strong>Debugging</strong>. Tap the words <strong>Wireless debugging</strong>.</li>
+<li>Switch it on. Check the network name before approving the connection. Leave it on while you pair.</li>
+<li>If Shizuku-Next also requests <strong>USB debugging</strong>, use the ordinary switch above this row. Leave the separate <strong>Security settings</strong> control alone.</li></ol>
+</div>
+<figure class="picture"><a class="zoom" href="screens/wireless-row.png" data-size="720 420"><img alt="The Wireless debugging row below USB debugging" width="720" height="420" loading="lazy" decoding="async" src="screens/wireless-row.png"></a>
+<a class="zoom" href="screens/wireless.png" data-size="720 342"><img alt="On switch at the top of the Android Wireless debugging page" width="720" height="342" loading="lazy" decoding="async" src="screens/wireless.png"></a>
+<a class="zoom" href="screens/switches.png" data-size="720 302"><img alt="Shizuku-Next’s three Home controls with the wireless toggle outlined" width="720" height="302" loading="lazy" decoding="async" src="screens/switches.png"></a><figcaption>Use the Android page to pair. The outlined button on Shizuku-Next Home can turn debugging off immediately. It disconnected this 13C during the walkthrough.</figcaption></figure></div>
+<div class="step"><div class="shotside"><h3>3. Pair once, then start</h3>
+<ol><li>Open Shizuku-Next. Allow its notifications. Tap <strong>Pair</strong> if shown, or <strong>Start</strong> if already paired. Choose <strong>Manual</strong> if asked.</li>
+<li>Return to Android’s <strong>Wireless debugging</strong> page. Tap <strong>Pair device with pairing code</strong>. Keep the six-digit code visible.</li>
+<li>Pull down the notification shade. Expand the Shizuku-Next notification, choose the pairing code action, type the code and send it. Keep the code private.</li>
+<li>Return to Shizuku-Next. Tap <strong>Start</strong> if necessary. Wait for <strong>Running</strong>.</li></ol>
+</div>
+<figure class="picture"><a class="zoom" href="screens/pair.png" data-size="720 460"><img alt="Android’s Pair device with pairing code row and a shizuku entry under Paired devices" width="720" height="460" loading="lazy" decoding="async" src="screens/pair.png"></a>
+<a class="zoom" href="screens/pair-code.png" data-size="670 476"><img alt="Pair with device dialog on the Redmi 13C, with the code and address hidden" width="670" height="476" loading="lazy" decoding="async" src="screens/pair-code.png"></a>
+<a class="zoom" href="screens/start.png" data-size="576 385"><img alt="Start available while Shizuku-Next is stopped on the 11T Pro" width="576" height="385" loading="lazy" decoding="async" src="screens/start.png"></a><figcaption>The code is hidden for privacy. The 11T Pro shows Start. The 13C was already paired, so the first-time notification flow was checked against this release’s instructions.</figcaption></figure></div>
+<div class="step"><div class="shotside"><h3>If the code disappears</h3>
+<p>Open <strong>Settings → Apps → Shizuku-Next → Notifications</strong>. Allow <strong>Show notifications</strong>. Request a new code and use the notification while the code stays on screen.</p>
+<p>If the reply field is unavailable, open <strong>Shizuku-Next → Settings → Wireless debugging → Legacy pairing</strong>. Turn it on for manual entry. If your phone supports split screen, keep Android Settings and the helper side by side. Enter the code and pairing port from the same pop-up. Return Legacy pairing to its previous state afterwards.</p>
+</div>
+<figure class="picture"><a class="zoom" href="screens/notify-s.png" data-size="720 236"><img alt="Show notifications for Shizuku-Next" width="720" height="236" loading="lazy" decoding="async" src="screens/notify-s.png"></a>
+<a class="zoom" href="screens/legacy.png" data-size="720 373"><img alt="Legacy pairing in Shizuku-Next, shown off" width="720" height="373" loading="lazy" decoding="async" src="screens/legacy.png"></a><figcaption>Use the port in the pairing pop-up. The address on the main Wireless debugging page serves a different purpose.</figcaption></figure></div>
+</section>
+<section class="chapter"><p class="group">04 / Access</p>
+<h2 id="access">Let Klipino record new copies</h2>
+<div class="step"><div class="shotside"><h3>1. Approve Klipino</h3>
+<ol><li>Return to Klipino. If you see <strong>Shizuku-Next access needed</strong>, tap <strong>Allow access</strong>.</li>
+<li>Check that the prompt names Klipino. Choose <strong>Always allow</strong> if you want recording to continue across sessions. <strong>Allow once</strong> is temporary.</li></ol>
+</div>
+<figure class="picture"><a class="zoom" href="screens/allow.png" data-size="720 188"><img alt="Klipino’s Allow access button" width="720" height="188" loading="lazy" decoding="async" src="screens/allow.png"></a>
+<a class="zoom" href="screens/prompt.png" data-size="576 570"><img alt="Shizuku-Next asks about Klipino and offers Always allow, Allow once and Deny" width="576" height="570" loading="lazy" decoding="async" src="screens/prompt.png"></a><figcaption>The 13C started recording immediately after Always allow.</figcaption></figure></div>
+<div class="step"><div class="shotside"><h3>2. If the prompt never appears</h3>
+<ol><li>In Shizuku-Next, tap <strong>Apps</strong>, the shield at the bottom. Choose <strong>All</strong>. Search for <strong>Klipino</strong>.</li>
+<li>Check the name and package, <strong>app.klipino</strong>. Turn on the switch beside Klipino.</li>
+<li>If Klipino is missing, open it once in the same Android profile, tap <strong>Allow access</strong> and check again.</li></ol>
+</div>
+<figure class="picture"><a class="zoom" href="screens/appsoff.png" data-size="720 344"><img alt="Klipino in Shizuku-Next Apps with its switch off" width="720" height="344" loading="lazy" decoding="async" src="screens/appsoff.png"></a>
+<a class="zoom" href="screens/apps.png" data-size="720 672"><img alt="Klipino with a tick on the right after approval" width="720" height="672" loading="lazy" decoding="async" src="screens/apps.png"></a><figcaption>A tick means access is on. Leave <strong>Toggle all</strong> untouched.</figcaption></figure></div>
+<div class="step"><div class="shotside"><h3>3. Check the recorder</h3>
+<p>Open Klipino. Tap <strong>Start recorder</strong> if it says <strong>Recording stopped</strong> or <strong>Recorder not started</strong>. If you paused recording, tap <strong>Resume</strong>. You can also open <strong>⋮ → Settings → Recorder</strong> and turn off <strong>Pause recording</strong>.</p>
+<p>If your Xiaomi phone still shows an ADB warning, <a href="#limited">check the separate Xiaomi restriction</a>.</p>
+</div>
+<figure class="picture"><a class="zoom" href="screens/recorder.png" data-size="720 408"><img alt="Start recorder in Klipino Settings" width="720" height="408" loading="lazy" decoding="async" src="screens/recorder.png"></a>
+<a class="zoom" href="screens/recording.png" data-size="720 374"><img alt="Recording with Pause recording off" width="720" height="374" loading="lazy" decoding="async" src="screens/recording.png"></a><figcaption>A deliberate stop remains in effect until you start recording again. New copies made during a gap need to be copied again.</figcaption></figure></div>
+</section>
+<section class="chapter"><p class="group">05 / Proof</p>
+<h2 id="check">Check that Klipino saves both copies</h2>
+<div class="step"><div class="shotside"><h3>1. Run the built-in test</h3>
+<p>Save anything you still need from the current clipboard first. This test replaces it.</p>
+<ol><li>In Klipino, open <strong>⋮ → Diagnostics → Run connection test</strong>.</li>
+<li>Read the result in the Recorder sheet. Tap <strong>Done</strong>.</li>
+<li>Check <strong>Storage check</strong> and <strong>Connection test</strong>. Both should say <strong>Passed</strong>. Read <strong>Issue</strong> if either fails.</li></ol>
+</div>
+<figure class="picture"><a class="zoom" href="screens/runtest.png" data-size="720 609"><img alt="Run connection test in Diagnostics" width="720" height="609" loading="lazy" decoding="async" src="screens/runtest.png"></a>
+<a class="zoom" href="screens/done.png" data-size="720 266"><img alt="Recorder sheet showing Connection test Passed" width="720" height="266" loading="lazy" decoding="async" src="screens/done.png"></a>
+<a class="zoom" href="screens/passed.png" data-size="720 489"><img alt="Both checks passed and Issue is None" width="720" height="489" loading="lazy" decoding="async" src="screens/passed.png"></a><figcaption>The test text stays out of history. This checks the connection at that moment.</figcaption></figure></div>
+<div class="step"><div class="shotside"><h3>2. Copy two different words</h3>
+<ol><li>Open a blank note or a search field outside Klipino. The screenshots use <strong>Settings → Apps → Search apps</strong> on a Redmi. Type <strong>Cedar81</strong>. Touch and hold the word, select it all and tap <strong>Copy</strong>.</li>
+<li>Clear the field and repeat with <strong>Cedar82</strong>. It’s fine if the app search finds nothing.</li>
+<li>Open Klipino. Select <strong>All</strong>, type <strong>Cedar8</strong> in the search field and check for both words.</li></ol>
+</div>
+<figure class="picture"><a class="zoom" href="screens/copy-a.png" data-size="720 340"><img alt="Copy selected for Cedar81 outside Klipino" width="720" height="340" loading="lazy" decoding="async" src="screens/copy-a.png"></a>
+<a class="zoom" href="screens/copy-b.png" data-size="720 340"><img alt="Copy selected for the second word Cedar82" width="720" height="340" loading="lazy" decoding="async" src="screens/copy-b.png"></a>
+<a class="zoom" href="screens/copies.png" data-size="720 312"><img alt="Both entries in Klipino, with Cedar82 first" width="720" height="312" loading="lazy" decoding="async" src="screens/copies.png"></a><figcaption>The Redmi 13C saved both words, newest first. Using two different words makes each copy easy to spot.</figcaption></figure></div>
+<p class="notice"><strong>If you see both words, recording is working.</strong> If it stops later, <a href="#retest">repeat the test under the same conditions</a>. Otherwise you can stop here.</p>
+</section>
+<section class="chapter"><p class="group">06 / Recovery</p>
+<h2 id="background">Keep both apps working in the background</h2>
+<p>If Klipino stops recording overnight or after a restart, check these settings in order. Test after each change. Allowing more background activity can increase battery use.</p>
+<div class="step"><div class="shotside"><h3>1. Let Shizuku-Next restart</h3>
+<ol><li>Open <strong>Shizuku-Next → Settings → Startup</strong>.</li>
+<li>Turn on <strong>Start on boot</strong> to try starting after the phone restarts. Turn on <strong>Watchdog</strong> to try again if the service crashes.</li>
+<li>If a battery prompt appears, allow background activity for Shizuku-Next. Return and confirm the switches stayed on.</li></ol>
+<p>Keep your current start method if it works. For setup over Wi-Fi, choose <strong>Default start method → Wireless</strong>.</p>
+</div>
+<figure class="picture"><a class="zoom" href="screens/settings.png" data-size="720 712"><img alt="Shizuku-Next Settings with Startup, Wireless debugging and Tools" width="720" height="712" loading="lazy" decoding="async" src="screens/settings.png"></a>
+<a class="zoom" href="screens/startup.png" data-size="720 467"><img alt="Start on boot and Watchdog both on" width="720" height="467" loading="lazy" decoding="async" src="screens/startup.png"></a>
+<a class="zoom" href="screens/default.png" data-size="720 173"><img alt="Default start method row on the test phone" width="720" height="173" loading="lazy" decoding="async" src="screens/default.png"></a><figcaption>The Redmi 13C was already set to Without Wi-Fi. That option is covered <a href="#offline">below</a>.</figcaption></figure></div>
+<div class="step"><div class="shotside"><h3>2. Let Klipino reconnect</h3>
+<ol><li>In Klipino, open <strong>⋮ → Settings</strong>. Type <strong>recovery</strong> in <strong>Search settings</strong>. Tap <strong>Automatic recovery</strong> to find the section.</li>
+<li>Turn on <strong>Automatic recovery</strong> to reconnect after an interruption. Turn on <strong>Resume after reboot</strong> to reconnect when the helper starts again.</li>
+<li>Turn on <strong>Alert if recording stops</strong> if you want a warning when Klipino can’t reconnect. Allow Klipino notifications for that alert.</li></ol>
+</div>
+<figure class="picture"><a class="zoom" href="screens/app-menu.png" data-size="528 415"><img alt="Klipino menu with Settings highlighted" width="528" height="415" loading="lazy" decoding="async" src="screens/app-menu.png"></a>
+<a class="zoom" href="screens/query.png" data-size="720 861"><img alt="Search results for recovery" width="720" height="861" loading="lazy" decoding="async" src="screens/query.png"></a>
+<a class="zoom" href="screens/recovery.png" data-size="720 656"><img alt="Automatic recovery, Resume after reboot and Alert if recording stops enabled" width="720" height="656" loading="lazy" decoding="async" src="screens/recovery.png"></a><figcaption>Klipino can reconnect once Shizuku-Next is running. It can’t start a missing helper by itself.</figcaption></figure></div>
+<div class="step"><div class="shotside"><h3>3. Check autostart on Xiaomi, Redmi and POCO</h3>
+<p>On other phones, skip to the battery checks below.</p>
+<ol><li>In Klipino’s <strong>Recovery</strong> section, look under <strong>Setup &amp; battery</strong>. Tap <strong>Background reliability → Open Autostart settings</strong> if available.</li>
+<li>You can reach the same list from <strong>Xiaomi Settings → Apps → Background autostart</strong>. On some versions look under <strong>Apps → Permissions → Autostart</strong>.</li>
+<li>Find <strong>Klipino</strong> and <strong>Shizuku-Next</strong>. Switch on both. Use the search icon if the list is long.</li></ol>
+</div>
+<figure class="picture"><a class="zoom" href="screens/background.png" data-size="720 382"><img alt="Background reliability under Setup and battery" width="720" height="382" loading="lazy" decoding="async" src="screens/background.png"></a>
+<a class="zoom" href="screens/shortcut.png" data-size="720 543"><img alt="Open Autostart settings shortcut" width="720" height="543" loading="lazy" decoding="async" src="screens/shortcut.png"></a>
+<a class="zoom" href="screens/autostart.png" data-size="720 400"><img alt="Background autostart in Xiaomi Apps" width="720" height="400" loading="lazy" decoding="async" src="screens/autostart.png"></a>
+<a class="zoom" href="screens/auto-k.png" data-size="720 261"><img alt="Klipino autostart on" width="720" height="261" loading="lazy" decoding="async" src="screens/auto-k.png"></a>
+<a class="zoom" href="screens/auto-s.png" data-size="720 261"><img alt="Shizuku-Next autostart on" width="720" height="261" loading="lazy" decoding="async" src="screens/auto-s.png"></a><figcaption>Only these two apps need checking. Leave other apps as they are.</figcaption></figure></div>
+<div class="step"><div class="shotside"><h3>4. Check Klipino’s battery setting</h3>
+<ol><li>Open <strong>Settings → Apps</strong>. Search for <strong>Klipino</strong> and tap its name.</li>
+<li>If recording stops in the background, open <strong>Battery</strong> or <strong>App battery usage</strong>. On Xiaomi choose <strong>No restrictions</strong>. On Pixel and Samsung, tap <strong>Allow background usage</strong> if shown, leave it on and choose <strong>Unrestricted</strong> if available.</li>
+<li>Go back to <strong>App info → Notifications</strong>. Turn on <strong>Show notifications</strong> for the recorder and recovery alerts.</li></ol>
+</div>
+<figure class="picture"><a class="zoom" href="screens/info-k.png" data-size="720 1064"><img alt="Battery and Notifications on Klipino’s App info page" width="720" height="1064" loading="lazy" decoding="async" src="screens/info-k.png"></a>
+<a class="zoom" href="screens/batt-k.png" data-size="720 399"><img alt="No restrictions selected for Klipino" width="720" height="399" loading="lazy" decoding="async" src="screens/batt-k.png"></a>
+<a class="zoom" href="screens/notify-k.png" data-size="720 236"><img alt="Show notifications enabled for Klipino" width="720" height="236" loading="lazy" decoding="async" src="screens/notify-k.png"></a><figcaption>Check for the blue tick beside No restrictions. Other phones may call this Unrestricted.</figcaption></figure></div>
+<div class="step"><div class="shotside"><h3>5. Repeat for Shizuku-Next</h3>
+<ol><li>Return to <strong>Settings → Apps</strong>. Search for <strong>Shizuku</strong> and select <strong>Shizuku-Next</strong>.</li>
+<li>If the helper stops, choose <strong>Unrestricted</strong> or <strong>No restrictions</strong> as you did for Klipino.</li>
+<li>Check <strong>Notifications → Show notifications</strong>. Pairing and error messages use these notifications.</li></ol>
+</div>
+<figure class="picture"><a class="zoom" href="screens/find-s.png" data-size="720 335"><img alt="Shizuku-Next search result" width="720" height="335" loading="lazy" decoding="async" src="screens/find-s.png"></a>
+<a class="zoom" href="screens/info-s.png" data-size="720 1164"><img alt="Battery and Notifications for Shizuku-Next" width="720" height="1164" loading="lazy" decoding="async" src="screens/info-s.png"></a>
+<a class="zoom" href="screens/batt-s.png" data-size="720 398"><img alt="No restrictions selected for Shizuku-Next" width="720" height="398" loading="lazy" decoding="async" src="screens/batt-s.png"></a><figcaption>Return to Klipino’s Background reliability sheet to check both apps. You can restore each app’s previous battery mode if the change makes no difference.</figcaption></figure></div>
+</section>
+<section class="chapter"><p class="group">07 / Shizuku-Next</p>
+<h2 id="permissions">Read the permission checks</h2>
+<p>Open the gear in Shizuku-Next, then <strong>Tools → Permissions</strong>. Scroll to see the entire list. A tick means that check is satisfied. You don’t need every row ticked.</p>
+<div class="step"><div class="shotside"><h3>What to look for</h3>
+<p><strong>Notifications</strong> lets you enter a pairing code and see errors.</p>
+<p><strong>Local hotspot</strong> helps the experimental start method when there’s no Wi-Fi network. Normal pairing can use your existing network.</p>
+<p><strong>Write secure settings</strong> lets Shizuku-Next change protected Android settings, including wireless debugging. If it’s missing, <a href="#secure">try a manual start</a>.</p>
+</div>
+<figure class="picture"><a class="zoom" href="screens/tools.png" data-size="720 753"><img alt="Permissions in Shizuku-Next Tools" width="720" height="753" loading="lazy" decoding="async" src="screens/tools.png"></a>
+<a class="zoom" href="screens/grants.png" data-size="720 765"><img alt="Notifications, Local hotspot and Write secure settings with ticks" width="720" height="765" loading="lazy" decoding="async" src="screens/grants.png"></a><figcaption>Usage access and Read app exit reasons serve other features. Manual pairing works without the Accessibility service.</figcaption></figure></div>
+<div class="step"><div class="shotside"><h3>Battery optimization</h3>
+<p>Scroll down. A tick beside <strong>Battery optimization</strong> means Shizuku-Next has the exemption it needs. Its Home diagnostics should say <strong>unrestricted</strong>.</p>
+<p>If you see <strong>Fix</strong>, tap it and review the Android prompt. If it still shows a restriction, use the <a href="#background">battery settings for both apps</a>.</p>
+</div>
+<figure class="picture"><a class="zoom" href="screens/battery-grant.png" data-size="720 202"><img alt="Battery optimization showing the granted tick" width="720" height="202" loading="lazy" decoding="async" src="screens/battery-grant.png"></a><figcaption>The separate Background processes control below it affects every app. <a href="#processes">Read what changes before you tap Allow</a>.</figcaption></figure></div>
+</section>
+<section class="chapter"><p class="group">08 / Away from Wi-Fi</p>
+<h2 id="offline">When recording stops away from Wi-Fi</h2>
+<p>Try two fresh copies after you disconnect. If they arrive, the recorder is working. Wireless debugging may switch off when you leave a network. That alone doesn’t tell you whether Shizuku-Next stopped.</p>
+<div class="step"><div class="shotside"><h3>Check whether the VPN matters</h3>
+<ol><li>Open Shizuku-Next Home. Check <strong>Running</strong> or <strong>Stopped</strong>, then look in <strong>Diagnostics</strong> for <strong>Wi-Fi</strong> and <strong>Wireless debugging</strong>.</li>
+<li>If pairing or starting fails with a VPN, stay on the same trusted Wi-Fi network. If your VPN supports local network access and your policy permits it, check that option.</li>
+<li>If safe, pause your personal VPN briefly, retry the same step, then reconnect the VPN immediately. Test with it back on.</li></ol>
+</div>
+<figure class="picture"><a class="zoom" href="screens/vpn.png" data-size="720 337"><img alt="VPN in the main Xiaomi Settings menu" width="720" height="337" loading="lazy" decoding="async" src="screens/vpn.png"></a><figcaption>Use the VPN app’s own pause control if available. Keep work VPNs, always-on policies and kill switches in place.</figcaption></figure></div>
+<p>If pairing consistently fails only with the VPN on, ask your provider how to allow local connections. If Shizuku-Next still says <strong>Running</strong>, check <a href="#access">Klipino access</a> before changing how it starts.</p>
+<div class="step"><div class="shotside"><h3>If you need to start without a network</h3>
+<p>First complete one successful <a href="#pairing">wireless start</a> or <a href="#pc">computer start</a>. Keep the existing pairing.</p>
+<ol><li>Check <strong>Shizuku-Next → Settings → Tools → Permissions</strong>. Look for ticks by <strong>Write secure settings</strong> and <strong>Local hotspot</strong>.</li>
+<li>If Local hotspot shows <strong>Allow</strong>, tap it and accept the nearby devices request if you want this feature. If it shows <strong>Settings</strong>, open <strong>App info → App permissions → Nearby devices → Allow</strong>.</li></ol>
+</div>
+<figure class="picture"><a class="zoom" href="screens/hotspot.png" data-size="720 340"><img alt="Nearby devices under Allowed for Shizuku-Next" width="720" height="340" loading="lazy" decoding="async" src="screens/hotspot.png"></a>
+<a class="zoom" href="screens/nearby.png" data-size="720 337"><img alt="Nearby devices permission with Allow selected" width="720" height="337" loading="lazy" decoding="async" src="screens/nearby.png"></a><figcaption>On the Android 15 test phone, the local hotspot uses Nearby devices. You don’t need to turn on personal hotspot sharing yourself.</figcaption></figure></div>
+<div class="step"><div class="shotside"><h3>Make “Without Wi-Fi” appear in Startup</h3>
+<ol><li>Note your current <strong>Default start method</strong>, <strong>Wait for Wi-Fi</strong> and <strong>Disable wireless debugging</strong> values in <strong>Settings → Startup</strong>.</li>
+<li>Scroll down and turn on <strong>Start without Wi-Fi (experimental)</strong>. If it’s greyed out, <a href="#secure">check the permission</a>.</li>
+<li>Return to <strong>Default start method</strong>. This version automatically selects <strong>Without Wi-Fi</strong>. That choice is hidden while the experiment is off.</li>
+<li>Check that <strong>Wait for Wi-Fi</strong> and <strong>Disable wireless debugging</strong> are off. The experiment switches both off when enabled.</li></ol>
+</div>
+<figure class="picture"><a class="zoom" href="screens/no-wifi.png" data-size="720 709"><img alt="Wait for Wi-Fi off and Start without Wi-Fi on" width="720" height="709" loading="lazy" decoding="async" src="screens/no-wifi.png"></a>
+<a class="zoom" href="screens/auto-disable.png" data-size="720 503"><img alt="Disable wireless debugging shown off" width="720" height="503" loading="lazy" decoding="async" src="screens/auto-disable.png"></a>
+<a class="zoom" href="screens/methods.png" data-size="720 736"><img alt="Default start method offers Without Wi-Fi after enabling the experiment" width="720" height="736" loading="lazy" decoding="async" src="screens/methods.png"></a><figcaption>Wait for Wi-Fi normally delays automatic restarts until unmetered Wi-Fi is available. Turning it off by itself doesn’t create a connection.</figcaption></figure></div>
+<p>On Android 11–16 this method can try a local hotspot. Allow up to two minutes if the app says it is still trying. Support varies by device. For an ordinary Wi-Fi setup leave <strong>Allow ADB fallback</strong>, <strong>Disable Developer options</strong> and the USB shut-off controls as they were.</p>
+<p class="notice"><strong>To go back</strong> turn off the experiment. If Without Wi-Fi was selected, the method returns to Wireless. Restore your old method and the two switches you noted. Check the phone’s Wireless debugging switch too.</p>
+<div class="step"><div class="shotside"><h3>When to use TCP mode</h3>
+<p>Most phones can leave it off. Open <strong>Shizuku-Next → Settings → Wireless debugging</strong> to check. <strong>TCP mode</strong> can help restart the service over a classic ADB port after a successful start since the last reboot. It isn’t a substitute for that first start.</p>
+<p>Leave it off if you don’t need it. A classic debugging port can be reachable on your network. Don’t open port 5555 or change the port number just to fix clipboard recording.</p>
+</div>
+<figure class="picture"><a class="zoom" href="screens/tcp.png" data-size="720 552"><img alt="TCP mode and its port settings on the 13C, with TCP mode already on" width="720" height="552" loading="lazy" decoding="async" src="screens/tcp.png"></a><figcaption>On the Redmi 13C, TCP mode was on and Diagnostics showed ADB port closed. Recording worked.</figcaption></figure></div>
+<p>On some builds the experiment can also turn on TCP mode. If you don’t want that, turn off the experiment and restore your original TCP setting. Read the confirmation first. Closing the port can interrupt an active debugging connection. Recheck <strong>ADB port</strong> in Diagnostics afterwards.</p>
+</section>
+<section class="chapter"><p class="group">09 / Permission warning</p>
+<h2 id="secure">“Write secure settings” is missing</h2>
+<p>This is a permission for <strong>Shizuku-Next</strong>. It lets the helper change protected system settings. It is separate from allowing Klipino in Apps.</p>
+<div class="step"><div class="shotside"><h3>Try a manual start first</h3>
+<ol><li>Join trusted Wi-Fi. Search Settings for <strong>Developer options</strong>, then open <strong>Wireless debugging</strong> and switch it on yourself.</li>
+<li>Return to Shizuku-Next. Pair if prompted. Tap <strong>Start</strong> and wait for <strong>Running</strong>.</li>
+<li>Scroll down on Home to <strong>Diagnostics</strong>. Check <strong>WRITE_SECURE_SETTINGS</strong>. Also check <strong>Settings → Tools → Permissions</strong>.</li></ol>
+</div>
+<figure class="picture"><a class="zoom" href="screens/missing.png" data-size="576 522"><img alt="11T Pro warning that Shizuku-Next cannot turn on wireless debugging" width="576" height="522" loading="lazy" decoding="async" src="screens/missing.png"></a>
+<a class="zoom" href="screens/grey.png" data-size="576 393"><img alt="The disabled Start without Wi-Fi option on the 11T Pro" width="576" height="393" loading="lazy" decoding="async" src="screens/grey.png"></a><figcaption>These two screenshots are from the 11T Pro. The red warning means the helper can’t turn debugging on by itself.</figcaption></figure></div>
+<div class="step"><div class="shotside"><h3>Read the result</h3>
+<p><strong>Granted</strong> means you can return to <a href="#offline">Startup</a>. No computer command is needed.</p>
+<p><strong>Missing</strong> means the automatic grant didn’t complete. If manual startup works for you, you can keep using it. For automatic switching, use the computer steps below if you trust the app and computer.</p>
+</div>
+<figure class="picture"><a class="zoom" href="screens/sdiag.png" data-size="720 986"><img alt="Redmi 13C Home diagnostics with Running, shell user 2000 and WRITE_SECURE_SETTINGS granted" width="720" height="986" loading="lazy" decoding="async" src="screens/sdiag.png"></a><figcaption>Refresh the page by returning to Home. In Permissions, Copy only copies the command. It cannot grant access.</figcaption></figure></div>
+</section>
+<section class="chapter"><p class="group">10 / Optional repair</p>
+<h2 id="pc">Start from a Windows PC</h2>
+<p>Use this route if you have no Wi-Fi for the first start, or if you need automatic startup and the permission is still missing. Use your own trusted computer. Follow any work or school device rules.</p>
+<div class="step"><div class="shotside"><h3>1. Connect one phone</h3>
+<ol><li>Download <a href="https://developer.android.com/tools/releases/platform-tools">SDK Platform-Tools for Windows</a> from Google. Extract the ZIP. Open the folder containing <strong>adb.exe</strong>.</li>
+<li>Open <strong>Developer options</strong> on the phone. Turn on ordinary <strong>USB debugging</strong>. Connect the phone with a USB data cable.</li>
+<li>In the folder’s address bar type <strong>powershell</strong> and press Enter. Run the command below.</li></ol>
+</div>
+<figure class="picture"><a class="zoom" href="screens/usb.png" data-size="720 288"><img alt="Ordinary USB debugging switch in Developer options" width="720" height="288" loading="lazy" decoding="async" src="screens/usb.png"></a><figcaption>The separate Security settings option is only relevant if Xiaomi blocks a requested action.</figcaption></figure></div>
+<pre><code>.\adb.exe devices -l</code></pre>
+<div class="step"><div class="shotside"><h3>Check the connection</h3>
+<p>Look for your phone followed by <strong>device</strong>. If it says <strong>unauthorized</strong>, unlock the phone and approve the USB debugging prompt only for your own computer. Run the command again. If the list is empty, check the data cable, port and USB driver. If more than one phone is connected, disconnect the others first.</p>
+</div>
+<figure class="picture"><a class="zoom" href="screens/usb-wait.png" data-size="425 36"><img alt="ADB status unauthorized before approval" width="425" height="36" loading="lazy" decoding="async" src="screens/usb-wait.png"></a>
+<a class="zoom" href="screens/usb-authorised.png" data-size="550 39"><img alt="ADB status device after approval" width="550" height="39" loading="lazy" decoding="async" src="screens/usb-authorised.png"></a><figcaption>The 11T Pro changed from unauthorized to device after USB approval. Device serials are cropped out.</figcaption></figure></div>
+<p>The commands below use <code>-d</code> to select a single USB device. The <code>.\</code> tells PowerShell to use the program in this folder.</p>
+<div class="step"><div class="shotside"><h3>2. If Shizuku-Next is stopped</h3>
+<ol><li>Open <strong>Shizuku-Next → Home → Other start methods → Start via Computer</strong>.</li>
+<li>Read the command displayed on your own phone. In PowerShell replace only the opening <code>adb shell</code> with <code>.\adb.exe -d shell</code>. Keep the rest exactly as shown.</li>
+<li>Press Enter. Open Shizuku-Next again. Check for <strong>Running</strong> and check <strong>Write secure settings</strong> again.</li></ol>
+</div>
+<figure class="picture"><a class="zoom" href="screens/computer.png" data-size="720 190"><img alt="Other start methods expanded on Home" width="720" height="190" loading="lazy" decoding="async" src="screens/computer.png"></a>
+<a class="zoom" href="screens/via-pc.png" data-size="720 225"><img alt="Start via Computer greyed out because the helper is running" width="720" height="225" loading="lazy" decoding="async" src="screens/via-pc.png"></a><figcaption>The path is specific to your installation. If the service is already running, skip this step.</figcaption></figure></div>
+<h3>3. Check the permission before changing it</h3>
+<p>These commands apply to the standard Shizuku-Next package. Confirm <strong>Settings → Package</strong> says <code>moe.shizuku.privileged.api</code>. Stop if it differs.</p>
+<pre><code>.\adb.exe -d shell dumpsys package moe.shizuku.privileged.api | Select-String &#x27;WRITE_SECURE_SETTINGS: granted=&#x27;</code></pre>
+<p>If you see <code>granted=true</code>, skip the grant and disconnect the computer. If nothing appears, verify the package and connection before going further. For <code>granted=false</code>, decide whether you need automatic switching.</p>
+<p class="notice"><strong>This is a powerful permission.</strong> It lets the helper write secure system settings beyond wireless debugging. Only grant it to a verified installation of Shizuku-Next. Klipino itself doesn’t need it.</p>
+<h3>4. Grant it only if needed</h3>
+<pre><code>.\adb.exe -d shell pm grant moe.shizuku.privileged.api android.permission.WRITE_SECURE_SETTINGS</code></pre>
+<p>No output can mean success. Repeat the check from step 3 and confirm <code>granted=true</code>. Check Shizuku-Next itself. Even when the Android shell lists the permission, the helper may still lack it.</p>
+<div id="limited" class="step"><div class="shotside"><h3>5. If Xiaomi refuses the grant</h3>
+<p>If the error mentions <code>GRANT_RUNTIME_PERMISSIONS</code> or the helper specifically warns that ADB access is limited, check <strong>Developer options → USB debugging (Security settings)</strong>. This separate Xiaomi switch lets authorised ADB connections grant permissions and simulate taps.</p>
+<p>If this is your personal phone and you accept that extra access, follow Xiaomi’s own prompts. If approval isn’t available, stop here. Retry the grant once, then verify it.</p>
+</div>
+<figure class="picture"><a class="zoom" href="screens/security.png" data-size="720 268"><img alt="USB debugging (Security settings) on the Redmi, separate from ordinary USB debugging" width="720" height="268" loading="lazy" decoding="async" src="screens/security.png"></a><figcaption>On the 11T Pro the permission check stayed false until the owner approved this separate Xiaomi control and repeated the grant. The 13C already had the control enabled.</figcaption></figure></div>
+<p>Restore the extra Xiaomi setting to its previous state after the repair. Disconnect the computer. If you enabled ordinary USB debugging only for this repair, restore its previous state and retest. Some phones depend on it. Do not leave debugging enabled on an untrusted network.</p>
+<details class="sources"><summary>How to undo the computer grant
+</summary>
+<p>Only if you added this permission and want to remove it, reconnect the trusted computer and run the following command. Repeat step 3. Automatic wireless startup may stop working, and a running helper may try to grant the permission again.</p>
+<pre><code>.\adb.exe -d shell pm revoke moe.shizuku.privileged.api android.permission.WRITE_SECURE_SETTINGS</code></pre>
+</details>
+</section>
+<section class="chapter"><p class="group">11 / Last resort</p>
+<h2 id="processes">What “Process killer” means</h2>
+<p>On Android 12 and later, the system can limit processes started by apps. <strong>Process killer On</strong> means the normal monitor may be active. That line alone cannot tell you why Shizuku-Next stopped.</p>
+<div class="step"><div class="shotside"><h3>If the service stops within seconds</h3>
+<p>First check <a href="#background">battery and autostart</a>. If Shizuku-Next repeatedly goes from Running to Stopped within seconds, especially after a reboot, note when it happens.</p>
+<p>Open <strong>Settings → Tools → Permissions → Background processes</strong> in Shizuku-Next. On the 13C, the tick and <strong>Deny</strong> meant the exception was already in place. Home diagnostics showed <strong>Process killer Off</strong>.</p>
+</div>
+<figure class="picture"><a class="zoom" href="screens/process-status.png" data-size="720 239"><img alt="Process killer Off in the helper diagnostics" width="720" height="239" loading="lazy" decoding="async" src="screens/process-status.png"></a>
+<a class="zoom" href="screens/process.png" data-size="720 474"><img alt="Background processes already allowed, with Deny available" width="720" height="474" loading="lazy" decoding="async" src="screens/process.png"></a><figcaption>Deny would restore normal monitoring. It does not disable the process killer.</figcaption></figure></div>
+<p class="notice"><strong>This affects the entire phone.</strong> Leave monitoring alone if recording works. Allow can let unrelated processes run longer and use more battery or memory.</p>
+<p>If you choose to test this after the other checks, note the original state. With Shizuku-Next running, tap <strong>Allow</strong> only if the row offers it. Check that Diagnostics changes to <strong>Off</strong>. Restart if prompted, unlock and repeat the same test. If there is no improvement, tap <strong>Deny</strong> to restore the default and check again. Don’t change the separate Android Background process limit.</p>
+</section>
+<section class="chapter"><p class="group">12 / History</p>
+<h2 id="limits">Only certain copies are missing</h2>
+<p>If both test words appeared, try copying a new short sentence from the app where the problem occurs. Check <strong>All</strong> and clear any search or folder filter. Leave your privacy settings in place while you diagnose.</p>
+<div class="step"><div class="shotside"><h3>Check what Klipino was asked to skip</h3>
+<p>Open <strong>Klipino → ⋮ → Settings → Privacy</strong>. Review <strong>Don’t record from</strong>. When you exclude apps, Klipino also skips copies whose source Android can’t identify.</p>
+<p>Review <strong>Skip passwords and other sensitive text</strong>, the deletion timer, <strong>Hide sensitive text</strong> and <strong>Exclude sensitive text from search</strong>. A hidden entry can still exist in history. A search exclusion can keep it out of results.</p>
+</div>
+<figure class="picture"><a class="zoom" href="screens/exclude.png" data-size="720 388"><img alt="Don’t record from in Privacy" width="720" height="388" loading="lazy" decoding="async" src="screens/exclude.png"></a>
+<a class="zoom" href="screens/sensitive.png" data-size="720 739"><img alt="Hide sensitive text and Exclude sensitive text from search are separate settings" width="720" height="739" loading="lazy" decoding="async" src="screens/sensitive.png"></a><figcaption>These are example settings. Don’t turn on Skip passwords as a test. It deletes previously saved sensitive entries.</figcaption></figure></div>
+<div class="step"><div class="shotside"><h3>Check storage and the type of copy</h3>
+<ol><li>Open <strong>Settings → History &amp; backup</strong>. Check <strong>History limit</strong>, <strong>Delete after</strong> and <strong>Storage limit</strong>. Repeated copies may share one entry.</li>
+<li>For <strong>History is full</strong>, <a href="../backup-and-restore/">make a backup</a> before changing what’s pinned or filed. Raising a limit may be enough.</li>
+<li>For a missing picture, check <strong>Settings → Images → Save images</strong>. For long text, try a single shorter selection. The text limit is 64 KiB.</li></ol>
+</div>
+<figure class="picture"><a class="zoom" href="screens/limits.png" data-size="720 704"><img alt="Duplicate handling and the history, age and storage limits on this phone" width="720" height="704" loading="lazy" decoding="async" src="screens/limits.png"></a><figcaption>Your limits may differ. For a storage error, check free space and the message under Issue. Avoid clearing app data or uninstalling.</figcaption></figure></div>
+</section>
+<section class="chapter"><p class="group">13 / Final check</p>
+<h2 id="retest">Test under the same conditions</h2>
+<p>Change one thing at a time. Use a fresh word each time so that duplicate handling can’t hide the result. For a background test, copy the word <strong>before</strong> reopening either app.</p>
+<ol><li><strong>Right now.</strong> Repeat the <a href="#check">two-copy check</a>. Both words should appear, newest first.</li>
+<li><strong>After the phone has been idle.</strong> Leave both apps in the background. When you next use the phone, copy <strong>Cedar83</strong> from another app and look for it in Klipino.</li>
+<li><strong>Away from Wi-Fi.</strong> When you next leave your network, copy <strong>Cedar84</strong> with your usual VPN settings. Check history before starting the helper manually.</li>
+<li><strong>After your next restart.</strong> Unlock the phone, allow startup to finish and copy <strong>Cedar85</strong>. If it’s missing, note both status screens before tapping Start.</li></ol>
+<p class="notice"><strong>What was verified on the Redmi 13C</strong> · Approval started the recorder. Both diagnostic checks passed. Cedar81 and Cedar82 appeared in history. Overnight recovery, reboots, VPN changes and offline startup were not measured in this walkthrough. No Android setting guarantees uninterrupted recording.</p>
+</section>
+<section class="chapter"><p class="group">14 / Support</p>
+<h2 id="report">Still missing copies?</h2>
+<p>Please <a href="https://github.com/saroo98/klipino/issues/new">open a Klipino issue</a> with the shortest steps that reproduce it. If you can, capture the status before restarting anything.</p>
+<div class="step"><div class="shotside"><h3>Include the useful details</h3>
+<ol><li>In <strong>Klipino → ⋮ → Diagnostics</strong>, note <strong>Issue</strong> and both check results. Open <strong>Advanced details</strong> for <strong>Listener</strong> and skipped counts. <strong>Copy report</strong> replaces what’s on your clipboard.</li>
+<li>On <strong>Shizuku-Next → Home</strong>, scroll to <a href="#secure">Diagnostics</a>. Note <strong>Service</strong>, <strong>Default method</strong>, <strong>WRITE_SECURE_SETTINGS</strong>, <strong>Battery optimization</strong> and <strong>Process killer</strong>.</li>
+<li>Review the report before sharing it. GitHub issues are public. Remove clipboard contents, pairing codes, network names, addresses, account details and device identifiers.</li></ol>
+</div>
+<figure class="picture"><a class="zoom" href="screens/report.png" data-size="720 541"><img alt="Klipino Advanced details and Copy report" width="720" height="541" loading="lazy" decoding="async" src="screens/report.png"></a>
+<a class="zoom" href="screens/details.png" data-size="720 873"><img alt="Advanced details showing the registered listener and skipped events" width="720" height="873" loading="lazy" decoding="async" src="screens/details.png"></a><figcaption>Use made-up text to reproduce the problem. Keep your clipboard history out of screenshots.</figcaption></figure></div>
+<div class="report"><h3>What to put in the issue</h3><ul><li>Phone model, Android version, system build and the versions of both apps.</li>
+<li>What you copied for the test, the app you copied from and what happened next.</li>
+<li>Whether it started after a restart, time idle, leaving Wi-Fi or connecting a VPN.</li>
+<li>The two statuses, exact error and which step restored recording, if any.</li></ul><p>I aim to reply the same day and fix reproducible Klipino bugs within a day or two. Issues that depend on a particular phone or Android build can take longer.</p><p><a class="button" href="https://github.com/saroo98/klipino/issues/new">Open a GitHub issue ↗</a></p></div>
+<details class="sources" id="references"><summary>Versions and references
+</summary>
+<ul class="links"><li><a href="https://github.com/saroo98/klipino/releases/tag/v2.0.1">Klipino 2.0.1</a> and <a href="https://github.com/rushiranpise/Shizuku-Next/releases/tag/v14.0.47-next">Shizuku-Next 14.0.47-next</a> (build 2329). Stable release checks on 24 December 2026.</li>
+<li><a href="https://www.mi.com/uk/support/faq/details/KA-497657/">Xiaomi’s Redmi 13C instructions</a> and the <a href="https://shizuku.rikka.app/guide/setup/#start-via-wireless-debugging-start-by-connecting-to-a-computer-the-permission-of-adb-is-limited">Shizuku guide to limited ADB access</a>.</li>
+<li>Android’s <a href="https://developer.android.com/tools/adb">ADB and pairing documentation</a> and <a href="https://developer.android.com/reference/android/Manifest.permission#WRITE_SECURE_SETTINGS">secure settings permission reference</a>.</li>
+<li>Shizuku-Next release code for <a href="https://github.com/rushiranpise/Shizuku-Next/blob/v14.0.47-next/manager/src/main/java/moe/shizuku/manager/ui/screen/SettingsScreen.kt">startup settings</a>, <a href="https://github.com/rushiranpise/Shizuku-Next/blob/v14.0.47-next/manager/src/main/java/moe/shizuku/manager/start/StartTransport.kt">network choices</a>, <a href="https://github.com/rushiranpise/Shizuku-Next/blob/v14.0.47-next/manager/src/main/java/moe/shizuku/manager/start/StartPermissions.kt">permission checks</a>, <a href="https://github.com/rushiranpise/Shizuku-Next/blob/v14.0.47-next/manager/src/main/java/moe/shizuku/manager/ui/screen/PermissionsScreen.kt">permission actions</a> and <a href="https://github.com/rushiranpise/Shizuku-Next/blob/v14.0.47-next/manager/src/main/java/moe/shizuku/manager/start/PhantomProcessKiller.kt">system process monitoring</a>.</li></ul></details></section>
+</div></div></article>
+<section class="further" id="related">
+  <h2>Related guides</h2>
+  <ul class="entries">
+      <li><a href="../shizuku-setup/"><span>How to set up Shizuku for Klipino</span></a></li>
+      <li><a href="../troubleshooting/"><span>Why has Klipino stopped recording?</span></a></li>
+      <li><a href="../compatibility/"><span>Which phones and Android versions support Klipino?</span></a></li>
+      <li><a href="../android-restrictions/"><span>Why Android restricts clipboard access</span></a></li>
+  </ul>
+</section>
+</main>
+<footer class="wrap reading guide-footer">
+  <a class="button" href="https://github.com/saroo98/klipino/releases/latest">Download Klipino</a>
+  <a href="../">All guides</a>
+  <a href="../../#privacy">Privacy</a>
+  <a href="https://github.com/saroo98/klipino">Source</a>
+  <a href="#top">Back to top ↑</a>
+</footer>
+</body>
+</html>
