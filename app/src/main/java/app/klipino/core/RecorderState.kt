@@ -164,17 +164,27 @@ fun updateNoticeActions(current:Set<NoticeButton>,button:NoticeButton,enabled:Bo
 /**
  * The buttons of the ongoing recorder notification, in order: Pause, Quick copy and Stop while recording by default; Resume (the
  * state's way out), Quick copy and Stop while paused; Try again, Quick copy and Stop while the history is full, since
- * what is saved can still be copied; the way out, if there is one, and Stop otherwise. At most three configured actions
- * are included, and Pause and Resume are never shown together.
+ * what is saved can still be copied; the way out, if there is one, and Stop otherwise. At most three buttons are returned,
+ * and Pause and Resume are never shown together. A required way out uses one of the notification's three slots; when Copy date
+ * is enabled it takes precedence over Quick copy for the remaining space, while Stop stays visible.
  */
-fun noticeButtons(state:Situation,enabledActions:Set<NoticeButton> = DEFAULT_NOTICE_ACTIONS):List<NoticeButton> = buildList {
+fun noticeButtons(state:Situation,enabledActions:Set<NoticeButton> = DEFAULT_NOTICE_ACTIONS):List<NoticeButton> {
     val selected=CONFIGURABLE_NOTICE_ACTIONS.filter { it in enabledActions }.take(MAX_NOTICE_ACTIONS).toSet()
-    if (state.way != WayOut.NONE) add(NoticeButton.WAY_OUT)
-    if (state.working && NoticeButton.PAUSE in selected) add(NoticeButton.PAUSE)
-    if ((state.working || state == Situation.PAUSED || state == Situation.HISTORY_FULL) && NoticeButton.QUICK_COPY in selected)
-        add(NoticeButton.QUICK_COPY)
-    if (NoticeButton.STOP in selected) add(NoticeButton.STOP)
-    if (NoticeButton.COPY_DATE in selected) add(NoticeButton.COPY_DATE)
+    val hasWayOut=state.way!=WayOut.NONE
+    val order=if(hasWayOut && NoticeButton.COPY_DATE in selected)
+        listOf(NoticeButton.STOP,NoticeButton.COPY_DATE,NoticeButton.QUICK_COPY)
+    else listOf(NoticeButton.PAUSE,NoticeButton.QUICK_COPY,NoticeButton.STOP,NoticeButton.COPY_DATE)
+    return buildList {
+        if(hasWayOut)add(NoticeButton.WAY_OUT)
+        order.forEach { button ->
+            val applicable=when(button) {
+                NoticeButton.PAUSE->state.working
+                NoticeButton.QUICK_COPY->state.working || state==Situation.PAUSED || state==Situation.HISTORY_FULL
+                else->true
+            }
+            if(button in selected && applicable)add(button)
+        }
+    }.take(MAX_NOTICE_ACTIONS)
 }
 
 /**

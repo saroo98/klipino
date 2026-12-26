@@ -78,6 +78,13 @@ class RecorderStateTest {
         assertEquals(listOf(NoticeButton.PAUSE,NoticeButton.QUICK_COPY,NoticeButton.COPY_DATE),noticeButtons(Situation.RECORDING,withDate))
         assertNull(updateNoticeActions(withDate,NoticeButton.WAY_OUT,true))
     }
+    @Test fun wayOutAndConfiguredActionsNeverExceedTheNotificationLimit() {
+        val selected=setOf(NoticeButton.QUICK_COPY,NoticeButton.STOP,NoticeButton.COPY_DATE)
+        val expected=listOf(NoticeButton.WAY_OUT,NoticeButton.STOP,NoticeButton.COPY_DATE)
+        assertEquals(expected,noticeButtons(Situation.PAUSED,selected))
+        assertEquals(expected,noticeButtons(Situation.HISTORY_FULL,selected))
+        for(state in Situation.entries)assertTrue(state.name,noticeButtons(state,selected).size<=MAX_NOTICE_ACTIONS)
+    }
     @Test fun completedSetupStepsFoldOnlyForSomeoneWhoSetUpBefore() {
         // A first setup and an unknown progress show every step as the guide always did.
         assertEquals(0, foldedSetupSteps(RESTART_STEP, setUpBefore = false, verifyNote = false))

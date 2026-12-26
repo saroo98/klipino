@@ -16,7 +16,7 @@ import app.klipino.client.changeSensitivePolicy
 import app.klipino.core.*
 
 class SettingsPage(private val ui:Ui,private val pages:DetailPages,private val settings:AppSettings,private val client:DaemonClient) {
-    enum class Action { LIMIT, DUPLICATES, START, STOP, TILE_ADD, APPEARANCE, BATTERY, WELCOME, SUPPORT, GUIDE, NOTIFICATIONS, NOTIFICATION_DATE_FORMAT, TILE_MODE, MOTION, WELCOME_FREQUENCY, UPDATES, SOURCE, LICENSES, SENSITIVE_INDEFINITE, SENSITIVE_DURATION, CLIPBOARD_ACCESS_NOTICES, AGE, STORAGE, EXCLUDED, BACKUP, IMAGES, COPY_PARTS, APP_LOCK, LOCK_AFTER, WIDGET, QUICK_COPY, IMAGE_SIZE, IMAGE_QUALITY, JOIN, SENSITIVE_SKIP }
+    enum class Action { LIMIT, DUPLICATES, START, STOP, TILE_ADD, APPEARANCE, BATTERY, WELCOME, SUPPORT, GUIDE, NOTIFICATIONS, NOTIFICATION_ACTIONS, TILE_MODE, MOTION, WELCOME_FREQUENCY, UPDATES, SOURCE, LICENSES, SENSITIVE_INDEFINITE, SENSITIVE_DURATION, CLIPBOARD_ACCESS_NOTICES, AGE, STORAGE, EXCLUDED, BACKUP, IMAGES, COPY_PARTS, APP_LOCK, LOCK_AFTER, WIDGET, QUICK_COPY, IMAGE_SIZE, IMAGE_QUALITY, JOIN, SENSITIVE_SKIP }
     companion object {
         val widgetLabels=listOf(R.string.widget_all,R.string.widget_pinned_only,R.string.widget_recent_only)
         /** What can stand between several items that are copied, shared or merged together, in the order it is offered. */
@@ -36,7 +36,6 @@ class SettingsPage(private val ui:Ui,private val pages:DetailPages,private val s
         lateinit var sensitiveSkip:Switch
         lateinit var sensitiveAuto:Switch
         lateinit var sensitiveDuration:Ui.PreferenceRow
-        lateinit var notificationDateFormat:Ui.PreferenceRow
         lateinit var sensitivePreview:FrameLayout
         lateinit var paused:Switch
         lateinit var automatic:Switch
@@ -71,16 +70,6 @@ class SettingsPage(private val ui:Ui,private val pages:DetailPages,private val s
         lateinit var stop:View
 
         fun enabled(view:View,value:Boolean) { view.isEnabled=value;view.isFocusable=value }
-        val notificationActionSwitches=linkedMapOf<NoticeButton,Switch>()
-        fun notificationActionState() {
-            val selected=settings.notificationActions
-            updating=true
-            notificationActionSwitches.forEach { (button,control) -> control.isChecked=button in selected }
-            updating=false
-            notificationActionSwitches.forEach { (button,control) -> enabled(control,button in selected || selected.size<MAX_NOTICE_ACTIONS) }
-            notificationDateFormat.summary.text=settings.notificationDatePattern
-            enabled(notificationDateFormat.view,NoticeButton.COPY_DATE in selected)
-        }
         fun sensitiveState() {
             val known=latest.containsKey("captureSensitive")
             val capture=latest.getBoolean("captureSensitive",DEFAULT_CAPTURE_SENSITIVE)
@@ -226,28 +215,6 @@ class SettingsPage(private val ui:Ui,private val pages:DetailPages,private val s
             toggle(R.string.recorder_alerts,RecorderAlerts.enabled(ui.activity),R.string.recorder_alerts_body) { _,value ->
                 RecorderAlerts.setEnabled(ui.activity,value);localChanged("")
             }
-            subheading(R.string.notification_actions);surface()
-            explain(s(R.string.notification_actions_body))
-            listOf(
-                NoticeButton.PAUSE to R.string.notice_pause,
-                NoticeButton.QUICK_COPY to R.string.shortcut_quick_copy,
-                NoticeButton.STOP to R.string.stop_recorder,
-                NoticeButton.COPY_DATE to R.string.copy_date
-            ).forEach { (button,label) ->
-                toggle(label,button in settings.notificationActions) { control,value ->
-                    val selected=updateNoticeActions(settings.notificationActions,button,value)
-                    if(selected==null) {
-                        notificationActionState()
-                        return@toggle
-                    }
-                    settings.notificationActions=selected
-                    notificationActionState()
-                    client.refreshRecoveryNotice()
-                    localChanged("")
-                }.first.also { notificationActionSwitches[button]=it }
-            }
-            notificationDateFormat=preference(R.string.notification_date_format,Action.NOTIFICATION_DATE_FORMAT,settings.notificationDatePattern)
-            notificationActionState()
             subheading(R.string.settings_setup_battery);surface()
             preference(R.string.background_reliability,Action.BATTERY,s(R.string.html_port_battery_summary))
             preference(R.string.recovery_notification,Action.NOTIFICATIONS,s(R.string.html_port_notification_summary))
@@ -270,6 +237,7 @@ class SettingsPage(private val ui:Ui,private val pages:DetailPages,private val s
             tileAdd=preference(R.string.add_tile_menu,Action.TILE_ADD,available=settings.tileEnabled)
             // Each opens its own page of choices; what the tile opens and what Quick copy does after a pick are on the first.
             quickCopy=preference(R.string.quick_copy,Action.QUICK_COPY)
+            preference(R.string.notification_actions,Action.NOTIFICATION_ACTIONS)
             widget=preference(R.string.widget_shows,Action.WIDGET)
 
             // What happens when a text is copied from the app, and how a saved text is shown.
@@ -384,7 +352,6 @@ class SettingsPage(private val ui:Ui,private val pages:DetailPages,private val s
                     .mapIndexed { index,label -> if(index==0)label else label.replaceFirstChar { it.lowercase() } }.joinToString(", ")
             }
             enabled(tileAdd.view,settings.tileEnabled);tileAdd.summary.text=s(if(settings.tileEnabled)R.string.html_port_tile_add_summary else R.string.html_port_tile_disabled_summary)
-            notificationActionState()
             recoveryState()
         }
         update(status)

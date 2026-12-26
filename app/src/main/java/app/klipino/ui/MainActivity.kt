@@ -1780,6 +1780,7 @@ class MainActivity:Activity() {
                     AppSettings.lockDelays.indexOf(settings.lockAfter)) { settings.lockAfter=AppSettings.lockDelays[it] }
                 SettingsPage.Action.WIDGET->optionPage("widget-options")
                 SettingsPage.Action.QUICK_COPY->optionPage("quick-options")
+                SettingsPage.Action.NOTIFICATION_ACTIONS->notificationActions()
                 SettingsPage.Action.IMAGE_SIZE->radioSheet(R.string.custom_image_size,s(R.string.custom_image_size_body),OptionPages.sizeLabels.map(::s),AppSettings.sizes.indexOf(settings.homeImages)) {
                     settings.homeImages=AppSettings.sizes[it];settingsPage?.update?.invoke(latest);loadImages()
                 }
@@ -1795,7 +1796,6 @@ class MainActivity:Activity() {
                 SettingsPage.Action.SUPPORT->support()
                 SettingsPage.Action.GUIDE->settingsHelp()
                 SettingsPage.Action.NOTIFICATIONS->requestRecoveryNotifications()
-                SettingsPage.Action.NOTIFICATION_DATE_FORMAT->notificationDateFormat()
                 SettingsPage.Action.CLIPBOARD_ACCESS_NOTICES->clipboardAccessNotices()
                 SettingsPage.Action.UPDATES->openWebsite("https://github.com/saroo98/klipino/releases/latest")
                 SettingsPage.Action.SOURCE->openWebsite("https://github.com/saroo98/klipino")
@@ -1847,7 +1847,54 @@ class MainActivity:Activity() {
             box.addView(ui.foot(ui.button(s(R.string.done)){dialog.dismiss()}))
         }
     }
-    private fun notificationDateFormat() {
+    private fun notificationActions() {
+        sheet(R.string.notification_actions) { box,dialog ->
+            ui.paragraph(box,s(R.string.notification_actions_body))
+            val controls=linkedMapOf<NoticeButton,Switch>()
+            var updating=false
+            lateinit var dateFormat:Ui.PreferenceRow
+            fun refresh() {
+                val selected=settings.notificationActions
+                updating=true
+                controls.forEach { (button,control) ->
+                    control.isChecked=button in selected
+                    control.isEnabled=button in selected || selected.size<MAX_NOTICE_ACTIONS
+                    control.isFocusable=control.isEnabled
+                }
+                dateFormat.summary.text=settings.notificationDatePattern
+                dateFormat.view.visibility=if(NoticeButton.COPY_DATE in selected)View.VISIBLE else View.GONE
+                updating=false
+            }
+            listOf(
+                NoticeButton.PAUSE to R.string.notice_pause,
+                NoticeButton.QUICK_COPY to R.string.shortcut_quick_copy,
+                NoticeButton.STOP to R.string.stop_recorder,
+                NoticeButton.COPY_DATE to R.string.copy_date
+            ).forEach { (button,label) ->
+                val control=Switch(this).apply {
+                    text=s(label);textSize=16f;ui.switchRoom(this,false)
+                    isChecked=button in settings.notificationActions
+                    setOnCheckedChangeListener { _,value ->
+                        if(updating)return@setOnCheckedChangeListener
+                        val selected=updateNoticeActions(settings.notificationActions,button,value)
+                        if(selected==null) { refresh();return@setOnCheckedChangeListener }
+                        settings.notificationActions=selected
+                        client.refreshRecoveryNotice()
+                        refresh()
+                    }
+                }
+                ui.styleSwitch(control)
+                box.addView(control,LinearLayout.LayoutParams(-1,-2))
+                controls[button]=control
+            }
+            dateFormat=ui.preferenceRow(box,s(R.string.notification_date_format),settings.notificationDatePattern) {
+                notificationDateFormat { dateFormat.summary.text=settings.notificationDatePattern }
+            }
+            refresh()
+            box.addView(ui.foot(ui.button(s(R.string.done)){dialog.dismiss()}))
+        }
+    }
+    private fun notificationDateFormat(onSaved:()->Unit) {
         sheet(R.string.notification_date_format) { box,dialog ->
             val field=EditText(this).apply {
                 isSingleLine=true;textSize=17f;setTextColor(ui.ink);setHintTextColor(ui.muted)
@@ -1868,6 +1915,7 @@ class MainActivity:Activity() {
                 }
                 settings.notificationDatePattern=pattern
                 settingsPage?.update?.invoke(latest)
+                onSaved()
                 dialog.dismiss()
             })
             box.addView(ui.gaps(actions))

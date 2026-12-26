@@ -24,4 +24,16 @@ class NotificationDateFormatTest {
         assertFalse(NotificationDateFormat.isValid("yyyy-JJ-dd"))
         assertFalse(NotificationDateFormat.isValid("x".repeat(NotificationDateFormat.MAX_PATTERN_LENGTH+1)))
     }
+
+    @Test fun rejectsPatternsThatFailForTwoDigitMonthsOrProduceNoText() {
+        assertFalse(NotificationDateFormat.isValid("pMM"))
+        assertFalse(NotificationDateFormat.isValid("pM"))
+        assertFalse(NotificationDateFormat.isValid("[]"))
+    }
+
+    @Test fun copyingWithAnInvalidPatternFallsBackToTheDefault() {
+        assertEquals("2026-12-25",NotificationDateFormat.format("pMM",sample,Locale.ROOT))
+        assertEquals("2026-12-25",NotificationDateFormat.format("pM",sample,Locale.ROOT))
+        assertEquals("2026-12-25",NotificationDateFormat.format("[]",sample,Locale.ROOT))
+    }
 }
