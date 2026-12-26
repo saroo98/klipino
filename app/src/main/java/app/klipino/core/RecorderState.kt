@@ -149,19 +149,42 @@ enum class Situation(val way: WayOut, val fault: Boolean = false) {
 }
 
 /** A button of the ongoing recorder notification. */
-enum class NoticeButton { WAY_OUT, PAUSE, QUICK_COPY, STOP }
+enum class NoticeButton { WAY_OUT, PAUSE, QUICK_COPY, STOP, COPY_DATE }
+
+val CONFIGURABLE_NOTICE_ACTIONS = listOf(NoticeButton.PAUSE, NoticeButton.QUICK_COPY, NoticeButton.STOP, NoticeButton.COPY_DATE)
+val DEFAULT_NOTICE_ACTIONS = CONFIGURABLE_NOTICE_ACTIONS.take(3).toSet()
+const val MAX_NOTICE_ACTIONS = 3
+
+fun updateNoticeActions(current:Set<NoticeButton>,button:NoticeButton,enabled:Boolean):Set<NoticeButton>? {
+    if(button !in CONFIGURABLE_NOTICE_ACTIONS)return null
+    val next=if(enabled)current+button else current-button
+    return next.takeIf { it.size<=MAX_NOTICE_ACTIONS && it.all(CONFIGURABLE_NOTICE_ACTIONS::contains) }
+}
 
 /**
- * The buttons of the ongoing recorder notification, in order: Pause, Quick copy and Stop while recording; Resume (the
+ * The buttons of the ongoing recorder notification, in order: Pause, Quick copy and Stop while recording by default; Resume (the
  * state's way out), Quick copy and Stop while paused; Try again, Quick copy and Stop while the history is full, since
- * what is saved can still be copied; the way out, if there is one, and Stop otherwise. Never more than the three that
- * Android shows, and never Pause and Resume together.
+ * what is saved can still be copied; the way out, if there is one, and Stop otherwise. At most three buttons are returned,
+ * and Pause and Resume are never shown together. A required way out uses one of the notification's three slots; when Copy date
+ * is enabled it takes precedence over Quick copy for the remaining space, while Stop stays visible.
  */
-fun noticeButtons(state: Situation): List<NoticeButton> = buildList {
-    if (state.way != WayOut.NONE) add(NoticeButton.WAY_OUT)
-    if (state.working) add(NoticeButton.PAUSE)
-    if (state.working || state == Situation.PAUSED || state == Situation.HISTORY_FULL) add(NoticeButton.QUICK_COPY)
-    add(NoticeButton.STOP)
+fun noticeButtons(state:Situation,enabledActions:Set<NoticeButton> = DEFAULT_NOTICE_ACTIONS):List<NoticeButton> {
+    val selected=CONFIGURABLE_NOTICE_ACTIONS.filter { it in enabledActions }.take(MAX_NOTICE_ACTIONS).toSet()
+    val hasWayOut=state.way!=WayOut.NONE
+    val order=if(hasWayOut && NoticeButton.COPY_DATE in selected)
+        listOf(NoticeButton.STOP,NoticeButton.COPY_DATE,NoticeButton.QUICK_COPY)
+    else listOf(NoticeButton.PAUSE,NoticeButton.QUICK_COPY,NoticeButton.STOP,NoticeButton.COPY_DATE)
+    return buildList {
+        if(hasWayOut)add(NoticeButton.WAY_OUT)
+        order.forEach { button ->
+            val applicable=when(button) {
+                NoticeButton.PAUSE->state.working
+                NoticeButton.QUICK_COPY->state.working || state==Situation.PAUSED || state==Situation.HISTORY_FULL
+                else->true
+            }
+            if(button in selected && applicable)add(button)
+        }
+    }.take(MAX_NOTICE_ACTIONS)
 }
 
 /**

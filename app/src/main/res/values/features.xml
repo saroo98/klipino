@@ -29,6 +29,11 @@
     <string name="battery_optimization_list">Battery optimization list</string>
     <string name="battery_manual">Open Settings → Apps → the app → Battery and allow background use.</string>
     <string name="recovery_notification">Recovery notification</string>
+    <string name="notification_actions">Notification actions</string>
+    <string name="notification_actions_body">Choose up to three actions for the recorder notification. Turn one off before enabling another. Resume or Try again uses a slot; Copy date takes priority over Quick copy if space is limited.</string>
+    <string name="notification_date_format">Date format</string>
+    <string name="notification_date_format_body">Use a case-sensitive date/time pattern, such as yyyy-MM-dd or yyyy-MM-dd_HH.mm.ss.</string>
+    <string name="notification_date_format_invalid">Enter a valid date/time pattern.</string>
     <string name="background_suggestion">Suggest background setup once</string>
     <string name="quick_access">Quick access</string>
     <string name="tile_enabled">Klipino tile in Quick Settings</string>

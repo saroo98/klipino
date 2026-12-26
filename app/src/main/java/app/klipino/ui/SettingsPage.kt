@@ -16,7 +16,7 @@ import app.klipino.client.changeSensitivePolicy
 import app.klipino.core.*
 
 class SettingsPage(private val ui:Ui,private val pages:DetailPages,private val settings:AppSettings,private val client:DaemonClient) {
-    enum class Action { LIMIT, DUPLICATES, START, STOP, TILE_ADD, APPEARANCE, BATTERY, WELCOME, SUPPORT, GUIDE, NOTIFICATIONS, TILE_MODE, MOTION, WELCOME_FREQUENCY, UPDATES, SOURCE, LICENSES, SENSITIVE_INDEFINITE, SENSITIVE_DURATION, CLIPBOARD_ACCESS_NOTICES, AGE, STORAGE, EXCLUDED, BACKUP, IMAGES, COPY_PARTS, APP_LOCK, LOCK_AFTER, WIDGET, QUICK_COPY, IMAGE_SIZE, IMAGE_QUALITY, JOIN, SENSITIVE_SKIP }
+    enum class Action { LIMIT, DUPLICATES, START, STOP, TILE_ADD, APPEARANCE, BATTERY, WELCOME, SUPPORT, GUIDE, NOTIFICATIONS, NOTIFICATION_ACTIONS, TILE_MODE, MOTION, WELCOME_FREQUENCY, UPDATES, SOURCE, LICENSES, SENSITIVE_INDEFINITE, SENSITIVE_DURATION, CLIPBOARD_ACCESS_NOTICES, AGE, STORAGE, EXCLUDED, BACKUP, IMAGES, COPY_PARTS, APP_LOCK, LOCK_AFTER, WIDGET, QUICK_COPY, IMAGE_SIZE, IMAGE_QUALITY, JOIN, SENSITIVE_SKIP }
     companion object {
         val widgetLabels=listOf(R.string.widget_all,R.string.widget_pinned_only,R.string.widget_recent_only)
         /** What can stand between several items that are copied, shared or merged together, in the order it is offered. */
@@ -237,6 +237,7 @@ class SettingsPage(private val ui:Ui,private val pages:DetailPages,private val s
             tileAdd=preference(R.string.add_tile_menu,Action.TILE_ADD,available=settings.tileEnabled)
             // Each opens its own page of choices; what the tile opens and what Quick copy does after a pick are on the first.
             quickCopy=preference(R.string.quick_copy,Action.QUICK_COPY)
+            preference(R.string.notification_actions,Action.NOTIFICATION_ACTIONS)
             widget=preference(R.string.widget_shows,Action.WIDGET)
 
             // What happens when a text is copied from the app, and how a saved text is shown.

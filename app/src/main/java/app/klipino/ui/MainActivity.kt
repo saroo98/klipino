@@ -1780,6 +1780,7 @@ class MainActivity:Activity() {
                     AppSettings.lockDelays.indexOf(settings.lockAfter)) { settings.lockAfter=AppSettings.lockDelays[it] }
                 SettingsPage.Action.WIDGET->optionPage("widget-options")
                 SettingsPage.Action.QUICK_COPY->optionPage("quick-options")
+                SettingsPage.Action.NOTIFICATION_ACTIONS->notificationActions()
                 SettingsPage.Action.IMAGE_SIZE->radioSheet(R.string.custom_image_size,s(R.string.custom_image_size_body),OptionPages.sizeLabels.map(::s),AppSettings.sizes.indexOf(settings.homeImages)) {
                     settings.homeImages=AppSettings.sizes[it];settingsPage?.update?.invoke(latest);loadImages()
                 }
@@ -1844,6 +1845,80 @@ class MainActivity:Activity() {
             box.addView(radios)
             ui.actionRow(box,s(R.string.sensitive_custom)){dialog.dismiss();customSensitiveDuration()}
             box.addView(ui.foot(ui.button(s(R.string.done)){dialog.dismiss()}))
+        }
+    }
+    private fun notificationActions() {
+        sheet(R.string.notification_actions) { box,dialog ->
+            ui.paragraph(box,s(R.string.notification_actions_body))
+            val controls=linkedMapOf<NoticeButton,Switch>()
+            var updating=false
+            lateinit var dateFormat:Ui.PreferenceRow
+            fun refresh() {
+                val selected=settings.notificationActions
+                updating=true
+                controls.forEach { (button,control) ->
+                    control.isChecked=button in selected
+                    control.isEnabled=button in selected || selected.size<MAX_NOTICE_ACTIONS
+                    control.isFocusable=control.isEnabled
+                }
+                dateFormat.summary.text=settings.notificationDatePattern
+                dateFormat.view.visibility=if(NoticeButton.COPY_DATE in selected)View.VISIBLE else View.GONE
+                updating=false
+            }
+            listOf(
+                NoticeButton.PAUSE to R.string.notice_pause,
+                NoticeButton.QUICK_COPY to R.string.shortcut_quick_copy,
+                NoticeButton.STOP to R.string.stop_recorder,
+                NoticeButton.COPY_DATE to R.string.copy_date
+            ).forEach { (button,label) ->
+                val control=Switch(this).apply {
+                    text=s(label);textSize=16f;ui.switchRoom(this,false)
+                    isChecked=button in settings.notificationActions
+                    setOnCheckedChangeListener { _,value ->
+                        if(updating)return@setOnCheckedChangeListener
+                        val selected=updateNoticeActions(settings.notificationActions,button,value)
+                        if(selected==null) { refresh();return@setOnCheckedChangeListener }
+                        settings.notificationActions=selected
+                        client.refreshRecoveryNotice()
+                        refresh()
+                    }
+                }
+                ui.styleSwitch(control)
+                box.addView(control,LinearLayout.LayoutParams(-1,-2))
+                controls[button]=control
+            }
+            dateFormat=ui.preferenceRow(box,s(R.string.notification_date_format),settings.notificationDatePattern) {
+                notificationDateFormat { dateFormat.summary.text=settings.notificationDatePattern }
+            }
+            refresh()
+            box.addView(ui.foot(ui.button(s(R.string.done)){dialog.dismiss()}))
+        }
+    }
+    private fun notificationDateFormat(onSaved:()->Unit) {
+        sheet(R.string.notification_date_format) { box,dialog ->
+            val field=EditText(this).apply {
+                isSingleLine=true;textSize=17f;setTextColor(ui.ink);setHintTextColor(ui.muted)
+                setText(settings.notificationDatePattern);selectAll()
+                inputType=InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+                filters=arrayOf(InputFilter.LengthFilter(NotificationDateFormat.MAX_PATTERN_LENGTH))
+                background=ui.field();setPadding(ui.dp(16),ui.dp(12),ui.dp(16),ui.dp(12))
+            }
+            box.addView(field,LinearLayout.LayoutParams(-1,-2))
+            val note=ui.fieldNote(field,s(R.string.notification_date_format_body));box.addView(note);box.addView(ui.space(12))
+            val actions=LinearLayout(this).apply { gravity=Gravity.END }
+            actions.addView(ui.button(s(R.string.cancel)){dialog.dismiss()})
+            actions.addView(ui.button(s(R.string.save),primary=true) {
+                val pattern=field.text.toString()
+                if(!NotificationDateFormat.isValid(pattern)) {
+                    ui.fault(note,field,s(R.string.notification_date_format_invalid))
+                    return@button
+                }
+                settings.notificationDatePattern=pattern
+                settingsPage?.update?.invoke(latest)
+                onSaved()
+                dialog.dismiss()
+            })
+            box.addView(ui.gaps(actions))
         }
     }
     private fun saveSensitiveDuration(minutes:Int) {

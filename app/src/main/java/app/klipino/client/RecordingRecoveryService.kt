@@ -1,6 +1,7 @@
 package app.klipino.client
 
 import android.app.*
+import android.content.ClipboardManager
 import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.os.Build
@@ -9,8 +10,11 @@ import android.os.SystemClock
 import app.klipino.ClipApplication
 import app.klipino.R
 import app.klipino.core.NoticeButton
+import app.klipino.core.NotificationDateFormat
 import app.klipino.core.Situation
 import app.klipino.core.noticeButtons
+import app.klipino.ui.AppSettings
+import app.klipino.ui.ClipboardPayload
 import app.klipino.ui.MainActivity
 import app.klipino.ui.RecorderWords
 
@@ -70,6 +74,10 @@ class RecordingRecoveryService : Service() {
                 if(answered(result,from,false,R.string.notice_resume_failed))resumedAt=SystemClock.elapsedRealtime()
             }
         }
+        else if(intent?.action==COPY_DATE) {
+            val date=NotificationDateFormat.format(AppSettings(this).notificationDatePattern)
+            getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipboardPayload.text(getString(R.string.app_name),date))
+        }
         else if(intent?.action==REFRESH) { displayed=null;updateNotification() }
         else if(!client.initialized)return START_STICKY
         else if(!client.recoveryAllowed()){stopSelf();return START_NOT_STICKY}
@@ -94,7 +102,7 @@ class RecordingRecoveryService : Service() {
         // The state under its one name, with its one way out: Resume while paused, the service app while that is not running, and so on.
         if(stopFailed)builder.setContentTitle(getString(R.string.recovery_stop_failed)) else RecorderAlerts.describe(this,builder,state)
         failure.takeIf { it!=0 && !stopFailed }?.let { getString(it).let { text -> builder.setContentText(text).setStyle(Notification.BigTextStyle().bigText(text)) } }
-        for(button in noticeButtons(state)) when(button) {
+        for(button in noticeButtons(state,AppSettings(this).notificationActions)) when(button) {
             // The state's way out (Resume while paused) was added with its name.
             NoticeButton.WAY_OUT->{}
             NoticeButton.PAUSE->builder.addAction(Notification.Action.Builder(null,getString(R.string.notice_pause),
@@ -106,6 +114,9 @@ class RecordingRecoveryService : Service() {
                     PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)).build())
             // Stop ends the waiting too: after it nothing is shown, in the shade or as an alert, because the person did it.
             NoticeButton.STOP->builder.addAction(Notification.Action.Builder(null,getString(R.string.stop_recorder),stop).build())
+            NoticeButton.COPY_DATE->builder.addAction(Notification.Action.Builder(null,getString(R.string.copy_date),
+                PendingIntent.getService(this,14,Intent(this,RecordingRecoveryService::class.java).setAction(COPY_DATE),
+                    PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)).build())
         }
         return builder.build()
     }
@@ -123,7 +134,7 @@ class RecordingRecoveryService : Service() {
     override fun onDestroy() { if(running===this)running=null;client.removeListener(changed);client.setRecoveryActive(false);super.onDestroy() }
     override fun onBind(intent:Intent?):IBinder?=null
     companion object {
-        const val CHANNEL="recording_recovery";const val STOP="app.klipino.STOP_RECORDER";const val RESUME="app.klipino.RESUME_RECORDER";const val PAUSE="app.klipino.PAUSE_RECORDER";const val REFRESH="app.klipino.REFRESH_NOTICE"
+        const val CHANNEL="recording_recovery";const val STOP="app.klipino.STOP_RECORDER";const val RESUME="app.klipino.RESUME_RECORDER";const val PAUSE="app.klipino.PAUSE_RECORDER";const val COPY_DATE="app.klipino.COPY_DATE";const val REFRESH="app.klipino.REFRESH_NOTICE"
         /** The service whose notification is up, if any. Main thread only. */
         private var running:RecordingRecoveryService?=null
         /** How long after a confirmed Pause (or Resume) from the notification a tap on Resume (or Pause), in the same place, is taken as a repeated tap. */

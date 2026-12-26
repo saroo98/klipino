@@ -3,6 +3,11 @@ package app.klipino.ui
 import android.content.Context
 import android.content.SharedPreferences
 import android.content.res.Configuration
+import app.klipino.core.CONFIGURABLE_NOTICE_ACTIONS
+import app.klipino.core.DEFAULT_NOTICE_ACTIONS
+import app.klipino.core.MAX_NOTICE_ACTIONS
+import app.klipino.core.NoticeButton
+import app.klipino.core.NotificationDateFormat
 import app.klipino.core.TextParts
 
 class AppSettings(private val context: Context) {
@@ -85,6 +90,29 @@ class AppSettings(private val context: Context) {
     var notificationsAsked: Boolean
         get() = flag("notifications_asked", false)
         set(value) { put("notifications_asked", value) }
+    /** The ongoing recorder notification shows no more than three of these actions. */
+    var notificationActions:Set<NoticeButton>
+        get()=try {
+            val saved=prefs.getString("notification_actions",null)
+            if(saved==null)DEFAULT_NOTICE_ACTIONS else {
+                val names=saved.split('|').toSet()
+                val selected=CONFIGURABLE_NOTICE_ACTIONS.filter { it.name in names }.toSet()
+                if(selected.size<=MAX_NOTICE_ACTIONS)selected else DEFAULT_NOTICE_ACTIONS
+            }
+        } catch (_:ClassCastException) { DEFAULT_NOTICE_ACTIONS }
+        set(value) {
+            require(value.size<=MAX_NOTICE_ACTIONS && value.all { it in CONFIGURABLE_NOTICE_ACTIONS })
+            prefs.edit().putString("notification_actions",CONFIGURABLE_NOTICE_ACTIONS.filter { it in value }.joinToString("|") { it.name }).apply()
+        }
+    var notificationDatePattern:String
+        get()=try {
+            prefs.getString("notification_date_pattern",NotificationDateFormat.DEFAULT_PATTERN)
+                ?.takeIf(NotificationDateFormat::isValid) ?: NotificationDateFormat.DEFAULT_PATTERN
+        } catch (_:ClassCastException) { NotificationDateFormat.DEFAULT_PATTERN }
+        set(value) {
+            require(NotificationDateFormat.isValid(value))
+            prefs.edit().putString("notification_date_pattern",value).apply()
+        }
     /** History and Quick copy show "Sensitive text hidden" in place of sensitive text; View still shows it. Off for a new install, see [settleHideSensitive]. */
     var hideSensitive: Boolean
         get() = flag("hide_sensitive", false)
