@@ -439,6 +439,11 @@ class ReleaseChecks(private val test:Instrumentation) {
         connectionFailures(client,service)
     }
     private fun enableRecovery(client:DaemonClient) {
+        // A test grant skips MainActivity's permission callback. Refresh a notice posted before the grant.
+        if(Build.VERSION.SDK_INT>=33 && !context.getSystemService(NotificationManager::class.java).areNotificationsEnabled()) {
+            test.uiAutomation.grantRuntimePermission(context.packageName,android.Manifest.permission.POST_NOTIFICATIONS)
+            main { client.refreshRecoveryNotice() }
+        }
         // This fixture checks the supervisor notification, so it must enable
         // the optional supervisor regardless of the previous test's settings.
         val recoveryEnabled=CountDownLatch(1)
@@ -465,7 +470,6 @@ class ReleaseChecks(private val test:Instrumentation) {
         main { client.connect(true) }
         until("Actual Shizuku connection for pending Stop") { client.connected() }
         enableRecovery(client)
-        if(Build.VERSION.SDK_INT>=33)test.uiAutomation.grantRuntimePermission(context.packageName,android.Manifest.permission.POST_NOTIFICATIONS)
         val active=DaemonClient::class.java.getDeclaredField("recoveryActive").apply { isAccessible=true }
         val pending=DaemonClient::class.java.getDeclaredField("pendingStop").apply { isAccessible=true }
         val worker=DaemonClient::class.java.getDeclaredField("io").apply { isAccessible=true }.get(client) as java.util.concurrent.ExecutorService
@@ -540,7 +544,6 @@ class ReleaseChecks(private val test:Instrumentation) {
     }
     private fun connectionFailures(client:DaemonClient,service:IClipboardDaemon) {
         check(Build.FINGERPRINT.contains("generic") || Build.MODEL.contains("sdk")) { "Persistence/permission failure fixtures require a disposable emulator" }
-        if(Build.VERSION.SDK_INT>=33)test.uiAutomation.grantRuntimePermission(context.packageName,android.Manifest.permission.POST_NOTIFICATIONS)
         val directory=File(context.applicationInfo.dataDir,"shared_prefs")
         val prefsFile=File(directory,"recorder_recovery.xml")
         val preferences=context.getSharedPreferences("recorder_recovery",Context.MODE_PRIVATE)
