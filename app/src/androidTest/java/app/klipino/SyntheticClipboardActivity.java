@@ -197,9 +197,16 @@ public class SyntheticClipboardActivity extends Activity {
         if(getIntent().getBooleanExtra("sensitive",false)) {
             PersistableBundle extras=new PersistableBundle();extras.putBoolean("android.content.extra.IS_SENSITIVE",true);clip.getDescription().setExtras(extras);
         }
-        getSystemService(ClipboardManager.class).setPrimaryClip(clip);
-        // A caller's token confirms this exact write happened (a deferred write can land late).
         String token=getIntent().getStringExtra("token");
+        try {
+            getSystemService(ClipboardManager.class).setPrimaryClip(clip);
+        } catch(SecurityException error) {
+            // Android 13 can reject a DeviceConfig read before writing. Let live resend the unconfirmed token.
+            if(Build.VERSION.SDK_INT!=33 || token==null ||
+                    !("Package android does not belong to "+android.os.Process.myUid()).equals(error.getMessage()))throw error;
+            android.util.Log.w("KlipWriter","Android rejected a synthetic clipboard write",error);
+            return;
+        }
         if(token!=null)written.add(token);
         message.setText(token==null ? "Synthetic text copied" : "Synthetic text copied "+token);
     }
